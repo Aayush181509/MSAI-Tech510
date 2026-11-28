@@ -1,0 +1,110 @@
+/* ---------------------------------------------------------------
+   TECH 510 — readability tweaks for the Read the Docs theme
+   --------------------------------------------------------------- */
+
+/* Comfortable reading width and size */
+.wy-nav-content {
+  max-width: 980px;
+}
+.rst-content {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.rst-content p,
+.rst-content li {
+  font-size: 16px;
+}
+.rst-content h1 { font-size: 2rem; }
+.rst-content h2 { margin-top: 2.2rem; padding-bottom: .3rem; border-bottom: 2px solid #e1e4e5; }
+.rst-content h3 { margin-top: 1.6rem; }
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Code cells and outputs (from nbconvert) ---------- */
+.rst-content pre code {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- DataFrame tables ---------- */
+.rst-content table.dataframe {
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: .6rem 0 1.4rem;
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.rst-content table.dataframe th,
+.rst-content table.dataframe td {
+  border: 1px solid #e1e4e5;
+  padding: 4px 10px;
+  text-align: right;
+  white-space: nowrap;
+}
+.rst-content table.dataframe thead th {
+  background: #f3f6f6;
+}
+.rst-content table.dataframe tbody tr:nth-child(odd) {
+  background: #fafafa;
+}
+
+/* ---------- Custom boxes (admonitions) ---------- */
+.rst-content .admonition {
+  border-radius: 6px;
+  margin-bottom: 1.4rem;
+}
+.rst-content .admonition .admonition-title {
+  border-radius: 6px 6px 0 0;
+}
+
+/* 🍛 Nepali analogy */
+.rst-content .admonition.analogy { background: #fff6e8; }
+.rst-content .admonition.analogy .admonition-title { background: #e8892b; }
+
+/* 🤔 Predict before you run */
+.rst-content .admonition.predict { background: #f3effc; }
+.rst-content .admonition.predict .admonition-title { background: #7b5cc4; }
+
+/* 🎲 Class activity */
+.rst-content .admonition.activity { background: #ecf8f1; }
+.rst-content .admonition.activity .admonition-title { background: #2e9e63; }
+
+/* 🛠️ Correction to the printed syllabus */
+.rst-content .admonition.fix { background: #fff; border: 2px dashed #d64545; }
+.rst-content .admonition.fix .admonition-title { background: #d64545; }
+
+/* Remove the RTD font-awesome icon that clashes with our emoji titles */
+.rst-content .admonition.analogy .admonition-title::before,
+.rst-content .admonition.predict .admonition-title::before,
+.rst-content .admonition.activity .admonition-title::before,
+.rst-content .admonition.fix .admonition-title::before {
+  content: "";
+  margin: 0;
+}
+
+/* ---------- Hidden answers ---------- */
+.rst-content details {
+  background: #f8f9fa;
+  border: 1px solid #dfe3e6;
+  border-radius: 6px;
+  padding: .5rem 1rem;
+  margin: .8rem 0 1.4rem;
+}
+.rst-content details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #2980b9;
+}
+.rst-content details[open] summary {
+  margin-bottom: .6rem;
+}
+
+/* ---------- Colab badge ---------- */
+.rst-content a img[alt="Open In Colab"] {
+  vertical-align: middle;
+  margin: .2rem 0 .8rem;
+}

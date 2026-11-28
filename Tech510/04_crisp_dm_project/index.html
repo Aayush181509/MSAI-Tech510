@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>1.4 CRISP-DM & Project Kickoff - MSAI Data Analytics</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../stylesheets/readability.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "1.4 CRISP-DM \u0026 Project Kickoff";
+        var mkdocs_page_input_path = "Tech510/04_crisp_dm_project.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> MSAI Data Analytics
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Getting Started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../..">Welcome</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../..#but-im-not-a-tech-person">"But I'm not a tech person…" 🤔</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../..#how-each-session-page-works">How each session page works</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../..#start-here">Start here</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../..#module-overview">Module overview</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/colab/">How to Use Google Colab</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/colab/#1-open-a-course-notebook">1. Open a course notebook</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/colab/#2-the-two-kinds-of-cells">2. The two kinds of cells</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/colab/#3-running-code">3. Running code</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/colab/#4-adding-your-own-cells">4. Adding your own cells</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/colab/#5-uploading-your-own-data-for-your-project">5. Uploading your own data (for your project)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/colab/#6-when-things-go-wrong">6. When things go wrong</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/colab/#7-submitting-notebooks">7. Submitting notebooks</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/colab/#useful-keyboard-shortcuts">Useful keyboard shortcuts</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/course-map/">Course Map & Grading</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/course-map/#the-journey-at-a-glance">The journey at a glance</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/course-map/#session-by-session">Session by session</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/course-map/#the-team-project">The team project</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/course-map/#course-learning-outcomes-clos">Course Learning Outcomes (CLOs)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/course-map/#weekly-rhythm-that-works">Weekly rhythm that works</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/syllabus-notes/">Syllabus Notes & Corrections</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/syllabus-notes/#topics-promised-but-not-taught-in-a-session">Topics promised but not taught in a session</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/syllabus-notes/#inconsistent-clo-numbers">Inconsistent CLO numbers</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/syllabus-notes/#grading-notes">Grading notes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/syllabus-notes/#small-copy-paste-issues">Small copy-paste issues</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Module 1: AI Tools & Python Foundations</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../01_python_basics/">1.1 Python Basics</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#1-ai-ml-data-science-and-data-analytics-what-is-the-difference">1. AI, ML, Data Science and Data Analytics: what is the difference?</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../01_python_basics/#the-analysts-role-in-different-fields">The analyst's role in different fields</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../01_python_basics/#the-data-lifecycle-in-one-paragraph">The data lifecycle in one paragraph</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#2-how-to-use-google-colab">2. How to use Google Colab</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#3-your-first-instruction-print">3. Your first instruction: print()</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#4-variables-labelled-dabbas">4. Variables: labelled dabbas</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#5-data-types-what-kind-of-thing-is-in-the-dabba">5. Data types: what kind of thing is in the dabba?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#6-maths-operators">6. Maths operators</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../01_python_basics/#f-strings-neat-sentences-with-numbers-inside">f-strings: neat sentences with numbers inside</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../01_python_basics/#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#7-comparisons-asking-yesno-questions">7. Comparisons: asking yes/no questions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#8-making-decisions-if-elif-else">8. Making decisions: if, elif, else</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../01_python_basics/#a-decision-program-electricity-bill-slabs">A decision program: electricity bill slabs</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../01_python_basics/#your-turn_1">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#9-lists-a-whole-row-of-values">9. Lists: a whole row of values</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#10-for-loops-repeat-for-every-item">10. for loops: repeat for every item</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../01_python_basics/#your-turn_2">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#11-while-loops-repeat-until-something-changes">11. while loops: repeat until something changes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#12-asking-the-user-for-input">12. Asking the user for input</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#13-mini-project-momo-shop-bill-calculator">13. Mini project: Momo shop bill calculator 🥟</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../01_python_basics/#your-turn-loan-eligibility-checker">✍️ Your turn: Loan eligibility checker</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#class-activity-be-the-python">🎲 Class activity: "Be the Python"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#assignment-connection-discussion-everyday-ai-around-us">📝 Assignment connection: Discussion "Everyday AI Around Us"</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../01_python_basics/#planning-template-copy-and-fill-in">Planning template (copy and fill in)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../01_python_basics/#good-vs-weak-peer-reply">Good vs weak peer reply</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../01_python_basics/#checklist-mapped-to-the-rubric">Checklist mapped to the rubric</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../01_python_basics/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_numpy_pandas/">1.2 NumPy & Pandas</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#1-what-is-a-library">1. What is a library?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#2-numpy-arrays-a-whole-column-of-numbers-at-once">2. NumPy arrays: a whole column of numbers at once</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../02_numpy_pandas/#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#3-pandas-series-a-labelled-column">3. Pandas Series: a labelled column</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#4-dataframe-the-whole-excel-sheet">4. DataFrame: the whole Excel sheet</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#5-loading-a-real-looking-dataset">5. Loading a real-looking dataset</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../02_numpy_pandas/#the-three-first-look-commands">The three "first look" commands</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#6-selecting-columns">6. Selecting columns</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#7-filtering-rows-asking-questions">7. Filtering rows (asking questions)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../02_numpy_pandas/#your-turn_1">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#8-summaries-and-group-totals">8. Summaries and group totals</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../02_numpy_pandas/#your-turn_2">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#9-reading-an-error-message-dont-panic">9. Reading an error message (don't panic!)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#class-activity-human-dataframe">🎲 Class activity: "Human DataFrame"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#assignment-connection-lab-data-loading-exploration-and-basic-analysis-5">📝 Assignment connection: Lab "Data Loading, Exploration and Basic Analysis" (5%)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../02_numpy_pandas/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_data_cleaning/">1.3 Data Cleaning</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#1-why-clean-data-at-all">1. Why clean data at all?</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../03_data_cleaning/#the-5-kinds-of-dirty-data">The 5 kinds of dirty data</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#2-load-the-messy-data-and-look-at-it">2. Load the messy data and look at it</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#3-find-the-dirt-detective-step">3. Find the dirt (detective step)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../03_data_cleaning/#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#4-step-1-remove-duplicates">4. Step 1: Remove duplicates</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#5-step-2-fix-inconsistent-text">5. Step 2: Fix inconsistent text</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#6-step-3-fix-wrong-types-text-amounts-numbers">6. Step 3: Fix wrong types (text amounts → numbers)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#7-step-4-standardise-mixed-dates-the-honest-truth">7. Step 4: Standardise mixed dates (the honest truth)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#8-step-5-handle-missing-values-and-say-why">8. Step 5: Handle missing values (and say WHY)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#9-step-6-check-for-invalid-values">9. Step 6: Check for invalid values</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#10-before-vs-after">10. Before vs after</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#11-tidy-data-in-plain-words">11. Tidy data in plain words</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#12-merging-adding-information-from-another-table">12. Merging: adding information from another table</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#13-grouping-and-reshaping-with-pivot_table">13. Grouping and reshaping with pivot_table</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../03_data_cleaning/#your-turn_1">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#14-the-whole-pipeline-in-one-function">14. The whole pipeline in one function</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#class-activity-dirty-data-detectives">🎲 Class activity: "Dirty data detectives"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#assignment-connection-lab-data-pre-processing-and-cleaning-pipeline-5">📝 Assignment connection: Lab "Data Pre-processing and Cleaning Pipeline" (5%)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../03_data_cleaning/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">1.4 CRISP-DM & Project Kickoff</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#1-why-do-data-projects-fail">1. Why do data projects fail?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-the-6-phases-of-crisp-dm">2. The 6 phases of CRISP-DM</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-phase-1-deep-dive-business-understanding">3. Phase 1 deep-dive: Business Understanding</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-worked-example-chitlang-homestay-wants-more-weekday-guests">4. Worked example: Chitlang homestay wants more weekday guests</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-data-feasibility-check-can-our-data-answer-the-question">5. Data feasibility check: can our data answer the question?</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-good-vs-bad-problem-statements">6. Good vs bad problem statements</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-project-idea-seeds-for-nepal">7. Project idea seeds for Nepal 🌱</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8-how-to-find-and-judge-a-dataset">8. How to find and judge a dataset</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#9-team-charter-who-does-what">9. Team charter: who does what?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#class-activity-problem-pitch-speed-round">🎲 Class activity: "Problem pitch" speed round</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#assignment-connection-team-project-problem-selection-1-10">📝 Assignment connection: Team Project Problem Selection #1 (10%)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#concept-note-template-copy-and-fill-in">Concept note template (copy and fill in)</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_lab_practice/">1.5 Lab: Unseen Dataset</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#mission-briefing">📨 Mission briefing</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#task-1-load-the-data">Task 1 — Load the data ⭐</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#task-2-inspect-the-three-first-look-commands">Task 2 — Inspect: the three "first look" commands ⭐</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#task-3-find-the-dirt">Task 3 — Find the dirt 🕵️ ⭐⭐</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#task-4-clean">Task 4 — Clean ⭐⭐</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../05_lab_practice/#checkpoint">🚦 Checkpoint</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#task-5-summarise-the-whole-class">Task 5 — Summarise the whole class ⭐⭐</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#task-6-group-comparisons">Task 6 — Group comparisons ⭐⭐⭐</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#task-7-create-new-columns">Task 7 — Create new columns ⭐⭐⭐</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#task-8-write-3-insights-for-the-education-office">Task 8 — Write 3 insights for the education office ⭐⭐⭐</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#self-check-rubric">✅ Self-check rubric</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#class-activity-insight-auction">🎲 Class activity: "Insight auction"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#now-do-the-same-with-your-team-project-dataset">🔁 Now do the same with your TEAM PROJECT dataset</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#assignment-connection-team-project-analyzing-the-data">📝 Assignment connection: Team Project "Analyzing the Data"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../05_lab_practice/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Module 2: Analytics & Visualization</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_eda/">2.1 Exploratory Data Analysis</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#1-what-is-eda-and-why-bother">1. What is EDA, and why bother?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#2-meet-the-data-chitlang-homestay-bookings">2. Meet the data: Chitlang homestay bookings</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#3-data-profiling-the-basic-check-up">3. Data profiling: the basic check-up</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#4-summary-statistics-in-plain-english">4. Summary statistics in plain English</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../06_eda/#mean-vs-median-a-billionaire-walks-into-a-chiya-shop">Mean vs median: "a billionaire walks into a chiya shop"</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#5-distributions-how-are-the-values-spread-out">5. Distributions: how are the values spread out?</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../06_eda/#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#6-categories-counting-things">6. Categories: counting things</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#7-relationships-do-two-things-move-together">7. Relationships: do two things move together?</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../06_eda/#7a-groupby-compare-groups">7a. groupby: compare groups</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../06_eda/#7b-crosstab-a-count-table-of-two-categories">7b. crosstab: a count table of two categories</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../06_eda/#7c-correlation-one-number-for-move-together">7c. Correlation: one number for "move together"</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../06_eda/#your-turn_1">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#8-outliers-the-strange-values">8. Outliers: the strange values</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../06_eda/#the-iqr-rule">The IQR rule</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#9-feature-engineering-creating-new-useful-columns">9. Feature engineering: creating new, useful columns</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../06_eda/#your-turn_2">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#10-from-numbers-to-insights">10. From numbers to insights</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../06_eda/#the-5-key-insights-template">The "5 key insights" template</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../06_eda/#worked-example-5-insights-for-the-chitlang-homestay">Worked example: 5 insights for the Chitlang homestay</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#class-activity-data-detectives">🎲 Class activity: "Data detectives"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#assignment-connection-project-work-exploratory-data-analysis-10">📝 Assignment connection: Project Work, Exploratory Data Analysis (10%)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../06_eda/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_matplotlib/">2.2 Matplotlib</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#1-figure-and-axes-the-wall-and-the-paintings">1. Figure and Axes: the wall and the paintings</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#2-which-chart-should-i-use">2. Which chart should I use?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#3-line-chart-a-trend-over-time">3. Line chart: a trend over time</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../07_matplotlib/#adding-an-annotation">Adding an annotation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../07_matplotlib/#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#4-bar-chart-comparing-categories">4. Bar chart: comparing categories</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../07_matplotlib/#colour-with-purpose">Colour with purpose</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#5-histogram-a-distribution">5. Histogram: a distribution</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#6-scatter-plot-a-relationship">6. Scatter plot: a relationship</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#7-subplots-several-charts-on-one-scroll">7. Subplots: several charts on one scroll</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#8-before-and-after-a-chart-makeover">8. Before and after: a chart makeover</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#9-saving-your-chart">9. Saving your chart</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../07_matplotlib/#your-turn_1">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#class-activity-chart-doctor">🎲 Class activity: "Chart doctor"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#assignment-connection-project-work-data-visualization">📝 Assignment connection: Project Work, Data Visualization</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../07_matplotlib/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_seaborn_dashboard/">2.3 Seaborn & Dashboards</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#1-what-is-seaborn">1. What is Seaborn?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#2-tidy-long-vs-wide-data">2. Tidy (long) vs wide data</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#3-axes-level-vs-figure-level-functions">3. Axes-level vs figure-level functions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#4-distributions-histplot-with-a-kde-curve">4. Distributions: histplot with a KDE curve</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#5-categories-boxplot-violinplot-countplot-barplot">5. Categories: boxplot, violinplot, countplot, barplot</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../08_seaborn_dashboard/#boxplot-and-violinplot">Boxplot and violinplot</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../08_seaborn_dashboard/#countplot">Countplot</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../08_seaborn_dashboard/#barplot-with-hue">Barplot with hue</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../08_seaborn_dashboard/#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#6-relationships-scatterplot-and-relplot">6. Relationships: scatterplot and relplot</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#7-heatmap-reading-a-correlation-table-in-colour">7. Heatmap: reading a correlation table in colour</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#8-pairplot-every-relationship-at-once">8. Pairplot: every relationship at once</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#9-building-a-22-dashboard">9. Building a 2×2 dashboard</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../08_seaborn_dashboard/#your-turn_1">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#class-activity-dashboard-gallery-walk">🎲 Class activity: "Dashboard gallery walk"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#assignment-connection-seaborn-dashboard-visualization-5">📝 Assignment connection: Seaborn Dashboard Visualization (5%)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../08_seaborn_dashboard/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../09_project_midpoint/">2.4 Mid-Project Presentation</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../09_project_midpoint/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../09_project_midpoint/#1-where-is-your-project-in-crisp-dm">1. Where is your project in CRISP-DM?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../09_project_midpoint/#2-the-whole-pipeline-in-a-few-cells">2. The whole pipeline in a few cells</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../09_project_midpoint/#3-proposing-a-modelling-approach">3. Proposing a modelling approach</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../09_project_midpoint/#your-turn-match-the-question-to-the-model">✍️ Your turn: match the question to the model</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../09_project_midpoint/#4-data-storytelling-context-insight-action">4. Data storytelling: Context → Insight → Action</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../09_project_midpoint/#three-rules-for-slides">Three rules for slides</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../09_project_midpoint/#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../09_project_midpoint/#5-your-810-minute-presentation-slide-by-slide">5. Your 8–10 minute presentation, slide by slide</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../09_project_midpoint/#6-giving-and-receiving-feedback">6. Giving and receiving feedback</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../09_project_midpoint/#revised-plan-template">Revised plan template</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../09_project_midpoint/#class-activity-dragons-den-peer-review">🎲 Class activity: "Dragon's Den" peer review</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../09_project_midpoint/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../09_project_midpoint/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../09_project_midpoint/#assignment-connection-project-deliverable-2-presentation-10">📝 Assignment connection: Project Deliverable #2, Presentation (10%)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../09_project_midpoint/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../09_project_midpoint/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_viz_lab/">2.5 Lab: Chart Choices</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../10_viz_lab/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../10_viz_lab/#mission-briefing">🗺️ Mission briefing</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../10_viz_lab/#step-1-quick-profiling-5-minutes">Step 1: Quick profiling (5 minutes)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../10_viz_lab/#step-2-the-chart-choice-game">Step 2: The chart choice game 🎮</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../10_viz_lab/#step-3-task-1-a-matplotlib-trend-chart">Step 3: Task 1 — a Matplotlib trend chart</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../10_viz_lab/#step-4-task-2-a-seaborn-comparison-chart">Step 4: Task 2 — a Seaborn comparison chart</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../10_viz_lab/#step-5-task-3-a-seaborn-statistical-chart">Step 5: Task 3 — a Seaborn statistical chart</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../10_viz_lab/#your-turn-a-fourth-chart">✍️ Your turn: a fourth chart</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../10_viz_lab/#step-6-spot-whats-wrong-gallery">Step 6: "Spot what's wrong" gallery 🔍</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../10_viz_lab/#bad-chart-a">Bad chart A</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../10_viz_lab/#bad-chart-b">Bad chart B</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../10_viz_lab/#bad-chart-c">Bad chart C</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../10_viz_lab/#your-turn-fix-one">✍️ Your turn: fix one</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../10_viz_lab/#self-check-checklist">✅ Self-check checklist</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../10_viz_lab/#class-activity-gallery-and-shark-tank">🎲 Class activity: "Gallery and shark tank"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../10_viz_lab/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../10_viz_lab/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../10_viz_lab/#assignment-connection-creating-a-project-chart-5">📝 Assignment connection: Creating a Project Chart (5%)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../10_viz_lab/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../10_viz_lab/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Module 3: Machine Learning</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_ml_foundations/">3.1 ML Foundations</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#1-what-is-machine-learning">1. What is machine learning?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#2-features-and-labels-clues-and-answers">2. Features and labels: clues and answers</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../11_ml_foundations/#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#3-two-big-families-supervised-and-unsupervised">3. Two big families: supervised and unsupervised</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../11_ml_foundations/#supervised-learning-has-two-flavours">Supervised learning has two flavours</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../11_ml_foundations/#your-turn_1">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#4-training-and-testing-practice-papers-vs-the-real-exam">4. Training and testing: practice papers vs the real exam</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../11_ml_foundations/#step-1-separate-the-clues-x-from-the-answer-y">Step 1: separate the clues (X) from the answer (y)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../11_ml_foundations/#step-2-split-into-a-practice-set-and-an-exam-set">Step 2: split into a practice set and an exam set</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#5-training-our-first-model-a-decision-tree">5. Training our first model: a decision tree</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../11_ml_foundations/#step-3-sit-the-exam-test-the-model">Step 3: sit the exam (test the model)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../11_ml_foundations/#step-4-predict-for-a-new-member">Step 4: predict for a new member</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../11_ml_foundations/#your-turn_2">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#6-overfitting-memorising-the-guide-book">6. Overfitting: memorising the guide book</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#7-the-ml-workflow-a-6-step-recipe">7. The ML workflow: a 6-step recipe</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#8-where-is-ml-used-a-nepal-gallery">8. Where is ML used? A Nepal gallery</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#9-ethics-first-bias-and-fairness">9. Ethics first: bias and fairness</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#class-activity-be-the-algorithm">🎲 Class activity: "Be the algorithm"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#assignment-connection-discussion-questions-ml-foundation-5">📝 Assignment connection: Discussion Questions "ML Foundation" (5%)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../11_ml_foundations/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../12_supervised_unsupervised/">3.2 Supervised & Unsupervised</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../12_supervised_unsupervised/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../12_supervised_unsupervised/#knn-vs-k-means-at-a-glance">KNN vs K-Means at a glance</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../12_supervised_unsupervised/#part-a-classification-with-knn-will-this-member-repay-late">Part A — Classification with KNN: "Will this member repay late?"</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../12_supervised_unsupervised/#a1-scaling-making-the-clues-fair">A1. Scaling: making the clues fair</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../12_supervised_unsupervised/#a2-train-and-test-a-knn-classifier">A2. Train and test a KNN classifier</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../12_supervised_unsupervised/#a3-the-confusion-matrix-where-exactly-is-the-model-wrong">A3. The confusion matrix: where exactly is the model wrong?</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../12_supervised_unsupervised/#a4-choosing-k-how-many-neighbours-should-vote">A4. Choosing k: how many neighbours should vote?</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../12_supervised_unsupervised/#a5-predict-for-a-new-member">A5. Predict for a new member</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../12_supervised_unsupervised/#your-turn">✍️ Your turn</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../12_supervised_unsupervised/#a6-bonus-compare-with-logistic-regression">A6. Bonus: compare with logistic regression</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../12_supervised_unsupervised/#part-b-regression-how-many-plates-of-jhol-momo-will-we-sell">Part B — Regression: "How many plates of jhol momo will we sell?"</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../12_supervised_unsupervised/#b1-reading-the-coefficients-in-plain-words">B1. Reading the coefficients in plain words</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../12_supervised_unsupervised/#b2-how-good-is-it-mae-and-r2-in-plain-words">B2. How good is it? MAE and R² in plain words</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../12_supervised_unsupervised/#your-turn_1">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../12_supervised_unsupervised/#part-c-unsupervised-k-means-customer-segments">Part C — Unsupervised: K-Means customer segments</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../12_supervised_unsupervised/#c1-choosing-k-how-many-groups-the-elbow-method">C1. Choosing k (how many groups): the elbow method</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../12_supervised_unsupervised/#c2-second-opinion-the-silhouette-score">C2. Second opinion: the silhouette score</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../12_supervised_unsupervised/#c3-fit-k-4-and-profile-the-segments">C3. Fit k = 4 and profile the segments</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../12_supervised_unsupervised/#c4-from-segments-to-business-actions">C4. From segments to business actions</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../12_supervised_unsupervised/#your-turn_2">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../12_supervised_unsupervised/#part-d-responsible-interpretation">Part D — Responsible interpretation</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../12_supervised_unsupervised/#class-activity-human-knn-and-human-k-means">🎲 Class activity: "Human KNN" and "Human K-Means"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../12_supervised_unsupervised/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../12_supervised_unsupervised/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../12_supervised_unsupervised/#assignment-connection-project-modelling-5">📝 Assignment connection: Project "Modelling" (5%)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../12_supervised_unsupervised/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../12_supervised_unsupervised/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../13_capstone_showcase/">3.3 Capstone Showcase</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../13_capstone_showcase/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../13_capstone_showcase/#part-1-model-mini-report-growing-revenue-at-chitlang-homestays">Part 1 — Model mini-report: "Growing revenue at Chitlang homestays"</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../13_capstone_showcase/#1-the-question-business-understanding">1. The question (business understanding)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../13_capstone_showcase/#2-the-data">2. The data</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../13_capstone_showcase/#3-cleaning-data-preparation">3. Cleaning (data preparation)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../13_capstone_showcase/#4-exploration-eda">4. Exploration (EDA)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../13_capstone_showcase/#5-two-key-visuals">5. Two key visuals</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../13_capstone_showcase/#6-a-simple-model-estimating-a-bookings-total-bill">6. A simple model: estimating a booking's total bill</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../13_capstone_showcase/#7-recommendations-so-what-now-what">7. Recommendations (So what? → Now what?)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../13_capstone_showcase/#8-limitations-and-responsible-analysis">8. Limitations and responsible analysis</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../13_capstone_showcase/#part-2-guides-for-your-own-capstone">Part 2 — Guides for your own capstone</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../13_capstone_showcase/#the-final-report-structure-mapped-to-the-rubric">The final report: structure mapped to the rubric</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../13_capstone_showcase/#the-1215-minute-presentation">The 12–15 minute presentation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../13_capstone_showcase/#turning-numbers-into-recommendations-the-ladder">Turning numbers into recommendations: the ladder</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../13_capstone_showcase/#your-turn">✍️ Your turn</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../13_capstone_showcase/#responsible-analysis-checklist">Responsible-analysis checklist</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../13_capstone_showcase/#preparing-for-qa">Preparing for Q&amp;A</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../13_capstone_showcase/#common-pitfalls">Common pitfalls</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../13_capstone_showcase/#class-activity-capstone-gallery-walk">🎲 Class activity: Capstone gallery walk</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../13_capstone_showcase/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../13_capstone_showcase/#assignment-connection-final-report-presentation-20">📝 Assignment connection: Final Report &amp; Presentation (20%)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../13_capstone_showcase/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../13_capstone_showcase/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_reflection/">3.4 Reflection & Portfolio</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../14_reflection/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../14_reflection/#1-the-journey-map-look-how-far-you-have-come">1. The journey map: look how far you have come</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../14_reflection/#2-self-assessment-your-skills-radar">2. Self-assessment: your skills radar</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../14_reflection/#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../14_reflection/#3-how-to-write-a-reflection">3. How to write a reflection</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../14_reflection/#framework-1-what-so-what-now-what">Framework 1: What? → So what? → Now what?</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../14_reflection/#framework-2-the-gibbs-cycle-simplified">Framework 2: the Gibbs cycle (simplified)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../14_reflection/#weak-vs-strong-reflection">Weak vs strong reflection</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../14_reflection/#your-turn_1">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../14_reflection/#4-giving-and-receiving-peer-feedback">4. Giving and receiving peer feedback</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../14_reflection/#the-sbi-method-situation-behaviour-impact">The SBI method: Situation → Behaviour → Impact</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../14_reflection/#peer-feedback-form-template">Peer-feedback form (template)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../14_reflection/#your-turn_2">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../14_reflection/#5-building-your-portfolio">5. Building your portfolio</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../14_reflection/#step-by-step">Step-by-step</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../14_reflection/#readme-template">README template</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../14_reflection/#linkedin-post-tips">LinkedIn post tips</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../14_reflection/#6-what-next-a-learning-roadmap">6. What next? A learning roadmap</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../14_reflection/#class-activity-tea-stall-feedback-circle">🎲 Class activity: "Tea-stall feedback circle"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../14_reflection/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../14_reflection/#grand-quiz-the-whole-course-in-10-questions">✅ Grand quiz: the whole course in 10 questions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../14_reflection/#assignment-connection-discussion-question-reflection-3">📝 Assignment connection: Discussion Question "Reflection" (3%)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../14_reflection/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../14_reflection/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Bonus Topics (Beyond the Syllabus)</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../b1_ai_tools/">AI Assistants for Data Analysis</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#1-meet-your-ai-study-buddies">1. Meet your AI study buddies</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#2-writing-prompts-that-work-role-context-task-format">2. Writing prompts that work: Role + Context + Task + Format</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#3-asking-ai-to-explain-code-and-errors">3. Asking AI to explain code and errors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#4-generate-code-then-verify-it">4. Generate code, then VERIFY it</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../b1_ai_tools/#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#5-the-dangers-hallucinations-and-confident-wrong-numbers">5. The dangers: hallucinations and confident wrong numbers</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#6-privacy-never-paste-personal-data-into-public-ai-tools">6. Privacy: never paste personal data into public AI tools</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#7-ai-for-brainstorming-charts-and-summarising-findings">7. AI for brainstorming charts and summarising findings</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#8-prompt-library-for-each-course-stage">8. 📋 Prompt library for each course stage</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#class-activity-catch-the-ais-mistake">🎲 Class activity: "Catch the AI's mistake"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#academic-integrity-using-ai-honestly">🎓 Academic integrity: using AI honestly</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#use-it-in-your-project">📝 Use it in your project</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b1_ai_tools/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../b2_statistics/">Statistics in Plain English</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#1-the-centre-mean-median-and-mode">1. The centre: mean, median and mode</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#2-the-spread-range-iqr-and-standard-deviation">2. The spread: range, IQR and standard deviation</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#3-percentiles-where-do-you-stand">3. Percentiles: where do you stand?</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../b2_statistics/#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#4-the-normal-distribution-the-bell-curve">4. The normal distribution: the "bell curve"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#5-sampling-tasting-the-dal">5. Sampling: tasting the dal</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#6-correlation-do-two-things-move-together">6. Correlation: do two things move together?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#7-is-the-difference-real-a-gentle-hypothesis-test">7. Is the difference real? A gentle hypothesis test</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../b2_statistics/#the-p-value-without-jargon">The p-value without jargon</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#8-confidence-intervals-with-the-bootstrap">8. Confidence intervals with the bootstrap</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../b2_statistics/#your-turn_1">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#9-common-statistical-traps">9. Common statistical traps</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#class-activity-guess-the-average">🎲 Class activity: "Guess the average"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#use-it-in-your-project">📝 Use it in your project</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b2_statistics/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../b3_sql_basics/">SQL Basics</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#1-what-is-a-database-what-is-sql">1. What is a database? What is SQL?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#2-creating-a-small-database-inside-python">2. Creating a small database inside Python</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#3-select-choosing-columns">3. SELECT: choosing columns</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#4-where-filtering-rows">4. WHERE: filtering rows</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#5-order-by-and-limit-sorting-and-top-n">5. ORDER BY and LIMIT: sorting and top-N</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../b3_sql_basics/#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#6-aggregate-functions-totals-and-averages">6. Aggregate functions: totals and averages</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#7-group-by-and-having-totals-per-group">7. GROUP BY and HAVING: totals per group</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../b3_sql_basics/#your-turn_1">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#8-join-combining-two-tables">8. JOIN: combining two tables</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#9-reading-an-sql-error">9. Reading an SQL error</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#10-cheat-sheet-sql-pandas">10. 📋 Cheat sheet: SQL ↔ pandas</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#class-activity-the-bank-clerk-game">🎲 Class activity: "The bank clerk game"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#use-it-in-your-project">📝 Use it in your project</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b3_sql_basics/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../b4_web_scraping/">Web Scraping & APIs</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../b4_web_scraping/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b4_web_scraping/#1-five-ways-to-collect-data">1. Five ways to collect data</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b4_web_scraping/#2-ethics-and-legality-first">2. Ethics and legality first</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b4_web_scraping/#3-apis-ordering-from-the-menu">3. APIs: ordering from the menu</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../b4_web_scraping/#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b4_web_scraping/#4-how-a-web-page-is-built-html">4. How a web page is built: HTML</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b4_web_scraping/#5-scraping-a-practice-website">5. Scraping a practice website</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../b4_web_scraping/#your-turn_1">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b4_web_scraping/#6-reading-html-tables-directly-with-pandas">6. Reading HTML tables directly with pandas</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b4_web_scraping/#class-activity-human-scraper">🎲 Class activity: "Human scraper"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b4_web_scraping/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b4_web_scraping/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b4_web_scraping/#use-it-in-your-project">📝 Use it in your project</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b4_web_scraping/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b4_web_scraping/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../b5_interactive_dashboards/">Interactive Dashboards (Plotly, Streamlit, Power BI)</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../b5_interactive_dashboards/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b5_interactive_dashboards/#1-what-makes-a-chart-interactive">1. What makes a chart "interactive"?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b5_interactive_dashboards/#2-plotly-express-interactive-bar-chart">2. Plotly Express: interactive bar chart</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b5_interactive_dashboards/#3-interactive-line-chart-monthly-momo-revenue">3. Interactive line chart: monthly momo revenue</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b5_interactive_dashboards/#4-scatter-plot-with-rich-hover-details">4. Scatter plot with rich hover details</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../b5_interactive_dashboards/#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b5_interactive_dashboards/#5-animation-watch-the-year-go-by">5. Animation: watch the year go by</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b5_interactive_dashboards/#6-streamlit-your-analysis-as-a-web-app">6. Streamlit: your analysis as a web app</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../b5_interactive_dashboards/#how-to-run-it-on-your-own-computer">How to run it on your own computer</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../b5_interactive_dashboards/#share-it-free-streamlit-community-cloud">Share it free: Streamlit Community Cloud</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b5_interactive_dashboards/#7-power-bi-dashboards-without-code">7. Power BI: dashboards without code</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../b5_interactive_dashboards/#step-by-step-click-path-from-csv-to-a-published-dashboard">Step-by-step click path: from CSV to a published dashboard</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../b5_interactive_dashboards/#power-bi-python-you-already-know-the-ideas">Power BI ↔ Python: you already know the ideas</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b5_interactive_dashboards/#8-dashboard-design-checklist">8. ✅ Dashboard design checklist</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b5_interactive_dashboards/#class-activity-paper-dashboard">🎲 Class activity: "Paper dashboard"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b5_interactive_dashboards/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b5_interactive_dashboards/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b5_interactive_dashboards/#use-it-in-your-project">📝 Use it in your project</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b5_interactive_dashboards/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b5_interactive_dashboards/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../b6_data_lifecycle_cloud/">Data Lifecycle & Cloud</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../b6_data_lifecycle_cloud/#setup">▶️ Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b6_data_lifecycle_cloud/#1-the-data-lifecycle-the-life-of-one-esewa-payment">1. The data lifecycle: the life of one eSewa payment</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b6_data_lifecycle_cloud/#2-the-data-ecosystem-who-does-what">2. The data ecosystem: who does what?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b6_data_lifecycle_cloud/#3-types-of-data-structured-semi-structured-unstructured">3. Types of data: structured, semi-structured, unstructured</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../b6_data_lifecycle_cloud/#your-turn">✍️ Your turn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b6_data_lifecycle_cloud/#4-cloud-computing-in-plain-words">4. Cloud computing in plain words</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../b6_data_lifecycle_cloud/#iaas-paas-saas-the-dal-bhat-version">IaaS, PaaS, SaaS: the dal bhat version</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../b6_data_lifecycle_cloud/#nepal-context">Nepal context</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b6_data_lifecycle_cloud/#5-data-governance-quality-and-privacy">5. Data governance, quality and privacy</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b6_data_lifecycle_cloud/#class-activity-whos-who-in-the-data-team">🎲 Class activity: "Who's who in the data team?"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b6_data_lifecycle_cloud/#common-mistakes">⚠️ Common mistakes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b6_data_lifecycle_cloud/#quick-quiz">✅ Quick quiz</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b6_data_lifecycle_cloud/#use-it-in-your-project">📝 Use it in your project</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b6_data_lifecycle_cloud/#go-further">📚 Go further</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../b6_data_lifecycle_cloud/#new-words">🗣️ New words</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/glossary/">Glossary</a>
+    <ul>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/cheatsheet/">Cheat Sheet</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/cheatsheet/#setup">Setup</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/cheatsheet/#first-look-at-any-dataset">First look at any dataset</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/cheatsheet/#selecting-filtering">Selecting &amp; filtering</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/cheatsheet/#summaries">Summaries</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/cheatsheet/#cleaning">Cleaning</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/cheatsheet/#new-columns-feature-engineering">New columns (feature engineering)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/cheatsheet/#which-chart">Which chart?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/cheatsheet/#machine-learning-scikit-learn">Machine learning (scikit-learn)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/cheatsheet/#sql-pandas">SQL ↔ Pandas</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/datasets/">Datasets</a>
+    <ul>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">MSAI Data Analytics</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Module 1: AI Tools & Python Foundations</li>
+      <li class="breadcrumb-item active">1.4 CRISP-DM & Project Kickoff</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Aayush181509/MSAI-Tech510/blob/main/docs/Tech510/04_crisp_dm_project.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="session-14-crisp-dm-project-kickoff">Session 1.4 — CRISP-DM &amp; Project Kickoff<a class="headerlink" href="#session-14-crisp-dm-project-kickoff" title="Permanent link">&para;</a></h1>
+<p><a href="https://colab.research.google.com/github/Aayush181509/MSAI-Tech510/blob/main/notebooks/04_crisp_dm_project.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
+<p><strong>Big idea:</strong> Good analytics starts with a good question, not with code. CRISP-DM is a simple six-step map that keeps a data project focused on a real business problem from the first day to the last.</p>
+<div class="admonition note">
+<p class="admonition-title">🎯 Learning goals</p>
+<p>By the end of this session you can:</p>
+<ul>
+<li><strong>Frame a real-world analytics problem</strong> using the CRISP-DM <em>Business Understanding</em> phase.</li>
+<li><strong>Define objectives, success criteria, data sources and stakeholders</strong> for a project.</li>
+<li><strong>Produce a concept note and a team charter</strong> for your team project.</li>
+</ul>
+</div>
+<p>🧭 <strong>Where we are:</strong> In the last three sessions you learned Python, Pandas and data cleaning. Today we step back and plan a whole project, and your team picks its problem. Next session is a hands-on lab where you clean and summarise an unseen dataset on your own.</p>
+<h2 id="setup">▶️ Setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
+<p>Run the cell below first. Click it and press <strong>Shift + Enter</strong>. Today is mostly thinking and discussion, with a little code.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># ▶️ SETUP — just run this cell (Shift + Enter). No need to understand it yet.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">DATA_URL</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/Aayush181509/MSAI-Tech510/main/data/"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load_data</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Load a course dataset: local copy if present, otherwise from GitHub (Colab)."""</span>
+    <span class="n">local_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">".."</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">local_path</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">local_path</span><span class="p">)</span> <span class="k">else</span> <span class="n">DATA_URL</span> <span class="o">+</span> <span class="n">name</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ready!"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Ready!
+</code></pre></div>
+<h2 id="1-why-do-data-projects-fail">1. Why do data projects fail?<a class="headerlink" href="#1-why-do-data-projects-fail" title="Permanent link">&para;</a></h2>
+<p>Most failed data projects don't fail because of bad code. They fail because:</p>
+<ul>
+<li>nobody agreed on <strong>what question</strong> they were answering,</li>
+<li>the <strong>data could not answer</strong> that question,</li>
+<li>the results never reached <strong>the people who make decisions</strong>.</li>
+</ul>
+<p><strong>CRISP-DM</strong> (CRoss-Industry Standard Process for Data Mining) was created in 1999 by a group of companies to stop exactly these failures. It is still the most widely used process for data projects.</p>
+<h2 id="2-the-6-phases-of-crisp-dm">2. The 6 phases of CRISP-DM<a class="headerlink" href="#2-the-6-phases-of-crisp-dm" title="Permanent link">&para;</a></h2>
+<div class="admonition analogy">
+<p class="admonition-title">🍛 Nepali analogy: opening a momo restaurant</p>
+<p>Imagine Dai wants to open a momo restaurant in Hetauda.</p>
+<ol>
+<li><strong>Business Understanding:</strong> <em>What exactly do I want?</em> "Earn NPR 50,000 profit a month by selling lunch momo to office workers." Who are the customers? What counts as success?</li>
+<li><strong>Data Understanding:</strong> <em>What do I know?</em> Visit the area, count people walking past at lunch, check competitors' prices, ask friends.</li>
+<li><strong>Data Preparation:</strong> <em>Get the ingredients ready.</em> Put the notes into one clean list, remove double-counted shops, fix the prices into the same unit.</li>
+<li><strong>Modelling:</strong> <em>Cook the recipe.</em> Calculate the expected customers, the best price, the break-even point.</li>
+<li><strong>Evaluation:</strong> <em>Taste before serving.</em> Does the plan really meet the NPR 50,000 goal? Did we miss something, like the rent increase?</li>
+<li><strong>Deployment:</strong> <em>Open the shop.</em> Put the plan into action, train staff, and keep watching the numbers.</li>
+</ol>
+<p>And if the tasting fails, you go <strong>back</strong> to an earlier step. CRISP-DM is a <strong>cycle</strong>, not a straight line.</p>
+</div>
+<div class="highlight"><pre><span></span><code><span class="c1"># Drawing the CRISP-DM cycle</span>
+<span class="n">phases</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"1. Business</span><span class="se">\n</span><span class="s2">Understanding"</span><span class="p">,</span> <span class="s2">"2. Data</span><span class="se">\n</span><span class="s2">Understanding"</span><span class="p">,</span> <span class="s2">"3. Data</span><span class="se">\n</span><span class="s2">Preparation"</span><span class="p">,</span>
+          <span class="s2">"4. Modelling"</span><span class="p">,</span> <span class="s2">"5. Evaluation"</span><span class="p">,</span> <span class="s2">"6. Deployment"</span><span class="p">]</span>
+<span class="n">angles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">90</span> <span class="o">-</span> <span class="mi">360</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">phases</span><span class="p">),</span> <span class="n">endpoint</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>   <span class="c1"># clockwise from the top</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">angles</span><span class="p">))</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">angles</span><span class="p">))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">phases</span><span class="p">)):</span>
+    <span class="n">j</span> <span class="o">=</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">phases</span><span class="p">)</span>                                <span class="c1"># the next phase</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.8</span><span class="p">,</span> <span class="n">y</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.8</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.8</span><span class="p">,</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.8</span><span class="p">),</span>
+                <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"grey"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                                <span class="n">connectionstyle</span><span class="o">=</span><span class="s2">"arc3,rad=-0.25"</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">phases</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span>
+            <span class="n">bbox</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.5"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#ffe0b2"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"#e3f2fd"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"grey"</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"DATA"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1565c0"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">1.4</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">1.4</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"The CRISP-DM cycle (today's focus: phase 1)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<p><img alt="png" src="../04_crisp_dm_project_files/04_crisp_dm_project_5_0.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Key question</th>
+<th>Typical output</th>
+<th>In this course</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Business Understanding</td>
+<td>What problem, for whom, and how will we know we succeeded?</td>
+<td>Concept note, project charter</td>
+<td><strong>Today</strong></td>
+</tr>
+<tr>
+<td>2. Data Understanding</td>
+<td>What data exists? Is it good enough?</td>
+<td>Data description, first look</td>
+<td>Sessions 1.2, 1.5, Module 2</td>
+</tr>
+<tr>
+<td>3. Data Preparation</td>
+<td>How do we clean and shape it?</td>
+<td>Clean dataset, cleaning log</td>
+<td>Session 1.3</td>
+</tr>
+<tr>
+<td>4. Modelling</td>
+<td>What analysis or model answers the question?</td>
+<td>Charts, statistics, ML models</td>
+<td>Modules 2–3</td>
+</tr>
+<tr>
+<td>5. Evaluation</td>
+<td>Does it really answer the business question?</td>
+<td>Findings checked against the goals</td>
+<td>Every module</td>
+</tr>
+<tr>
+<td>6. Deployment</td>
+<td>How do people use the results?</td>
+<td>Report, dashboard, presentation</td>
+<td>Final presentation</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition predict">
+<p class="admonition-title">🤔 Think about it</p>
+<p>Which phase do you think takes the most time in a real project? (Most surveys say <strong>Data Preparation</strong>, often more than half the time. That's why Session 1.3 was so important.)</p>
+</div>
+<h2 id="3-phase-1-deep-dive-business-understanding">3. Phase 1 deep-dive: Business Understanding<a class="headerlink" href="#3-phase-1-deep-dive-business-understanding" title="Permanent link">&para;</a></h2>
+<p>Business Understanding answers six questions. Remember them as <strong>"P-O-S-S-D-T"</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Question</th>
+<th>Tip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P</strong>roblem statement</td>
+<td>What is wrong or unknown, for whom, and why does it matter?</td>
+<td>One or two sentences, with numbers if possible</td>
+</tr>
+<tr>
+<td><strong>O</strong>bjectives</td>
+<td>What exactly will we find out or build?</td>
+<td>Make them <strong>SMART</strong> (see below)</td>
+</tr>
+<tr>
+<td><strong>S</strong>uccess metrics</td>
+<td>How will we know the project worked?</td>
+<td>Something you can measure</td>
+</tr>
+<tr>
+<td><strong>S</strong>takeholders</td>
+<td>Who cares about the result? Who decides?</td>
+<td>Name the roles</td>
+</tr>
+<tr>
+<td><strong>D</strong>ata sources</td>
+<td>Where will the data come from?</td>
+<td>Must be available <em>now</em>, with a link</td>
+</tr>
+<tr>
+<td><strong>T</strong>imeline &amp; scope</td>
+<td>What is in, what is out, and by when?</td>
+<td>Saying "no" to extras keeps you on time</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">💡 SMART objectives</p>
+<ul>
+<li><strong>S</strong>pecific: clear about what and who. <em>"Analyse weekday bookings"</em>, not <em>"Look at tourism"</em>.</li>
+<li><strong>M</strong>easurable: has a number. <em>"Increase by 20%"</em>.</li>
+<li><strong>A</strong>chievable: possible with your data, skills and time.</li>
+<li><strong>R</strong>elevant: matters to the stakeholder.</li>
+<li><strong>T</strong>ime-bound: has a deadline. <em>"By the end of Module 3"</em>.</li>
+</ul>
+</div>
+<h2 id="4-worked-example-chitlang-homestay-wants-more-weekday-guests">4. Worked example: Chitlang homestay wants more weekday guests<a class="headerlink" href="#4-worked-example-chitlang-homestay-wants-more-weekday-guests" title="Permanent link">&para;</a></h2>
+<div class="admonition analogy">
+<p class="admonition-title">🏡 The story</p>
+<p>Aama runs a homestay in Chitlang. On Fridays and Saturdays it is full of guests from Kathmandu who come for strawberries, Kulekhani boating and the local wine. From Sunday to Thursday, she feels it is "almost empty". She asks your team: <em>"How can I get more weekday guests?"</em></p>
+</div>
+<p>Here is how a team would fill in Business Understanding:</p>
+<p><strong>Problem statement:</strong>
+<em>"The homestay believes weekday (Sunday–Thursday) occupancy is much lower than at weekends, so rooms and staff are idle for five days a week. We will use 2025 booking records to measure the weekday gap and identify which guest groups, channels and activities could fill weekday rooms."</em></p>
+<p><strong>SMART objectives:</strong></p>
+<ol>
+<li>Measure the number of bookings and nights for each day of the week in 2025 (by week 6).</li>
+<li>Compare weekday and weekend guests by origin, booking channel, room type and activity (by week 8).</li>
+<li>Recommend at least <strong>two</strong> weekday offers, each supported by the data, for example a "Weekday Wine &amp; Strawberry" package (by week 10).</li>
+</ol>
+<p><strong>Success metrics:</strong></p>
+<ul>
+<li>The analysis clearly shows the size of the weekday gap (in bookings and nights).</li>
+<li>Each recommendation is linked to at least one chart or number.</li>
+<li>Business target for Aama: weekday bookings <strong>+15%</strong> over the next season (measured later, after deployment).</li>
+</ul>
+<p><strong>Stakeholders:</strong> Aama (owner and decision maker), homestay staff, the local homestay association, guests, and the team (analysts).</p>
+<p><strong>Data sources:</strong> <code>chitlang_homestay.csv</code> (700 bookings in 2025); optional: Nepal Tourism Board visitor statistics, public holiday calendar.</p>
+<p><strong>Scope:</strong></p>
+<table>
+<thead>
+<tr>
+<th>✅ In scope</th>
+<th>❌ Out of scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bookings, nights, guests by weekday</td>
+<td>Building a booking website</td>
+</tr>
+<tr>
+<td>Guest origin, channel, activity</td>
+<td>Price-setting for all Chitlang homestays</td>
+</tr>
+<tr>
+<td>2–3 recommendations</td>
+<td>Measuring the actual result next season</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Timeline:</strong> Week 4 concept note → week 6 clean data and first summaries → week 8 charts and comparisons → week 10 recommendations → final presentation.</p>
+<h2 id="5-data-feasibility-check-can-our-data-answer-the-question">5. Data feasibility check: can our data answer the question?<a class="headerlink" href="#5-data-feasibility-check-can-our-data-answer-the-question" title="Permanent link">&para;</a></h2>
+<p>Before promising anything, peek at the data. This is the bridge between Business Understanding and Data Understanding.</p>
+<div class="highlight"><pre><span></span><code><span class="n">homestay</span> <span class="o">=</span> <span class="n">load_data</span><span class="p">(</span><span class="s2">"chitlang_homestay.csv"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shape:"</span><span class="p">,</span> <span class="n">homestay</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">homestay</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Shape: (700, 11)
+</code></pre></div>
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>booking_id</th>
+      <th>check_in</th>
+      <th>nights</th>
+      <th>guests</th>
+      <th>room_type</th>
+      <th>guest_origin</th>
+      <th>booking_channel</th>
+      <th>price_per_night_npr</th>
+      <th>activity</th>
+      <th>rating</th>
+      <th>total_bill_npr</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>CH-2401</td>
+      <td>2025-01-02</td>
+      <td>5</td>
+      <td>1</td>
+      <td>Standard</td>
+      <td>India</td>
+      <td>Booking Website</td>
+      <td>2610.0</td>
+      <td>Hiking</td>
+      <td>3.9</td>
+      <td>13050.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>CH-2594</td>
+      <td>2025-01-03</td>
+      <td>3</td>
+      <td>2</td>
+      <td>Standard</td>
+      <td>Kathmandu Valley</td>
+      <td>Facebook</td>
+      <td>2550.0</td>
+      <td>Strawberry Picking</td>
+      <td>4.5</td>
+      <td>7650.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>CH-2577</td>
+      <td>2025-01-04</td>
+      <td>3</td>
+      <td>2</td>
+      <td>Deluxe</td>
+      <td>Other Nepal</td>
+      <td>Booking Website</td>
+      <td>4050.0</td>
+      <td>Hiking</td>
+      <td>3.9</td>
+      <td>12150.0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>CH-2132</td>
+      <td>2025-01-04</td>
+      <td>3</td>
+      <td>4</td>
+      <td>Family Cottage</td>
+      <td>Kathmandu Valley</td>
+      <td>Facebook</td>
+      <td>6420.0</td>
+      <td>Kulekhani Boating</td>
+      <td>3.8</td>
+      <td>19260.0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>CH-2653</td>
+      <td>2025-01-04</td>
+      <td>2</td>
+      <td>1</td>
+      <td>Standard</td>
+      <td>Other International</td>
+      <td>Facebook</td>
+      <td>2580.0</td>
+      <td>Strawberry Picking</td>
+      <td>3.9</td>
+      <td>5160.0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="highlight"><pre><span></span><code><span class="c1"># Which columns do we have? Can they answer our objectives?</span>
+<span class="nb">list</span><span class="p">(</span><span class="n">homestay</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>['booking_id',
+ 'check_in',
+ 'nights',
+ 'guests',
+ 'room_type',
+ 'guest_origin',
+ 'booking_channel',
+ 'price_per_night_npr',
+ 'activity',
+ 'rating',
+ 'total_bill_npr']
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># Objective 1 needs the day of the week: convert check_in to a real date first</span>
+<span class="n">homestay</span><span class="p">[</span><span class="s2">"check_in"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">homestay</span><span class="p">[</span><span class="s2">"check_in"</span><span class="p">])</span>
+<span class="n">homestay</span><span class="p">[</span><span class="s2">"weekday"</span><span class="p">]</span> <span class="o">=</span> <span class="n">homestay</span><span class="p">[</span><span class="s2">"check_in"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">day_name</span><span class="p">()</span>
+<span class="n">homestay</span><span class="p">[</span><span class="s2">"weekday"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>weekday
+Sunday       110
+Thursday     106
+Saturday     102
+Wednesday     98
+Tuesday       96
+Friday        95
+Monday        93
+Name: count, dtype: int64
+</code></pre></div>
+<div class="admonition predict">
+<p class="admonition-title">🤔 Surprise!</p>
+<p>Aama said weekdays were "almost empty". But <strong>check-ins</strong> are spread quite evenly over all seven days. What could explain the difference between her feeling and the data?</p>
+</div>
+<div class="highlight"><pre><span></span><code><span class="c1"># Weekend check-ins (Friday, Saturday) vs weekday check-ins: how long do guests stay?</span>
+<span class="n">homestay</span><span class="p">[</span><span class="s2">"is_weekend"</span><span class="p">]</span> <span class="o">=</span> <span class="n">homestay</span><span class="p">[</span><span class="s2">"weekday"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"Friday"</span><span class="p">,</span> <span class="s2">"Saturday"</span><span class="p">])</span>
+<span class="n">homestay</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"is_weekend"</span><span class="p">)[[</span><span class="s2">"nights"</span><span class="p">,</span> <span class="s2">"guests"</span><span class="p">,</span> <span class="s2">"total_bill_npr"</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>nights</th>
+      <th>guests</th>
+      <th>total_bill_npr</th>
+    </tr>
+    <tr>
+      <th>is_weekend</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>False</th>
+      <td>2.2</td>
+      <td>2.5</td>
+      <td>8869.8</td>
+    </tr>
+    <tr>
+      <th>True</th>
+      <td>2.5</td>
+      <td>2.6</td>
+      <td>10321.8</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>Weekend guests stay a little longer and spend more, so weekends <em>feel</em> busier. This is exactly why we check the data <strong>before</strong> writing the final objectives. The data has changed the question: maybe the real issue is <strong>weekday revenue per booking</strong>, not the number of bookings.</p>
+<div class="admonition tip">
+<p class="admonition-title">💡 Feasibility checklist</p>
+<ul>
+<li>✅ <strong>We can answer:</strong> bookings by weekday, nights, spending, origin, channel, activity.</li>
+<li>⚠️ <strong>Partly:</strong> "occupancy" needs room capacity, which the data does not include. We would have to ask Aama how many rooms she has.</li>
+<li>❌ <strong>We cannot answer:</strong> why people did <em>not</em> come (no data on people who never booked), or competitors' prices.</li>
+</ul>
+<p>Writing these limits down early is a sign of a professional analyst, not a weak one.</p>
+</div>
+<h3 id="your-turn">✍️ Your turn<a class="headerlink" href="#your-turn" title="Permanent link">&para;</a></h3>
+<p>Check one more feasibility question: which <strong>booking channel</strong> brings the most weekday guests? Filter the weekday rows (<code>is_weekend == False</code>) and use <code>value_counts()</code> on <code>booking_channel</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># ✍️ Write your code below</span>
+</code></pre></div>
+<details>
+<summary>👀 Show answer</summary>
+<div class="highlight"><pre><span></span><code><span class="n">weekday_rows</span> <span class="o">=</span> <span class="n">homestay</span><span class="p">[</span><span class="n">homestay</span><span class="p">[</span><span class="s2">"is_weekend"</span><span class="p">]</span> <span class="o">==</span> <span class="kc">False</span><span class="p">]</span>
+<span class="n">weekday_rows</span><span class="p">[</span><span class="s2">"booking_channel"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+</code></pre></div>
+<p>If Facebook brings the most weekday guests, one recommendation could be weekday offers advertised on Facebook.</p>
+</details>
+<h2 id="6-good-vs-bad-problem-statements">6. Good vs bad problem statements<a class="headerlink" href="#6-good-vs-bad-problem-statements" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>❌ Weak</th>
+<th>Why it is weak</th>
+<th>✅ Better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Analyse tourism in Nepal."</td>
+<td>Too big, no stakeholder, no measure</td>
+<td>"Which months and source countries drive foreign arrivals to Pokhara (2015–2024), to help hotels plan staff?"</td>
+</tr>
+<tr>
+<td>"Use AI to predict the stock market."</td>
+<td>Not achievable, no clear user</td>
+<td>"Do NEPSE banking stock returns move with the NRB policy rate? A descriptive study for retail investors."</td>
+</tr>
+<tr>
+<td>"Look at student data."</td>
+<td>No question at all</td>
+<td>"Do study hours and attendance explain SEE maths scores in Makwanpur schools, to guide extra classes?"</td>
+</tr>
+<tr>
+<td>"Make a dashboard."</td>
+<td>A dashboard is an output, not a problem</td>
+<td>"Help a sahakari manager see late loan repayments by occupation each month, to target reminders."</td>
+</tr>
+</tbody>
+</table>
+<p>A good problem statement names <strong>who</strong>, <strong>what</strong>, <strong>why it matters</strong> and <strong>what data</strong> you will use.</p>
+<h2 id="7-project-idea-seeds-for-nepal">7. Project idea seeds for Nepal 🌱<a class="headerlink" href="#7-project-idea-seeds-for-nepal" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Idea</th>
+<th>Possible open data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Remittance inflows and their link to household spending</td>
+<td><a href="https://www.nrb.org.np/category/monthly-statistics/">NRB statistics</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tourist arrivals by country and month</td>
+<td><a href="https://www.tourism.gov.np/">Nepal Tourism Board / MoCTCA statistics</a>, Kaggle</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Air quality in Kathmandu and the seasons</td>
+<td><a href="https://openaq.org/">OpenAQ</a>, Kaggle</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Road accidents by province and vehicle type</td>
+<td><a href="https://opendatanepal.com/">Open Data Nepal</a>, Nepal Police reports</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Food prices at Kalimati vegetable market</td>
+<td><a href="https://kalimatimarket.gov.np/">Kalimati market daily prices</a>, Kaggle</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Earthquake 2015 damage and rebuilding</td>
+<td><a href="https://opendatanepal.com/">Open Data Nepal</a>, HDX</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Literacy and school enrolment by district</td>
+<td><a href="https://data.worldbank.org/country/nepal">World Bank Open Data</a>, Census 2021</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Electricity access and use</td>
+<td><a href="https://data.worldbank.org/country/nepal">World Bank Open Data</a>, NEA annual reports</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Digital payments growth (wallets, QR)</td>
+<td><a href="https://www.nrb.org.np/">NRB payment systems reports</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Climate: rainfall and temperature trends</td>
+<td><a href="https://climateknowledgeportal.worldbank.org/country/nepal">World Bank Climate Portal</a>, Kaggle</td>
+</tr>
+</tbody>
+</table>
+<p>You can also use the course datasets (momo shop, cooperative loans, homestay) for practice, but your team project should use a <strong>real, public</strong> dataset.</p>
+<h2 id="8-how-to-find-and-judge-a-dataset">8. How to find and judge a dataset<a class="headerlink" href="#8-how-to-find-and-judge-a-dataset" title="Permanent link">&para;</a></h2>
+<div class="admonition analogy">
+<p class="admonition-title">🍛 Nepali analogy</p>
+<p>Choosing a dataset is like choosing a second-hand bike: check the <strong>papers</strong> (where it came from), <strong>look underneath</strong> (missing parts), and <strong>take a test ride</strong> (load it and try one question) before you buy.</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" disabled/> <strong>Source:</strong> Who made it? Is it an official or trustworthy source? Is there a link?</li>
+<li class="task-list-item"><input type="checkbox" disabled/> <strong>Licence:</strong> Are you allowed to use it for study?</li>
+<li class="task-list-item"><input type="checkbox" disabled/> <strong>Size:</strong> At least a few hundred rows and several useful columns.</li>
+<li class="task-list-item"><input type="checkbox" disabled/> <strong>Time:</strong> Does it cover the years you care about? Is it recent enough?</li>
+<li class="task-list-item"><input type="checkbox" disabled/> <strong>Columns:</strong> Do the columns match your objectives? (Do the feasibility check from section 5!)</li>
+<li class="task-list-item"><input type="checkbox" disabled/> <strong>Quality:</strong> How many missing values? Odd codes? Documentation for the columns?</li>
+<li class="task-list-item"><input type="checkbox" disabled/> <strong>Format:</strong> CSV or Excel is easiest. A PDF table means extra cleaning work.</li>
+<li class="task-list-item"><input type="checkbox" disabled/> <strong>Ethics:</strong> Does it contain personal information? If yes, is it anonymised?</li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">🚨 Ethics reminder</p>
+<p>Never use data with names, phone numbers or citizenship numbers of real people unless it is officially anonymised and you have permission. "I found it online" is not permission.</p>
+</div>
+<h2 id="9-team-charter-who-does-what">9. Team charter: who does what?<a class="headerlink" href="#9-team-charter-who-does-what" title="Permanent link">&para;</a></h2>
+<p>Every team member does some of everything, but each person <strong>leads</strong> one area.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Leads on</th>
+<th>Good fit if you...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Project lead</strong></td>
+<td>Timeline, meetings, submitting on time</td>
+<td>like organising and reminding people</td>
+</tr>
+<tr>
+<td><strong>Data wrangler</strong></td>
+<td>Finding, loading and cleaning the data</td>
+<td>enjoy puzzles and detail</td>
+</tr>
+<tr>
+<td><strong>Visualiser</strong></td>
+<td>Charts and dashboards</td>
+<td>have an eye for design</td>
+</tr>
+<tr>
+<td><strong>Storyteller / presenter</strong></td>
+<td>Report writing, slides, final presentation</td>
+<td>like explaining things to people</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="n">TEAM</span> <span class="n">CHARTER</span>
+<span class="n">Team</span> <span class="n">name</span><span class="p">:</span> <span class="n">__________________</span>        <span class="n">Members</span> <span class="o">&amp;</span> <span class="n">roles</span><span class="p">:</span>
+  <span class="n">Project</span> <span class="n">lead</span><span class="p">:</span> <span class="n">__________</span>  <span class="n">Data</span> <span class="n">wrangler</span><span class="p">:</span> <span class="n">__________</span>
+  <span class="n">Visualiser</span><span class="p">:</span>   <span class="n">__________</span>  <span class="n">Storyteller</span><span class="p">:</span>   <span class="n">__________</span>
+
+<span class="n">How</span> <span class="n">we</span> <span class="n">communicate</span><span class="p">:</span> <span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span> <span class="n">Viber</span><span class="o">/</span><span class="n">WhatsApp</span> <span class="n">group</span><span class="p">,</span> <span class="n">reply</span> <span class="n">within</span> <span class="mi">24</span> <span class="n">hours</span><span class="p">)</span>
+<span class="n">Meeting</span> <span class="n">time</span><span class="p">:</span>       <span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span> <span class="n">every</span> <span class="n">Sunday</span> <span class="mi">7</span> <span class="n">pm</span><span class="p">,</span> <span class="mi">30</span> <span class="n">minutes</span> <span class="n">online</span><span class="p">)</span>
+<span class="n">How</span> <span class="n">we</span> <span class="n">decide</span><span class="p">:</span>      <span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span> <span class="n">discuss</span><span class="p">,</span> <span class="n">then</span> <span class="n">majority</span> <span class="n">vote</span><span class="p">;</span> <span class="n">lead</span> <span class="n">breaks</span> <span class="n">ties</span><span class="p">)</span>
+<span class="n">If</span> <span class="n">someone</span> <span class="n">misses</span> <span class="n">a</span> <span class="n">deadline</span><span class="p">:</span> <span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span> <span class="n">message</span> <span class="n">the</span> <span class="n">group</span> <span class="n">first</span><span class="p">,</span> <span class="n">then</span> <span class="n">inform</span> <span class="n">the</span> <span class="n">instructor</span><span class="p">)</span>
+<span class="n">Tools</span><span class="p">:</span>              <span class="p">(</span><span class="n">Google</span> <span class="n">Colab</span><span class="p">,</span> <span class="n">shared</span> <span class="n">Google</span> <span class="n">Drive</span> <span class="n">folder</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+<span class="n">Signed</span><span class="p">:</span>             <span class="n">______</span>  <span class="n">______</span>  <span class="n">______</span>  <span class="n">______</span>
+</code></pre></div>
+<h2 id="class-activity-problem-pitch-speed-round">🎲 Class activity: "Problem pitch" speed round<a class="headerlink" href="#class-activity-problem-pitch-speed-round" title="Permanent link">&para;</a></h2>
+<div class="admonition activity">
+<p class="admonition-title">🎲 Class activity (20 minutes)</p>
+<ol>
+<li>In teams, pick one idea seed (or your own) and spend <strong>5 minutes</strong> preparing a pitch using <strong>P-O-S-S-D-T</strong>.</li>
+<li>Each team gets <strong>60 seconds</strong> to pitch. A timer runs; when it rings, stop talking!</li>
+<li>The other teams hold up cards: 🟢 clear and doable, 🟡 good idea but too big or vague, 🔴 no data or no clear question.</li>
+<li>Each team gets one question from the class, such as <em>"Where exactly is your data?"</em> or <em>"Who will use your result?"</em></li>
+<li>Teams improve their problem statement for 3 minutes based on the feedback.</li>
+</ol>
+</div>
+<h2 id="common-mistakes">⚠️ Common mistakes<a class="headerlink" href="#common-mistakes" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">⚠️ Watch out</p>
+<ul>
+<li><strong>Choosing a dataset first and inventing a question later.</strong> Start with the question, then check the data can answer it.</li>
+<li><strong>Problems that are too big</strong> ("Nepal's economy"). Narrow by place, time and group.</li>
+<li><strong>No success metric.</strong> If you can't say how to measure success, you can't evaluate the project.</li>
+<li><strong>Promising prediction or AI when the data is too small.</strong> Descriptive analysis done well is valuable.</li>
+<li><strong>Data sources without links</strong>, or data that "a friend will send later". Get the data <strong>before</strong> submitting.</li>
+<li><strong>One person doing everything.</strong> Use the team charter and share the work.</li>
+</ul>
+</div>
+<h2 id="quick-quiz">✅ Quick quiz<a class="headerlink" href="#quick-quiz" title="Permanent link">&para;</a></h2>
+<p><strong>1.</strong> List the 6 phases of CRISP-DM in order.</p>
+<details>
+<summary>👀 Answer</summary>
+<p>Business Understanding → Data Understanding → Data Preparation → Modelling → Evaluation → Deployment (and back again when needed).</p>
+</details>
+<p><strong>2.</strong> Make this objective SMART: <em>"Look at momo sales."</em></p>
+<details>
+<summary>👀 Answer</summary>
+<p>For example: <em>"By week 8, measure how daily momo plates sold change with temperature and festivals in 2025, and identify the two momo types with the biggest winter increase."</em></p>
+</details>
+<p><strong>3.</strong> In the homestay example, why did we check the data before finalising the objectives?</p>
+<details>
+<summary>👀 Answer</summary>
+<p>Because the data showed that check-ins were spread fairly evenly across the week, which challenged Aama's belief. The feasibility check also showed what the data <strong>cannot</strong> answer (occupancy needs room capacity). It is cheaper to change a question on day 1 than in week 10.</p>
+</details>
+<p><strong>4.</strong> Name two stakeholders for a project on late sahakari loan repayments.</p>
+<details>
+<summary>👀 Answer</summary>
+<p>For example: the cooperative manager (decision maker), loan officers, the board, the members (borrowers), and the regulator (Department of Cooperatives).</p>
+</details>
+<h2 id="assignment-connection-team-project-problem-selection-1-10">📝 Assignment connection: Team Project Problem Selection #1 (10%)<a class="headerlink" href="#assignment-connection-team-project-problem-selection-1-10" title="Permanent link">&para;</a></h2>
+<p>Your team submits a <strong>2–3 page concept note</strong>. Use this checklist, which follows the rubric:</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" disabled/> <strong>Problem statement:</strong> who, what, why it matters, which data. <em>(20%)</em></li>
+<li class="task-list-item"><input type="checkbox" disabled/> <strong>Objectives &amp; success metrics:</strong> 2–4 SMART objectives, each with a way to measure success. <em>(20%)</em></li>
+<li class="task-list-item"><input type="checkbox" disabled/> <strong>Data sources:</strong> name, <strong>link</strong>, size, columns, and your feasibility check (what it can and cannot answer). <em>(20%)</em></li>
+<li class="task-list-item"><input type="checkbox" disabled/> <strong>Scope &amp; timeline:</strong> in-scope / out-of-scope table and a week-by-week plan. <em>(15%)</em></li>
+<li class="task-list-item"><input type="checkbox" disabled/> <strong>Team charter:</strong> roles, communication, meeting plan, decision rules. <em>(10%)</em></li>
+<li class="task-list-item"><input type="checkbox" disabled/> <strong>Concept note quality:</strong> clear headings, short paragraphs, correct references. <em>(10%)</em></li>
+<li class="task-list-item"><input type="checkbox" disabled/> <strong>Accountability:</strong> everyone contributes; note any AI tools used and how. <em>(5%)</em></li>
+</ul>
+<h3 id="concept-note-template-copy-and-fill-in">Concept note template (copy and fill in)<a class="headerlink" href="#concept-note-template-copy-and-fill-in" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">CONCEPT</span> <span class="n">NOTE</span> <span class="err">—</span> <span class="p">[</span><span class="n">Project</span> <span class="n">title</span><span class="p">]</span>
+<span class="n">Team</span><span class="p">:</span> <span class="p">[</span><span class="n">name</span><span class="p">]</span>     <span class="n">Members</span><span class="p">:</span> <span class="p">[</span><span class="n">names</span> <span class="ow">and</span> <span class="n">roles</span><span class="p">]</span>     <span class="n">Date</span><span class="p">:</span> <span class="p">[</span> <span class="p">]</span>
+
+<span class="mf">1.</span> <span class="n">Background</span> <span class="p">(</span><span class="mi">3</span><span class="err">–</span><span class="mi">5</span> <span class="n">sentences</span><span class="p">):</span> <span class="n">Why</span> <span class="n">does</span> <span class="n">this</span> <span class="n">topic</span> <span class="n">matter</span> <span class="ow">in</span> <span class="n">Nepal</span><span class="err">?</span>
+<span class="mf">2.</span> <span class="n">Problem</span> <span class="n">statement</span> <span class="p">(</span><span class="mi">1</span><span class="err">–</span><span class="mi">2</span> <span class="n">sentences</span><span class="p">):</span> <span class="n">Who</span> <span class="ow">is</span> <span class="n">affected</span><span class="p">,</span> <span class="n">what</span> <span class="ow">is</span> <span class="n">unknown</span> <span class="ow">or</span> <span class="n">wrong</span><span class="p">,</span> <span class="n">why</span> <span class="n">it</span> <span class="n">matters</span><span class="o">.</span>
+<span class="mf">3.</span> <span class="n">Objectives</span> <span class="p">(</span><span class="n">SMART</span><span class="p">):</span>
+   <span class="n">O1</span><span class="p">:</span> <span class="o">...</span>
+   <span class="n">O2</span><span class="p">:</span> <span class="o">...</span>
+   <span class="n">O3</span><span class="p">:</span> <span class="o">...</span>
+<span class="mf">4.</span> <span class="n">Success</span> <span class="n">metrics</span><span class="p">:</span> <span class="n">How</span> <span class="n">we</span> <span class="n">will</span> <span class="n">know</span> <span class="n">each</span> <span class="n">objective</span> <span class="ow">is</span> <span class="n">met</span><span class="o">.</span>
+<span class="mf">5.</span> <span class="n">Stakeholders</span><span class="p">:</span> <span class="n">Who</span> <span class="n">will</span> <span class="n">use</span> <span class="n">the</span> <span class="n">results</span><span class="p">,</span> <span class="ow">and</span> <span class="n">how</span><span class="o">.</span>
+<span class="mf">6.</span> <span class="n">Data</span> <span class="n">sources</span><span class="p">:</span>
+   <span class="o">-</span> <span class="n">Name</span><span class="p">:</span> <span class="o">...</span>   <span class="n">Link</span><span class="p">:</span> <span class="n">https</span><span class="p">:</span><span class="o">//...</span>   <span class="n">Rows</span> <span class="n">x</span> <span class="n">columns</span><span class="p">:</span> <span class="o">...</span>   <span class="n">Years</span><span class="p">:</span> <span class="o">...</span>
+   <span class="o">-</span> <span class="n">Feasibility</span> <span class="n">check</span><span class="p">:</span> <span class="n">can</span> <span class="n">answer</span> <span class="o">...</span> <span class="o">/</span> <span class="n">cannot</span> <span class="n">answer</span> <span class="o">...</span>
+<span class="mf">7.</span> <span class="n">Scope</span><span class="p">:</span> <span class="n">In</span> <span class="n">scope</span><span class="p">:</span> <span class="o">...</span>   <span class="n">Out</span> <span class="n">of</span> <span class="n">scope</span><span class="p">:</span> <span class="o">...</span>
+<span class="mf">8.</span> <span class="n">Timeline</span><span class="p">:</span> <span class="n">Week</span> <span class="mi">4</span><span class="p">:</span> <span class="o">...</span> <span class="o">|</span> <span class="n">Week</span> <span class="mi">6</span><span class="p">:</span> <span class="o">...</span> <span class="o">|</span> <span class="n">Week</span> <span class="mi">8</span><span class="p">:</span> <span class="o">...</span> <span class="o">|</span> <span class="n">Week</span> <span class="mi">10</span><span class="p">:</span> <span class="o">...</span> <span class="o">|</span> <span class="n">Final</span><span class="p">:</span> <span class="o">...</span>
+<span class="mf">9.</span> <span class="n">Risks</span> <span class="o">&amp;</span> <span class="n">ethics</span><span class="p">:</span> <span class="p">(</span><span class="n">missing</span> <span class="n">data</span><span class="p">,</span> <span class="n">privacy</span><span class="p">,</span> <span class="n">team</span> <span class="n">availability</span><span class="p">)</span>
+<span class="mf">10.</span> <span class="n">Team</span> <span class="n">charter</span><span class="p">:</span> <span class="p">(</span><span class="n">paste</span> <span class="n">the</span> <span class="n">charter</span> <span class="kn">from</span><span class="w"> </span><span class="nn">section</span> <span class="mi">9</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="go-further">📚 Go further<a class="headerlink" href="#go-further" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Course Reader: <strong>Module 06 – CRISP-DM</strong> (pp. 181–194).</li>
+<li><a href="https://en.wikipedia.org/wiki/Cross-industry_standard_process_for_data_mining">CRISP-DM on Wikipedia</a>: a short, clear overview with the classic diagram.</li>
+<li><a href="https://data.worldbank.org/country/nepal">World Bank Open Data: Nepal</a> and <a href="https://opendatanepal.com/">Open Data Nepal</a> to start your dataset hunt.</li>
+</ul>
+<h2 id="new-words">🗣️ New words<a class="headerlink" href="#new-words" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Plain meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRISP-DM</td>
+<td>A 6-phase cycle for running a data project</td>
+</tr>
+<tr>
+<td>Business Understanding</td>
+<td>Phase 1: agreeing on the problem and goals</td>
+</tr>
+<tr>
+<td>Stakeholder</td>
+<td>Anyone who cares about or is affected by the result</td>
+</tr>
+<tr>
+<td>SMART</td>
+<td>Specific, Measurable, Achievable, Relevant, Time-bound</td>
+</tr>
+<tr>
+<td>Success metric</td>
+<td>A measurable sign that the project worked</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>What the project will and will not do</td>
+</tr>
+<tr>
+<td>Feasibility check</td>
+<td>A quick test that the data can answer your question</td>
+</tr>
+<tr>
+<td>Concept note</td>
+<td>A short document proposing the project</td>
+</tr>
+<tr>
+<td>Team charter</td>
+<td>A team's agreement on roles and ways of working</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../03_data_cleaning/" class="btn btn-neutral float-left" title="1.3 Data Cleaning"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../05_lab_practice/" class="btn btn-neutral float-right" title="1.5 Lab: Unseen Dataset">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Copyright &copy; 2026 - Aayush Raj Regmi</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Aayush181509/MSAI-Tech510" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../03_data_cleaning/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../05_lab_practice/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
