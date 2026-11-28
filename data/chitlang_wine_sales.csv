@@ -1,0 +1,97 @@
+month,product,units_sold,unit_price_npr,revenue_npr,main_channel
+2024-01,Kiwi Wine,308,1200,369600,Shop
+2024-02,Kiwi Wine,309,1200,370800,Hotel Supply
+2024-03,Kiwi Wine,350,1200,420000,Shop
+2024-04,Kiwi Wine,366,1200,439200,Shop
+2024-05,Kiwi Wine,333,1200,399600,Online
+2024-06,Kiwi Wine,310,1200,372000,Hotel Supply
+2024-07,Kiwi Wine,281,1200,337200,Hotel Supply
+2024-08,Kiwi Wine,279,1200,334800,Online
+2024-09,Kiwi Wine,318,1200,381600,Online
+2024-10,Kiwi Wine,545,1200,654000,Shop
+2024-11,Kiwi Wine,491,1200,589200,Shop
+2024-12,Kiwi Wine,503,1200,603600,Shop
+2025-01,Kiwi Wine,355,1200,426000,Shop
+2025-02,Kiwi Wine,339,1200,406800,Online
+2025-03,Kiwi Wine,414,1200,496800,Shop
+2025-04,Kiwi Wine,420,1200,504000,Hotel Supply
+2025-05,Kiwi Wine,392,1200,470400,Shop
+2025-06,Kiwi Wine,283,1200,339600,Shop
+2025-07,Kiwi Wine,318,1200,381600,Hotel Supply
+2025-08,Kiwi Wine,310,1200,372000,Shop
+2025-09,Kiwi Wine,389,1200,466800,Shop
+2025-10,Kiwi Wine,488,1200,585600,Shop
+2025-11,Kiwi Wine,465,1200,558000,Online
+2025-12,Kiwi Wine,504,1200,604800,Shop
+2024-01,Apple Wine,244,1000,244000,Shop
+2024-02,Apple Wine,244,1000,244000,Hotel Supply
+2024-03,Apple Wine,270,1000,270000,Online
+2024-04,Apple Wine,250,1000,250000,Shop
+2024-05,Apple Wine,224,1000,224000,Shop
+2024-06,Apple Wine,234,1000,234000,Hotel Supply
+2024-07,Apple Wine,226,1000,226000,Online
+2024-08,Apple Wine,212,1000,212000,Shop
+2024-09,Apple Wine,215,1000,215000,Online
+2024-10,Apple Wine,348,1000,348000,Shop
+2024-11,Apple Wine,298,1000,298000,Online
+2024-12,Apple Wine,379,1000,379000,Shop
+2025-01,Apple Wine,245,1000,245000,Online
+2025-02,Apple Wine,244,1000,244000,Online
+2025-03,Apple Wine,290,1000,290000,Shop
+2025-04,Apple Wine,291,1000,291000,Hotel Supply
+2025-05,Apple Wine,279,1000,279000,Online
+2025-06,Apple Wine,242,1000,242000,Shop
+2025-07,Apple Wine,234,1000,234000,Online
+2025-08,Apple Wine,223,1000,223000,Online
+2025-09,Apple Wine,244,1000,244000,Shop
+2025-10,Apple Wine,360,1000,360000,Shop
+2025-11,Apple Wine,408,1000,408000,Hotel Supply
+2025-12,Apple Wine,380,1000,380000,Shop
+2024-01,Local Cheese,454,650,295100,Hotel Supply
+2024-02,Local Cheese,420,650,273000,Hotel Supply
+2024-03,Local Cheese,481,650,312650,Online
+2024-04,Local Cheese,541,650,351650,Shop
+2024-05,Local Cheese,408,650,265200,Shop
+2024-06,Local Cheese,295,650,191750,Shop
+2024-07,Local Cheese,327,650,212550,Online
+2024-08,Local Cheese,357,650,232050,Shop
+2024-09,Local Cheese,435,650,282750,Shop
+2024-10,Local Cheese,651,650,423150,Shop
+2024-11,Local Cheese,629,650,408850,Hotel Supply
+2024-12,Local Cheese,569,650,369850,Shop
+2025-01,Local Cheese,452,650,293800,Hotel Supply
+2025-02,Local Cheese,482,650,313300,Shop
+2025-03,Local Cheese,600,650,390000,Shop
+2025-04,Local Cheese,532,650,345800,Shop
+2025-05,Local Cheese,454,650,295100,Shop
+2025-06,Local Cheese,446,650,289900,Shop
+2025-07,Local Cheese,389,650,252850,Online
+2025-08,Local Cheese,416,650,270400,Shop
+2025-09,Local Cheese,456,650,296400,Shop
+2025-10,Local Cheese,548,650,356200,Shop
+2025-11,Local Cheese,711,650,462150,Shop
+2025-12,Local Cheese,759,650,493350,Online
+2024-01,Strawberry Jam,252,350,88200,Online
+2024-02,Strawberry Jam,265,350,92750,Shop
+2024-03,Strawberry Jam,291,350,101850,Shop
+2024-04,Strawberry Jam,287,350,100450,Shop
+2024-05,Strawberry Jam,266,350,93100,Shop
+2024-06,Strawberry Jam,209,350,73150,Shop
+2024-07,Strawberry Jam,262,350,91700,Shop
+2024-08,Strawberry Jam,221,350,77350,Hotel Supply
+2024-09,Strawberry Jam,266,350,93100,Hotel Supply
+2024-10,Strawberry Jam,379,350,132650,Shop
+2024-11,Strawberry Jam,413,350,144550,Shop
+2024-12,Strawberry Jam,384,350,134400,Shop
+2025-01,Strawberry Jam,291,350,101850,Shop
+2025-02,Strawberry Jam,298,350,104300,Hotel Supply
+2025-03,Strawberry Jam,328,350,114800,Hotel Supply
+2025-04,Strawberry Jam,306,350,107100,Hotel Supply
+2025-05,Strawberry Jam,291,350,101850,Hotel Supply
+2025-06,Strawberry Jam,227,350,79450,Shop
+2025-07,Strawberry Jam,271,350,94850,Shop
+2025-08,Strawberry Jam,282,350,98700,Hotel Supply
+2025-09,Strawberry Jam,280,350,98000,Shop
+2025-10,Strawberry Jam,394,350,137900,Online
+2025-11,Strawberry Jam,421,350,147350,Shop
+2025-12,Strawberry Jam,450,350,157500,Shop

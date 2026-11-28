@@ -1,1 +1,10 @@
 site
+# Python / tooling
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# Files written by notebooks while executing (e.g. savefig demos)
+notebooks/*.png
+notebooks/*.csv

@@ -1,0 +1,426 @@
+invoice_id,date,customer,city,category,payment_method,amount_npr,status
+INV-1178,2025-04-03,Rita Tamang,Lalitpur,Electricity Bill,Bank Transfer,"Rs. 3,840",Late
+INV-1094,2025-06-10,Gita Maharjan,Kathmandu,Electricity Bill,Khalti,2560.0,Paid
+INV-1360,2025-06-16,Suman Pokharel,Bhaktapur,Hotel Booking,Bank Transfer,11920.0,Pending
+INV-1283,18/04/2025,Hari Sharma,Biratnagar,Tuition Fee,Bank Transfer,,Paid
+INV-1548,03/04/2025,Sunita Pokharel,Pokhara,Mobile Recharge,Bank Transfer,490.0,Paid
+INV-1220,Sep 11 2025,Hari Pokharel,Biratnagar,Hotel Booking,Bank Transfer,14850.0,Paid
+INV-1507,Jun 01 2025,Kabita Adhikari,Chitlang,Mobile Recharge,eSewa,610.0,Paid
+INV-1399,2025-02-13,Srijana Shrestha,Hetauda,Mobile Recharge,eSewa,400.0,Paid
+INV-1059,2025-02-08,Sunita Maharjan,Kathmandu,Internet Bill,Cash,1070.0,Paid
+INV-1139,23/11/2025,Dipesh Magar,Hetauda,Groceries,eSewa,5360.0,Paid
+INV-1470,10/03/2025,Sagar Shrestha,Kathmandu,Hotel Booking,Khalti,9430.0,Paid
+INV-1008,Oct 09 2025,Nabin Bhandari,Kathmandu,Tuition Fee,eSewa,37590.0,Paid
+INV-1406,2025-03-24,Sagar Tamang,Kathmandu,Electricity Bill,Khalti,,Paid
+INV-1595,2025-09-09,Manisha Limbu,Hetauda,Electricity Bill,eSewa,1150.0,Paid
+INV-1432,2025-11-26,Nabin Bhandari,Kathmandu,Mobile Recharge,Cash,290.0,late
+INV-1491,2025-09-25,Sunita Pokharel,Chitlang,Tuition Fee,Khalti,38840.0,Paid
+INV-1471,28/12/2025,Sagar Maharjan,Chitlang,Tuition Fee,Bank Transfer,,Paid
+INV-1493,Oct 06 2025,Dipesh Joshi,Bhaktapur,Bus Ticket,eSewa,810.0,Paid
+INV-1380,10/08/2025,Manisha Khadka,Bhaktapur,Electricity Bill,Cash,1900.0,Late
+INV-1581,May 30 2025,Sita Magar,Kathmandu,Internet Bill,Khalti,2240.0,Paid
+INV-1300,17/03/2025,Sita Magar,Kathmandu,Electricity Bill,eSewa,,Paid
+INV-1086,02/05/2025,Kabita Adhikari,Kathmandu,Internet Bill,eSewa,1890.0,Pending
+INV-1511,Mar 27 2025,Manisha Karki,Chitlang,Internet Bill,eSewa,1900.0,Pending
+INV-1426,Mar 13 2025,Pooja Shrestha,KTM,Internet Bill,Cash,1700.0,Paid
+INV-1455,2025-07-08,Anjali Karki,Bhaktapur,Mobile Recharge,Bank Transfer,440.0,Paid
+INV-1030,12/01/2025,Rajesh Maharjan,Kathmandu,Mobile Recharge,eSewa,160.0,Late
+INV-1000,07/10/2025,Kabita Adhikari,Kathmandu,Groceries,Cash,4290.0,Paid
+INV-1057,2025-12-09,Sita Tamang,Biratnagar,Groceries,eSewa,2880.0,Paid
+INV-1559,24/03/2025,Sita Magar,KTM,Groceries,Cash,1460.0,Late
+INV-1391,2025-10-21,Manisha Limbu,Lalitpur,Mobile Recharge,Bank Transfer,730.0,Late
+INV-1258,Jul 12 2025,Ram Limbu,Bhaktapur,Electricity Bill,eSewa,3440.0,Paid
+INV-1145,31/10/2025,Suman Pokharel,Lalitpur,Bus Ticket,eSewa,660.0,Paid
+INV-1396,2025-12-29,Manisha Tamang,Pokhara,Groceries,Khalti,5640.0,Paid
+INV-1230,2025-07-29,Bishal Sharma,Kathmandu,Groceries,Khalti,4840.0,Paid
+INV-1099,Jan 28 2025,Manisha Tamang,Kathmandu,Bus Ticket,eSewa,2210.0,Paid
+INV-1594,2025-07-07,Gita Maharjan,Bhaktapur,Electricity Bill,eSewa,1450.0,Paid
+INV-1427,2025-09-30,Sagar Tamang,Kathmandu,Electricity Bill,Bank Transfer,3560.0,Paid
+INV-1023,2025-06-11,Bishal Sharma,Kathmandu,Bus Ticket,Khalti,1720.0,Paid
+INV-1197,30/08/2025,Kabita Adhikari,Bhaktapur,Groceries,eSewa,5490.0,Paid
+INV-1125,2025-09-20,Srijana Thapa,Hetauda,Groceries,Cash,"Rs. 3,020",Paid
+INV-1060,Jan 30 2025,Rajesh Maharjan,Biratnagar,Mobile Recharge,Bank Transfer,300.0,Paid
+INV-1074,2025-06-22,Sunita Maharjan,Kathmandu,Hotel Booking,Khalti,10120.0,Paid
+INV-1122,Mar 04 2025,Manisha Khadka,Pokhara,Groceries,eSewa,4400.0,Paid
+INV-1465,2025-03-24,Nabin Adhikari,Kathmandu,Groceries,Cash,3260.0,Paid
+INV-1440,2025-08-21,Bishal Rai,Lalitpur,Electricity Bill,eSewa,3580.0,Paid
+INV-1082,2025-07-15,Suman Karki,Kathmandu,Groceries,Khalti,"Rs. 2,970",Late
+INV-1098,2025-07-20,Rita Tamang,Pokhara,Hotel Booking,Cash,5000.0,Paid
+INV-1539,2025-01-15,Srijana Shrestha,Lalitpur,Tuition Fee,Bank Transfer,35360.0,PAID
+INV-1209,25/06/2025,Bikash Shrestha,KTM,Electricity Bill,Khalti,,Paid
+INV-1254,2025-10-14,Gita Maharjan,Biratnagar,Groceries,Khalti,4450.0,Paid
+INV-1546,2025-08-28,Gita Maharjan,Lalitpur,Hotel Booking,eSewa,10210.0,late
+INV-1579,2025-04-22,Kabita Adhikari,Bhaktapur,Bus Ticket,eSewa,1720.0,Paid
+INV-1328,2025-11-13,Sagar Maharjan,Pokhara,Hotel Booking,Bank Transfer,,Paid
+INV-1119,2025-10-01,Srijana Shrestha,Pokhara,Electricity Bill,Cash,2600.0,Paid
+INV-1219,2025-12-01,Suman Pokharel,Patan,Electricity Bill,eSewa,2010.0,Paid
+INV-1185,2025-03-23,Anjali Khadka,Lalitpur,Groceries,Bank Transfer,3030.0,Late
+INV-1488,2025-05-08,Suman Karki,Kathmandu,Electricity Bill,eSewa,3990.0,Paid
+INV-1240,13/06/2025,Nabin Sharma,Kathmandu,Tuition Fee,eSewa,32070.0,Paid
+INV-1462,2025-07-13,Srijana Karki,Kathmandu,Mobile Recharge,Khalti,550.0,Paid
+INV-1322,27/11/2025,Bishal Sharma,Hetauda,Mobile Recharge,Bank Transfer,600.0,Paid
+INV-1243,Feb 11 2025,Anjali Karki,Bhaktapur,Groceries,Bank Transfer,3700.0,Pending
+INV-1056,06/11/2025,Sita Tamang, Kathmandu ,Groceries,eSewa,1530.0,Paid
+INV-1290,19/04/2025,Sita Karki,Chitlang,Internet Bill,Bank Transfer,1770.0,Pending
+INV-1419,27/12/2025,Manisha Karki,Lalitpur,Internet Bill,,2250.0,Late
+INV-1358,Jan 03 2025,Dipesh Joshi,Kathmandu,Mobile Recharge,Bank Transfer,360.0,Late
+INV-1545,2025-12-01,Hari Sharma,Bhaktapur,Internet Bill,eSewa,1180.0,Paid
+INV-1111,12/03/2025,Kabita Shrestha,Kathmandu,Electricity Bill,Cash,630.0,Paid
+INV-1265,2025-01-25,Nabin Karki,lalitpur,Tuition Fee,eSewa,"Rs. 11,430",Paid
+INV-1407,2025-07-05,Manisha Khadka,Hetauda,Tuition Fee,Khalti,6860.0,Late
+INV-1148,Sep 22 2025,Prakash Bhandari,Lalitpur,Bus Ticket,Bank Transfer,"Rs. 1,550",Paid
+INV-1196,2025-07-15,Sita Magar,lalitpur,Mobile Recharge,eSewa,Rs. 160,Paid
+INV-1337,24/07/2025,Manisha Tamang,Chitlang,Tuition Fee,Cash,28460.0,Paid
+INV-1416,2025-07-23,Sagar Sharma, Kathmandu ,Electricity Bill,eSewa,2900.0,Paid
+INV-1029,2025-04-25,Suman Pokharel,Biratnagar,Electricity Bill,Khalti,580.0,Late
+INV-1214,2025-04-19,Manisha Karki,Biratnagar,Groceries,Bank Transfer,2870.0,Paid
+INV-1092,22/10/2025,Aarati Khadka,Kathmandu,Internet Bill,Cash,1330.0,Paid
+INV-1050,2025-03-13,Sunita Pokharel,Pokhara,Groceries,eSewa,2080.0,Paid
+INV-1287,May 24 2025,Sita Karki,Bhaktapur,Electricity Bill,Bank Transfer,3920.0,Paid
+INV-1231,05/01/2025,Sagar Maharjan,Chitlang,Hotel Booking,Bank Transfer,7930.0,PAID
+INV-1250,2025-12-05,Bikash Shrestha,Biratnagar,Bus Ticket,eSewa,2410.0,Paid
+INV-1274,2025-10-03,Manisha Khadka,Biratnagar,Electricity Bill,Bank Transfer,2550.0,Paid
+INV-1577,28/03/2025,Rita Tamang,Kathmandu,Internet Bill,eSewa,1460.0,Paid
+INV-1020,Jul 15 2025,Rajesh Maharjan,Biratnagar,Hotel Booking,Cash,4530.0,Paid
+INV-1588,24/05/2025,Sita Karki,Pokhara,Bus Ticket,Cash,1940.0,Paid
+INV-1305,30/10/2025,Srijana Karki,Biratnagar,Electricity Bill,eSewa,2200.0,Paid
+INV-1172,20/03/2025,Anjali Karki,Lalitpur,Groceries,Khalti,4020.0,Paid
+INV-1336,2025-04-29,Sagar Tamang,Bhaktapur,Electricity Bill,eSewa,670.0,Paid
+INV-1004,2025-08-10,Srijana Karki,Biratnagar,Tuition Fee,Khalti,35910.0,Paid
+INV-1225,07/09/2025,Manisha Tamang,Kathmandu,Internet Bill,Cash,2180.0,Pending
+INV-1141,2025-12-26,Manisha Khadka,pokhara,Tuition Fee,Bank Transfer,35710.0,Paid
+INV-1596,24/12/2025,Kabita Shrestha,Bhaktapur,Electricity Bill,eSewa,3110.0,Paid
+INV-1387,13/05/2025,Rajesh Maharjan,Biratnagar,Tuition Fee,Cash,"Rs. 18,500",Paid
+INV-1031,2025-05-14,Dipesh Shrestha,Kathmandu,Groceries,Cash,2310.0,Paid
+INV-1566,12/05/2025,Kabita Adhikari,Lalitpur,Electricity Bill,Cash,3080.0,Late
+INV-1369,May 24 2025,Bishal Khadka,Chitlang,Bus Ticket,eSewa,,Paid
+INV-1194,2025-09-14,Nabin Karki,pokhara,Internet Bill,Cash,1200.0,Paid
+INV-1431,2025-07-15,Gita Magar,Chitlang,Hotel Booking,Khalti,,Paid
+INV-1167,Mar 19 2025,Bishal Rai,Bhaktapur,Groceries,eSewa,"Rs. 2,870",Paid
+INV-1454,2025-04-21,Anjali Khadka,KTM,Internet Bill,eSewa,2090.0,Paid
+INV-1048,2025-01-17,Sita Tamang,Kathmandu,Groceries,eSewa,5000.0,Pending
+INV-1138,2025-04-16,Bikash Bhandari,Hetauda,Bus Ticket,Bank Transfer,1150.0,Pending
+INV-1480,2025-10-24,Manisha Limbu,Chitlang,Groceries,Bank Transfer,4330.0,Late
+INV-1035,2025-04-12,Rajesh Pokharel,Biratnagar,Bus Ticket,Khalti,1810.0,Paid
+INV-1121,2025-04-26,Gita Magar,Kathmandu,Groceries,eSewa,2250.0,Paid
+INV-1144,2025-10-01,Srijana Joshi,KTM,Electricity Bill,Cash,3670.0,Pending
+INV-1456,2025-10-30,Dipesh Joshi,Biratnagar,Internet Bill,eSewa,1100.0,Pending
+INV-1564,2025-12-05,Hari Sharma,Lalitpur,Internet Bill,Khalti,"Rs. 1,480",Paid
+INV-1282,2025-10-14,Sita Tamang,Kathmandu,Groceries,Cash,3470.0,Pending
+INV-1068,2025-05-25,Gita Maharjan,Biratnagar,Electricity Bill,Cash,2900.0,Paid
+INV-1075,14/04/2025,Suman Pokharel,Pokhara,Mobile Recharge,Bank Transfer,770.0,Paid
+INV-1388,27/08/2025,Gita Tamang,Pokhara,Electricity Bill,eSewa,2370.0,Paid
+INV-1166,2025-07-28,Prakash Bhandari,Biratnagar,Electricity Bill,Khalti,3610.0,Paid
+INV-1218,2025-02-11,Bishal Sharma,Pokhara ,Hotel Booking,Cash,12440.0,PAID
+INV-1420,2025-06-16,Sagar Shrestha,Pokhara,Electricity Bill,Cash,3670.0,Paid
+INV-1118,2025-10-16,Anjali Khadka,Hetauda,Bus Ticket,Khalti,,Pending
+INV-1474,11/09/2025,Dipesh Magar,Kathmandu,Groceries,Khalti,2210.0,paid
+INV-1405,Feb 24 2025,Nabin Sharma,Chitlang,Electricity Bill,Khalti,1960.0,Paid
+INV-1306,Aug 23 2025,Sagar Tamang,Bhaktapur,Mobile Recharge,eSewa,310.0,Paid
+INV-1323,28/07/2025,Rajesh Pokharel,Lalitpur,Internet Bill,Bank Transfer,1910.0,Paid
+INV-1361,Aug 20 2025,Prakash Limbu,Kathmandu,Mobile Recharge,Khalti,Rs. 460,Paid
+INV-1282,2025-10-14,Sita Tamang,Kathmandu,Groceries,Cash,3470.0,Pending
+INV-1174,2025-12-09,Manisha Khadka,Hetauda,Hotel Booking,eSewa,13510.0,Paid
+INV-1595,2025-09-09,Manisha Limbu,Hetauda,Electricity Bill,eSewa,1150.0,Paid
+INV-1127,25/10/2025,Manisha Khadka,Lalitpur,Electricity Bill,Khalti,"Rs. 1,390",Paid
+INV-1123,Jan 04 2025,Bikash Bhandari,Pokhara ,Hotel Booking,Cash,7000.0,Paid
+INV-1293,Apr 17 2025,Nabin Karki,Bhaktapur,Electricity Bill,Khalti,3860.0,Paid
+INV-1201,Sep 07 2025,Hari Pokharel,Kathmandu,Tuition Fee,Cash,14650.0,paid
+INV-1017,Sep 28 2025,Kabita Adhikari,lalitpur,Bus Ticket,Khalti,2350.0,Pending
+INV-1475,2025-12-14,Suman Karki,Lalitpur,Bus Ticket,Bank Transfer,1980.0,Paid
+INV-1143,14/12/2025,Bishal Sharma,Pokhara,Electricity Bill,eSewa,2990.0,Paid
+INV-1128,19/01/2025,Kabita Shrestha,Hetauda,Groceries,eSewa,4630.0,Paid
+INV-1146,25/01/2025,Dipesh Shrestha,KTM,Groceries,Cash,1430.0,Paid
+INV-1199,2025-10-13,Kabita Adhikari,Kathmandu,Mobile Recharge,eSewa,720.0,Late
+INV-1279,16/06/2025,Manisha Khadka,pokhara,Bus Ticket,Khalti,2070.0,Paid
+INV-1474,11/09/2025,Dipesh Magar,Kathmandu,Groceries,Khalti,2210.0,paid
+INV-1293,Apr 17 2025,Nabin Karki,Bhaktapur,Electricity Bill,Khalti,3860.0,Paid
+INV-1443,2025-10-04,Suman Karki,KTM,Bus Ticket,eSewa,"Rs. 2,320",Pending
+INV-1392,2025-09-26,Rita Tamang,Lalitpur,Mobile Recharge,eSewa,320.0,Paid
+INV-1238,2025-12-05,Dipesh Magar,Hetauda,Groceries,Khalti,3780.0,Paid
+INV-1389,Aug 21 2025,Anjali Thapa,Biratnagar,Electricity Bill,Bank Transfer,,Pending
+INV-1152,2025-09-03,Srijana Joshi,Kathmandu,Bus Ticket,Khalti,900.0,Paid
+INV-1404,2025-01-06,Gita Maharjan,Kathmandu,Groceries,Khalti,,Paid
+INV-1041,2025-10-24,Manisha Khadka,Pokhara,Electricity Bill,,1920.0,Pending
+INV-1187,28/12/2025,Sita Tamang,Biratnagar,Mobile Recharge,eSewa,280.0,Pending
+INV-1031,2025-05-14,Dipesh Shrestha,Kathmandu,Groceries,Cash,2310.0,Paid
+INV-1176,May 28 2025,Dipesh Shrestha,Kathmandu,Hotel Booking,Bank Transfer,"Rs. 5,600",Paid
+INV-1436,2025-11-25,Nabin Sharma,Chitlang,Hotel Booking,Bank Transfer,9660.0,Paid
+INV-1450,03/04/2025,Srijana Karki,Lalitpur,Groceries,Khalti,1120.0,Late
+INV-1001,17/06/2025,Anjali Khadka,Pokhara,Internet Bill,Bank Transfer,1390.0,Paid
+INV-1273,2025-12-06,Kabita Shrestha,Kathmandu,Groceries,eSewa,990.0,Paid
+INV-1026,2025-10-25,Srijana Shrestha,Bhaktapur,Electricity Bill,eSewa,,Paid
+INV-1321,27/02/2025,Manisha Tamang,Kathmandu,Bus Ticket,eSewa,,Paid
+INV-1263,Dec 10 2025,Anjali Karki,Chitlang,Electricity Bill,eSewa,1970.0,Paid
+INV-1558,2025-07-01,Sagar Maharjan,Kathmandu,Mobile Recharge,eSewa,720.0,Late
+INV-1469,2025-05-24,Srijana Shrestha,Kathmandu,Hotel Booking,Khalti,10600.0,Paid
+INV-1200,2025-02-14,Aarati Khadka,Chitlang,Mobile Recharge,eSewa,840.0,Paid
+INV-1411,17/02/2025,Kabita Adhikari,Chitlang,Groceries,Cash,1830.0,Paid
+INV-1385,2025-09-22,Nabin Adhikari,Hetauda,Mobile Recharge,eSewa,230.0,Pending
+INV-1423,2025-05-06,Bikash Shrestha,Bhaktapur,Electricity Bill,eSewa,3210.0,Late
+INV-1053,2025-12-11,Dipesh Magar,lalitpur,Hotel Booking,eSewa,4830.0,Late
+INV-1100,2025-08-10,Anjali Thapa,Pokhara,Groceries,Bank Transfer,"Rs. 1,860",Paid
+INV-1085,Aug 29 2025,Nabin Sharma,Bhaktapur,Groceries,Bank Transfer,1390.0,Paid
+INV-1481,21/10/2025,Prakash Bhandari,Pokhara,Bus Ticket,Cash,2150.0,Paid
+INV-1270,2025-06-11,Nabin Adhikari,Lalitpur,Electricity Bill,,"Rs. 2,760",Paid
+INV-1393,16/06/2025,Pooja Shrestha, Kathmandu ,Groceries,Bank Transfer,,Paid
+INV-1171,30/01/2025,Bishal Khadka,Hetauda,Electricity Bill,Bank Transfer,3300.0,Paid
+INV-1507,Jun 01 2025,Kabita Adhikari,Chitlang,Mobile Recharge,eSewa,610.0,Paid
+INV-1021,Jun 14 2025,Pooja Shrestha,Pokhara,Mobile Recharge,Bank Transfer,120.0,Late
+INV-1205,Sep 18 2025,Sunita Maharjan,Pokhara,Groceries,Bank Transfer,850.0,Pending
+INV-1295,2025-03-26,Kabita Shrestha,Kathmandu,Internet Bill,Bank Transfer,1290.0,Late
+INV-1084,26/06/2025,Gita Tamang,Kathmandu,Mobile Recharge,Cash,1000.0,PAID
+INV-1547,2025-03-31,Dipesh Magar,Chitlang,Bus Ticket,eSewa,1610.0,Paid
+INV-1400,2025-06-26,Hari Pokharel,Kathmandu,Groceries,Bank Transfer,"Rs. 5,720",Paid
+INV-1284,2025-08-23,Manisha Karki,Bhaktapur,Tuition Fee,eSewa,7390.0,Late
+INV-1582,2025-09-06,Nabin Bhandari,Hetauda,Hotel Booking,eSewa,8990.0,Paid
+INV-1501,23/05/2025,Srijana Shrestha,Biratnagar,Mobile Recharge,Khalti,930.0,Paid
+INV-1286,2025-10-01,Bishal Sharma,Hetauda,Bus Ticket,eSewa,1910.0,Paid
+INV-1489,Apr 09 2025,Sagar Tamang,Pokhara,Bus Ticket,eSewa,1750.0,Paid
+INV-1105,2025-10-10,Suman Shrestha,Kathmandu,Electricity Bill,eSewa,Rs. 520,paid
+INV-1218,2025-02-11,Bishal Sharma,Pokhara ,Hotel Booking,Cash,12440.0,PAID
+INV-1531,2025-08-12,Dipesh Limbu,Chitlang,Mobile Recharge,Bank Transfer,550.0,Paid
+INV-1473,2025-12-19,Anjali Khadka,Kathmandu,Mobile Recharge,Bank Transfer,,Pending
+INV-1112,11/03/2025,Bishal Sharma,Lalitpur,Bus Ticket,Bank Transfer,"Rs. 1,370",Paid
+INV-1150,Jun 20 2025,Anjali Khadka,Lalitpur,Mobile Recharge,Cash,570.0,Pending
+INV-1129,2025-04-29,Bishal Rai, Kathmandu ,Bus Ticket,eSewa,690.0,Paid
+INV-1016,Oct 09 2025,Suman Pokharel,Lalitpur,Bus Ticket,Cash,1960.0,Paid
+INV-1347,Mar 03 2025,Bishal Rai,Bhaktapur,Groceries,Khalti,950.0,Paid
+INV-1398,Feb 18 2025,Pooja Shrestha,Pokhara,Internet Bill,Khalti,1380.0,Late
+INV-1490,02/07/2025,Nabin Sharma,Lalitpur,Internet Bill,Khalti,1960.0,Late
+INV-1452,29/03/2025,Sagar Maharjan,Chitlang,Electricity Bill,Bank Transfer,"Rs. 1,230",Paid
+INV-1045,Jun 08 2025,Sagar Maharjan,Kathmandu,Tuition Fee,eSewa,21520.0,Paid
+INV-1487,2025-09-13,Sagar Maharjan,Lalitpur,Groceries,Khalti,3440.0,Paid
+INV-1198,24/02/2025,Gita Tamang,Kathmandu,Electricity Bill,Cash,3870.0,Late
+INV-1296,2025-02-21,Kabita Shrestha,Chitlang,Tuition Fee,Khalti,38490.0,Paid
+INV-1486,26/06/2025,Rajesh Pokharel,Lalitpur,Groceries,Cash,1280.0,Paid
+INV-1277,2025-10-29,Nabin Sharma,Kathmandu,Internet Bill,eSewa,1950.0,Late
+INV-1025,2025-01-04,Manisha Limbu,Lalitpur,Mobile Recharge,Khalti,830.0,Pending
+INV-1484,14/04/2025,Dipesh Limbu,Kathmandu,Bus Ticket,Khalti,"Rs. 2,330",Paid
+INV-1217,2025-08-28,Nabin Sharma,Kathmandu,Hotel Booking,eSewa,13690.0,Paid
+INV-1115,2025-08-06,Bishal Sharma,Kathmandu,Groceries,Khalti,1070.0,Paid
+INV-1534,2025-08-07,Anjali Thapa,Lalitpur,Tuition Fee,Bank Transfer,24190.0,Paid
+INV-1253,2025-11-19,Dipesh Limbu,Kathmandu,Tuition Fee,Bank Transfer,33720.0,Late
+INV-1126,16/04/2025,Prakash Bhandari,Kathmandu,Groceries,eSewa,1680.0,Late
+INV-1072,2025-07-20,Bikash Shrestha,Pokhara,Internet Bill,,1710.0,Paid
+INV-1500,Dec 30 2025,Sita Magar,Bhaktapur,Bus Ticket,,1450.0,Paid
+INV-1478,17/07/2025,Sagar Maharjan,Pokhara,Groceries,eSewa,2900.0,Paid
+INV-1340,2025-08-21,Sagar Sharma, Kathmandu ,Hotel Booking,Khalti,14970.0,Paid
+INV-1029,2025-04-25,Suman Pokharel,Biratnagar,Electricity Bill,Khalti,580.0,Late
+INV-1097,May 10 2025,Srijana Shrestha,Pokhara,Hotel Booking,Bank Transfer,,Paid
+INV-1550,2025-08-13,Sita Tamang,Biratnagar,Bus Ticket,Bank Transfer,1870.0,Pending
+INV-1259,2025-11-07,Rita Adhikari,Bhaktapur,Electricity Bill,Cash,2520.0,Paid
+INV-1599,24/09/2025,Kabita Adhikari,Lalitpur,Bus Ticket,eSewa,880.0,Pending
+INV-1313,2025-08-15,Nabin Sharma,Kathmandu,Mobile Recharge,eSewa,590.0,Paid
+INV-1508,2025-11-20,Manisha Khadka,Pokhara,Electricity Bill,Khalti,3750.0,Late
+INV-1292,2025-03-30,Prakash Limbu,Lalitpur,Hotel Booking,Bank Transfer,"Rs. 12,460",Late
+INV-1312,2025-02-10,Manisha Karki,Kathmandu,Electricity Bill,,1440.0,Paid
+INV-1124,2025-12-01,Manisha Khadka,Patan,Internet Bill,Khalti,2340.0,Paid
+INV-1071,18/08/2025,Bishal Khadka,Bhaktapur,Internet Bill,Khalti,2470.0,Pending
+INV-1512,Apr 05 2025,Suman Pokharel,Kathmandu,Mobile Recharge,,780.0,Paid
+INV-1405,Feb 24 2025,Nabin Sharma,Chitlang,Electricity Bill,Khalti,1960.0,Paid
+INV-1584,2025-02-25,Sita Karki,kathmandu,Electricity Bill,Bank Transfer,,Paid
+INV-1065,Apr 24 2025,Anjali Thapa,Pokhara ,Mobile Recharge,Cash,,Late
+INV-1597,2025-08-25,Bikash Gurung,Lalitpur,Groceries,eSewa,,Paid
+INV-1386,2025-07-14,Dipesh Magar,Chitlang,Mobile Recharge,Bank Transfer,130.0,Paid
+INV-1248,2025-01-27,Kabita Shrestha,Chitlang,Tuition Fee,Cash,39920.0,Paid
+INV-1472,2025-10-17,Nabin Sharma,Kathmandu,Bus Ticket,Cash,1490.0,Pending
+INV-1561,2025-09-06,Sita Karki,Biratnagar,Groceries,eSewa,4300.0,Paid
+INV-1025,2025-01-04,Manisha Limbu,Lalitpur,Mobile Recharge,Khalti,830.0,Pending
+INV-1433,Oct 06 2025,Suman Shrestha,Kathmandu,Groceries,eSewa,3500.0,Paid
+INV-1384,2025-12-15,Anjali Khadka,kathmandu,Bus Ticket,eSewa,2280.0,Late
+INV-1007,2025-02-12,Gita Tamang,Kathmandu,Electricity Bill,Khalti,,Paid
+INV-1229,2025-12-07,Hari Pokharel,Chitlang,Hotel Booking,Khalti,"Rs. 10,910",Paid
+INV-1070,Aug 23 2025,Suman Shrestha,Pokhara,Groceries,,1280.0,Late
+INV-1235,2025-01-14,Gita Magar,Chitlang,Groceries,Bank Transfer,2350.0,Late
+INV-1013,2025-08-23,Prakash Bhandari,Kathmandu,Groceries,Bank Transfer,3470.0,Pending
+INV-1510,18/04/2025,Suman Shrestha,Bhaktapur,Groceries,Khalti,3590.0,Paid
+INV-1457,26/07/2025,Manisha Limbu,Pokhara,Groceries,eSewa,2250.0,Paid
+INV-1195,2025-03-14,Kabita Bhandari,Kathmandu,Groceries,Khalti,1350.0,Paid
+INV-1244,2025-01-11,Sita Karki,Kathmandu,Mobile Recharge,eSewa,410.0,Pending
+INV-1373,2025-03-06,Suman Shrestha,Lalitpur,Mobile Recharge,Bank Transfer,700.0,Paid
+INV-1522,Jun 25 2025,Pooja Shrestha,Pokhara,Groceries,Khalti,2650.0,Paid
+INV-1339,Dec 30 2025,Gita Magar,Hetauda,Hotel Booking,Bank Transfer,6820.0,Pending
+INV-1383,2025-05-25,Srijana Thapa,Bhaktapur,Mobile Recharge,Cash,670.0,Paid
+INV-1454,2025-04-21,Anjali Khadka,KTM,Internet Bill,eSewa,2090.0,Paid
+INV-1108,10/06/2025,Nabin Sharma,Kathmandu,Electricity Bill,Bank Transfer,1400.0,Late
+INV-1420,2025-06-16,Sagar Shrestha,Pokhara,Electricity Bill,Cash,3670.0,Paid
+INV-1589,08/05/2025,Srijana Joshi,Biratnagar,Mobile Recharge,eSewa,840.0,Paid
+INV-1543,31/01/2025,Rajesh Pokharel,Hetauda,Electricity Bill,eSewa,2510.0,Pending
+INV-1211,Oct 26 2025,Sagar Maharjan,Pokhara,Tuition Fee,eSewa,"Rs. 33,010",Paid
+INV-1024,01/01/2025,Dipesh Shrestha,Pokhara,Mobile Recharge,eSewa,Rs. 680,Paid
+INV-1009,2025-08-27,Prakash Bhandari,Biratnagar,Internet Bill,Khalti,1690.0,Paid
+INV-1576,02/07/2025,Gita Maharjan,Kathmandu,Electricity Bill,Khalti,2450.0,Paid
+INV-1376,Oct 23 2025,Srijana Joshi,Pokhara,Tuition Fee,Bank Transfer,19800.0,Late
+INV-1089,2025-04-01,Manisha Khadka,Biratnagar,Electricity Bill,eSewa,,Late
+INV-1349,2025-07-06,Rajesh Maharjan,Chitlang,Groceries,Bank Transfer,1500.0,Paid
+INV-1311,14/10/2025,Anjali Khadka,Pokhara,Groceries,Bank Transfer,"Rs. 2,010",Paid
+INV-1439,Oct 23 2025,Srijana Shrestha,Pokhara,Mobile Recharge,eSewa,930.0,Pending
+INV-1213,2025-01-25,Nabin Karki,Kathmandu,Internet Bill,Khalti,"Rs. 1,880",Paid
+INV-1338,2025-08-30,Prakash Bhandari,lalitpur,Groceries,Khalti,4880.0,Late
+INV-1562,Jan 10 2025,Suman Karki,Lalitpur,Hotel Booking,eSewa,13360.0,Paid
+INV-1036,2025-10-23,Rita Tamang,Kathmandu,Groceries,Khalti,4440.0,Paid
+INV-1502,2025-05-30,Bikash Shrestha,Biratnagar,Groceries,eSewa,5280.0,Pending
+INV-1093,2025-11-16,Srijana Joshi,Kathmandu,Hotel Booking,Cash,7430.0,Paid
+INV-1102,Oct 02 2025,Manisha Karki,Hetauda,Bus Ticket,eSewa,790.0,Paid
+INV-1354,22/11/2025,Prakash Bhandari,Kathmandu,Mobile Recharge,Khalti,460.0,Paid
+INV-1177,Oct 21 2025,Manisha Limbu,Biratnagar,Bus Ticket,eSewa,2030.0,Paid
+INV-1236,2025-12-19,Srijana Joshi,kathmandu,Hotel Booking,Khalti,2590.0,Pending
+INV-1319,2025-10-10,Suman Pokharel,Pokhara,Electricity Bill,eSewa,"Rs. 1,070",Paid
+INV-1461,2025-03-14,Srijana Shrestha,Hetauda,Bus Ticket,Cash,1150.0,Paid
+INV-1191,22/07/2025,Pooja Shrestha,Lalitpur,Electricity Bill,Khalti,"Rs. 3,530",Paid
+INV-1330,2025-12-22,Manisha Limbu,Kathmandu,Bus Ticket,Khalti,1160.0,Paid
+INV-1042,2025-04-28,Srijana Shrestha,Bhaktapur,Groceries,Khalti,2590.0,Late
+INV-1446,07/10/2025,Sagar Sharma,Kathmandu,Groceries,Bank Transfer,880.0,Paid
+INV-1232,Mar 01 2025,Nabin Bhandari,Kathmandu,Mobile Recharge,eSewa,290.0,Paid
+INV-1536,09/09/2025,Gita Magar,Kathmandu,Bus Ticket,eSewa,1230.0,Paid
+INV-1234,2025-01-25,Dipesh Karki,Biratnagar,Groceries,Cash,3510.0,Pending
+INV-1303,2025-12-02,Rajesh Pokharel,Pokhara,Hotel Booking,Bank Transfer,9040.0,Paid
+INV-1525,2025-01-17,Srijana Joshi,Kathmandu,Mobile Recharge,Khalti,800.0,Pending
+INV-1429,2025-04-04,Manisha Limbu,Biratnagar,Groceries,eSewa,2020.0,Late
+INV-1375,2025-09-01,Srijana Karki,Pokhara,Internet Bill,eSewa,1190.0,Paid
+INV-1554,2025-11-07,Kabita Shrestha,Pokhara ,Bus Ticket,Cash,2190.0,late
+INV-1541,2025-03-15,Srijana Shrestha,Kathmandu,Mobile Recharge,,620.0,Paid
+INV-1335,27/11/2025,Manisha Khadka,Hetauda,Internet Bill,eSewa,2330.0,Paid
+INV-1262,Nov 15 2025,Bikash Bhandari,Bhaktapur,Internet Bill,eSewa,1470.0,Paid
+INV-1036,2025-10-23,Rita Tamang,Kathmandu,Groceries,Khalti,4440.0,Paid
+INV-1304,2025-08-31,Sunita Maharjan,Hetauda,Electricity Bill,eSewa,3210.0,Paid
+INV-1227,2025-01-11,Manisha Karki,Hetauda,Groceries,Khalti,4230.0,Paid
+INV-1212,2025-11-05,Sunita Maharjan,Pokhara,Groceries,eSewa,"Rs. 2,510",Paid
+INV-1317,10/01/2025,Aarati Khadka,Kathmandu,Mobile Recharge,Bank Transfer,930.0,Paid
+INV-1055,Dec 21 2025,Rajesh Maharjan,Kathmandu,Bus Ticket,eSewa,1030.0,Late
+INV-1226,04/09/2025,Dipesh Karki,Kathmandu,Electricity Bill,eSewa,850.0,Late
+INV-1264,29/10/2025,Sunita Maharjan,Pokhara,Bus Ticket,Khalti,,late
+INV-1091,10/05/2025,Gita Tamang,Kathmandu,Electricity Bill,Khalti,2300.0,Paid
+INV-1227,2025-01-11,Manisha Karki,Hetauda,Groceries,Khalti,4230.0,Paid
+INV-1329,05/11/2025,Nabin Adhikari,Kathmandu,Hotel Booking,Khalti,6420.0,Late
+INV-1151,2025-10-29,Manisha Limbu,Lalitpur,Mobile Recharge,eSewa,Rs. 760,Pending
+INV-1362,31/03/2025,Manisha Khadka,Chitlang,Mobile Recharge,eSewa,270.0,Paid
+INV-1505,Feb 27 2025,Srijana Joshi,Chitlang,Internet Bill,eSewa,1470.0,Paid
+INV-1532,29/01/2025,Bishal Sharma,Lalitpur,Electricity Bill,Bank Transfer,3190.0,Paid
+INV-1517,22/10/2025,Aarati Khadka,Lalitpur,Mobile Recharge,eSewa,280.0,Paid
+INV-1206,2025-02-16,Rita Adhikari,Hetauda,Internet Bill,Khalti,1830.0,Paid
+INV-1043,Mar 10 2025,Manisha Khadka,Chitlang,Tuition Fee,eSewa,39860.0,Paid
+INV-1571,11/12/2025,Srijana Shrestha,Pokhara ,Bus Ticket,Cash,2260.0,Paid
+INV-1308,25/02/2025,Gita Magar,Bhaktapur,Mobile Recharge,Cash,850.0,Paid
+INV-1246,2025-03-22,Nabin Bhandari,pokhara,Tuition Fee,eSewa,24670.0,Paid
+INV-1368,17/11/2025,Rita Tamang,Kathmandu,Groceries,Khalti,5610.0,Paid
+INV-1301,2025-06-23,Bishal Khadka,Pokhara,Tuition Fee,Cash,,Paid
+INV-1538,04/03/2025,Sagar Maharjan,Pokhara ,Electricity Bill,Cash,3980.0,Paid
+INV-1321,27/02/2025,Manisha Tamang,Kathmandu,Bus Ticket,eSewa,,Paid
+INV-1204,2025-01-09,Nabin Karki,Biratnagar,Electricity Bill,Cash,,Paid
+INV-1260,2025-05-10,Manisha Khadka,Bhaktapur,Groceries,Khalti,5420.0,Paid
+INV-1224,Jul 11 2025,Kabita Adhikari,lalitpur,Groceries,eSewa,"Rs. 1,060",Paid
+INV-1326,13/05/2025,Prakash Limbu,Pokhara,Internet Bill,eSewa,1800.0,Paid
+INV-1203,04/02/2025,Aarati Khadka,Kathmandu,Mobile Recharge,eSewa,Rs. 380,Pending
+INV-1479,06/02/2025,Sunita Maharjan,Hetauda,Groceries,eSewa,3510.0,Paid
+INV-1309,16/10/2025,Sunita Pokharel,Kathmandu,Hotel Booking,Khalti,11330.0,Paid
+INV-1567,08/07/2025,Sagar Adhikari,Pokhara,Internet Bill,eSewa,1490.0,Paid
+INV-1001,17/06/2025,Anjali Khadka,Pokhara,Internet Bill,Bank Transfer,1390.0,Paid
+INV-1444,Feb 05 2025,Pooja Shrestha,Lalitpur,Groceries,eSewa,"Rs. 5,540",Pending
+INV-1589,08/05/2025,Srijana Joshi,Biratnagar,Mobile Recharge,eSewa,840.0,Paid
+INV-1052,2025-02-26,Hari Sharma,Biratnagar,Tuition Fee,Bank Transfer,29100.0,Paid
+INV-1165,2025-11-12,Dipesh Shrestha,Kathmandu,Bus Ticket,eSewa,1070.0,Pending
+INV-1519,Feb 10 2025,Kabita Adhikari,Kathmandu,Mobile Recharge,eSewa,870.0,Late
+INV-1159,Sep 25 2025,Sagar Shrestha,Pokhara,Electricity Bill,eSewa,1750.0,Paid
+INV-1370,2025-08-28,Kabita Shrestha,Lalitpur,Tuition Fee,Khalti,,Paid
+INV-1574,2025-11-20,Suman Pokharel,Kathmandu,Groceries,Khalti,1120.0,Paid
+INV-1228,22/09/2025,Bikash Gurung,Pokhara,Hotel Booking,Bank Transfer,6890.0,Paid
+INV-1285,2025-06-09,Dipesh Joshi,Kathmandu,Mobile Recharge,Khalti,520.0,Pending
+INV-1382,03/10/2025,Kabita Shrestha,Kathmandu,Electricity Bill,Bank Transfer,3730.0,Paid
+INV-1357,Jul 01 2025,Prakash Bhandari,Lalitpur,Electricity Bill,eSewa,810.0,Paid
+INV-1040,2025-06-28,Srijana Thapa,Biratnagar,Groceries,Khalti,"Rs. 2,700",Paid
+INV-1164,Apr 15 2025,Sagar Maharjan,Biratnagar,Groceries,,"Rs. 4,450",Paid
+INV-1353,Jul 08 2025,Srijana Joshi,Biratnagar,Electricity Bill,eSewa,2230.0,Late
+INV-1133,2025-03-13,Bikash Bhandari,pokhara,Electricity Bill,Bank Transfer,1350.0,Paid
+INV-1540,03/12/2025,Nabin Adhikari,Pokhara,Mobile Recharge,eSewa,920.0,Paid
+INV-1410,2025-04-18,Sagar Shrestha,Patan,Mobile Recharge,eSewa,810.0,Paid
+INV-1366,Mar 12 2025,Nabin Sharma,Kathmandu,Groceries,eSewa,,Paid
+INV-1408,2025-04-02,Anjali Thapa,Biratnagar,Bus Ticket,Bank Transfer,"Rs. 2,230",Pending
+INV-1580,18/12/2025,Bikash Gurung,Hetauda,Internet Bill,Bank Transfer,1490.0,Paid
+INV-1275,07/11/2025,Bikash Shrestha,Pokhara,Groceries,Khalti,"Rs. 1,210",Paid
+INV-1412,Jun 01 2025,Nabin Karki,Chitlang,Tuition Fee,eSewa,7920.0,Paid
+INV-1490,02/07/2025,Nabin Sharma,Lalitpur,Internet Bill,Khalti,1960.0,Late
+INV-1003,2025-12-09,Kabita Shrestha,Pokhara,Electricity Bill,Khalti,1120.0,Paid
+INV-1310,Oct 05 2025,Hari Pokharel,Lalitpur,Groceries,Cash,4380.0,Paid
+INV-1276,08/06/2025,Sunita Maharjan,Chitlang,Mobile Recharge,Khalti,Rs. 380,Paid
+INV-1037,Nov 16 2025,Aarati Khadka,Chitlang,Electricity Bill,,Rs. 800,Paid
+INV-1246,2025-03-22,Nabin Bhandari,pokhara,Tuition Fee,eSewa,24670.0,Paid
+INV-1378,2025-02-16,Suman Shrestha,Kathmandu,Groceries,eSewa,5150.0,Paid
+INV-1437,2025-08-03,Nabin Adhikari,Kathmandu,Internet Bill,eSewa,2120.0,Late
+INV-1275,07/11/2025,Bikash Shrestha,Pokhara,Groceries,Khalti,"Rs. 1,210",Paid
+INV-1208,28/10/2025,Bikash Shrestha,Lalitpur,Groceries,eSewa,3490.0,Paid
+INV-1179,05/06/2025,Rita Tamang,Kathmandu,Bus Ticket,Cash,770.0,Paid
+INV-1358,Jan 03 2025,Dipesh Joshi,Kathmandu,Mobile Recharge,Bank Transfer,360.0,Late
+INV-1325,12/02/2025,Dipesh Limbu,Biratnagar,Electricity Bill,eSewa,"Rs. 3,240",Paid
+INV-1533,2025-02-23,Kabita Shrestha,Biratnagar,Bus Ticket,eSewa,1240.0,Paid
+INV-1331,2025-12-05,Srijana Shrestha,Biratnagar,Groceries,eSewa,1370.0,Paid
+INV-1355,Jul 22 2025,Sagar Adhikari,Kathmandu,Groceries,eSewa,2100.0,Paid
+INV-1197,30/08/2025,Kabita Adhikari,Bhaktapur,Groceries,eSewa,5490.0,Paid
+INV-1247,Jun 14 2025,Srijana Thapa,Bhaktapur,Electricity Bill,eSewa,"Rs. 3,490",Late
+INV-1202,Feb 12 2025,Dipesh Shrestha,KTM,Hotel Booking,eSewa,14900.0,Paid
+INV-1207,2025-10-25,Prakash Limbu,Biratnagar,Mobile Recharge,Khalti,680.0,Paid
+INV-1221,2025-09-15,Nabin Sharma,Biratnagar,Electricity Bill,Bank Transfer,1100.0,Paid
+INV-1587,17/06/2025,Sunita Pokharel,Kathmandu,Internet Bill,eSewa,2110.0,Paid
+INV-1051,2025-11-13,Manisha Limbu,Pokhara,Groceries,eSewa,3410.0,Paid
+INV-1109,2025-03-11,Srijana Shrestha,Pokhara,Groceries,Bank Transfer,"Rs. 1,680",Late
+INV-1120,13/04/2025,Sagar Adhikari,pokhara,Hotel Booking,Khalti,12030.0,Pending
+INV-1173,2025-10-07,Manisha Karki,Kathmandu,Mobile Recharge,Bank Transfer,810.0,Paid
+INV-1288,Sep 11 2025,Srijana Shrestha,Hetauda,Internet Bill,eSewa,"Rs. 1,340",Paid
+INV-1556,2025-10-25,Gita Maharjan,Bhaktapur,Internet Bill,eSewa,1470.0,late
+INV-1441,21/07/2025,Nabin Karki,Lalitpur,Groceries,Khalti,5990.0,Pending
+INV-1314,14/04/2025,Bishal Rai,Bhaktapur,Groceries,eSewa,"Rs. 5,990",Late
+INV-1210,Feb 08 2025,Bishal Rai,Chitlang,Mobile Recharge,Bank Transfer,930.0,Paid
+INV-1315,23/11/2025,Sita Tamang,Bhaktapur,Mobile Recharge,eSewa,470.0,Paid
+INV-1116,Jul 20 2025,Sagar Adhikari,Pokhara,Internet Bill,Bank Transfer,1960.0,Paid
+INV-1395,12/02/2025,Prakash Bhandari,Pokhara,Internet Bill,eSewa,2240.0,Late
+INV-1476,2025-03-10,Anjali Khadka,Patan,Groceries,,2530.0,Paid
+INV-1242,15/04/2025,Dipesh Karki,Hetauda,Groceries,eSewa,"Rs. 4,640",Pending
+INV-1058,Mar 10 2025,Sita Karki,Kathmandu,Mobile Recharge,Khalti,670.0,Paid
+INV-1087,2025-10-06,Pooja Shrestha,Chitlang,Mobile Recharge,Khalti,940.0,Paid
+INV-1394,27/11/2025,Suman Pokharel,Lalitpur,Mobile Recharge,Bank Transfer,380.0,Paid
+INV-1256,2025-08-23,Manisha Khadka,Biratnagar,Tuition Fee,Khalti,29850.0,Late
+INV-1136,2025-05-23,Sita Magar,Chitlang,Groceries,Khalti,"Rs. 1,450",Paid
+INV-1076,18/11/2025,Srijana Thapa,Chitlang,Tuition Fee,eSewa,,Paid
+INV-1033,2025-04-13,Sita Karki,Bhaktapur,Groceries,eSewa,4080.0,Paid
+INV-1188,23/09/2025,Nabin Karki,Pokhara,Electricity Bill,Khalti,680.0,Paid
+INV-1079,2025-04-26,Kabita Shrestha,Chitlang,Bus Ticket,eSewa,720.0,Paid
+INV-1156,2025-01-11,Prakash Limbu,Pokhara ,Groceries,Bank Transfer,5780.0,Paid
+INV-1342,Feb 21 2025,Suman Karki,Hetauda,Groceries,eSewa,2090.0,Paid
+INV-1039,Dec 10 2025,Srijana Thapa,Hetauda,Electricity Bill,Bank Transfer,2000.0,Pending
+INV-1424,27/12/2025,Bikash Shrestha,Chitlang,Internet Bill,Bank Transfer,1400.0,Pending
+INV-1269,30/12/2025,Sita Tamang,Chitlang,Electricity Bill,Khalti,710.0,Paid
+INV-1459,13/06/2025,Dipesh Limbu,Lalitpur,Groceries,Bank Transfer,3910.0,Paid
+INV-1324,29/03/2025,Nabin Bhandari,Pokhara,Mobile Recharge,Khalti,410.0,Paid
+INV-1468,2025-12-01,Gita Maharjan,Pokhara ,Groceries,eSewa,2500.0,Paid
+INV-1047,2025-03-29,Suman Pokharel,Bhaktapur,Hotel Booking,Khalti,7380.0,Paid
+INV-1142,2025-03-10,Bikash Gurung,Kathmandu,Hotel Booking,Khalti,7970.0,Paid
+INV-1598,2025-05-20,Dipesh Limbu,Pokhara,Electricity Bill,Cash,550.0,Late
+INV-1088,2025-04-26,Nabin Adhikari,Hetauda,Mobile Recharge,Khalti,590.0,Paid
+INV-1019,19/02/2025,Suman Karki,Lalitpur,Groceries,Bank Transfer,"Rs. 2,910",Pending
+INV-1131,2025-12-12,Pooja Shrestha,Hetauda,Internet Bill,Khalti,1870.0,Paid
+INV-1497,2025-07-17,Anjali Karki,Bhaktapur,Mobile Recharge,Cash,860.0,Paid
+INV-1484,14/04/2025,Dipesh Limbu,Kathmandu,Bus Ticket,Khalti,"Rs. 2,330",Paid
+INV-1149,2025-09-17,Sagar Maharjan,Chitlang,Electricity Bill,Bank Transfer,820.0,Paid
+INV-1527,Dec 16 2025,Srijana Joshi,Lalitpur,Electricity Bill,Bank Transfer,3660.0,Paid
+INV-1302,2025-09-14,Nabin Karki,Biratnagar,Electricity Bill,Bank Transfer,2410.0,Paid
+INV-1570,Jun 24 2025,Rajesh Pokharel,Chitlang,Mobile Recharge,Cash,200.0,Pending
+INV-1503,2025-12-01,Sita Karki, Kathmandu ,Mobile Recharge,eSewa,Rs. 540,Paid
+INV-1063,2025-06-07,Sagar Shrestha,Kathmandu,Mobile Recharge,eSewa,,Paid
+INV-1569,2025-09-26,Suman Karki,Hetauda,Hotel Booking,,7290.0,Pending
+INV-1142,2025-03-10,Bikash Gurung,Kathmandu,Hotel Booking,Khalti,7970.0,Paid
+INV-1117,2025-04-13,Manisha Khadka,Bhaktapur,Groceries,Bank Transfer,1270.0,Paid
+INV-1046,2025-10-01,Bishal Sharma,Pokhara,Mobile Recharge,eSewa,170.0,Paid
+INV-1090,28/04/2025,Dipesh Karki,Pokhara,Internet Bill,Khalti,1070.0,Late
+INV-1041,2025-10-24,Manisha Khadka,Pokhara,Electricity Bill,,1920.0,Pending
+INV-1163,07/03/2025,Hari Sharma,Lalitpur,Hotel Booking,Khalti,14070.0,Late
+INV-1403,10/07/2025,Manisha Karki,Kathmandu,Internet Bill,Bank Transfer,1010.0,Paid
+INV-1535,12/10/2025,Sunita Maharjan,Lalitpur,Mobile Recharge,,520.0,Paid
+INV-1499,2025-06-25,Anjali Karki,Biratnagar,Mobile Recharge,Bank Transfer,390.0,Paid
+INV-1513,2025-02-23,Bishal Rai,Lalitpur,Hotel Booking,eSewa,,Paid
+INV-1215,2025-06-06,Gita Maharjan,pokhara,Bus Ticket,eSewa,,Paid
+INV-1418,Mar 07 2025,Rajesh Maharjan,Kathmandu,Internet Bill,Cash,1670.0,Paid
+INV-1492,2025-08-15,Dipesh Karki,Bhaktapur,Groceries,Bank Transfer,4130.0,Paid
+INV-1272,10/09/2025,Anjali Thapa,Lalitpur,Electricity Bill,,990.0,Paid
+INV-1073,19/10/2025,Suman Pokharel,Kathmandu,Bus Ticket,eSewa,2340.0,Paid
+INV-1271,15/12/2025,Anjali Thapa,pokhara,Mobile Recharge,Bank Transfer,340.0,Paid

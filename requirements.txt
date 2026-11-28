@@ -1,0 +1,21 @@
+# Docs
+mkdocs>=1.6
+pymdown-extensions>=10.0
+
+# Notebook tooling (execute + convert .ipynb -> .md)
+jupyter
+nbconvert
+nbclient
+ipykernel
+jupytext
+
+# Course libraries (same ones students use in Colab)
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+plotly
+requests
+beautifulsoup4
+lxml

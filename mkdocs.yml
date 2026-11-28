@@ -1,10 +1,44 @@
 site_name: MSAI Data Analytics
-site_description: Practical Data Analytics for Working Professionals
+site_description: Practical Data Analytics for Working Professionals — TECH 510 Data Analytics & Visualization
+repo_url: https://github.com/Aayush181509/MSAI-Tech510
+edit_uri: blob/main/docs/
 
 docs_dir: docs
 site_dir: site
 nav:
-  - Getting Started: index.md
+  - Getting Started:
+      - Welcome: index.md
+      - How to Use Google Colab: getting-started/colab.md
+      - Course Map & Grading: getting-started/course-map.md
+      - Syllabus Notes & Corrections: getting-started/syllabus-notes.md
+  - "Module 1: AI Tools & Python Foundations":
+      - "1.1 Python Basics": Tech510/01_python_basics.md
+      - "1.2 NumPy & Pandas": Tech510/02_numpy_pandas.md
+      - "1.3 Data Cleaning": Tech510/03_data_cleaning.md
+      - "1.4 CRISP-DM & Project Kickoff": Tech510/04_crisp_dm_project.md
+      - "1.5 Lab: Unseen Dataset": Tech510/05_lab_practice.md
+  - "Module 2: Analytics & Visualization":
+      - "2.1 Exploratory Data Analysis": Tech510/06_eda.md
+      - "2.2 Matplotlib": Tech510/07_matplotlib.md
+      - "2.3 Seaborn & Dashboards": Tech510/08_seaborn_dashboard.md
+      - "2.4 Mid-Project Presentation": Tech510/09_project_midpoint.md
+      - "2.5 Lab: Chart Choices": Tech510/10_viz_lab.md
+  - "Module 3: Machine Learning":
+      - "3.1 ML Foundations": Tech510/11_ml_foundations.md
+      - "3.2 Supervised & Unsupervised": Tech510/12_supervised_unsupervised.md
+      - "3.3 Capstone Showcase": Tech510/13_capstone_showcase.md
+      - "3.4 Reflection & Portfolio": Tech510/14_reflection.md
+  - "Bonus Topics (Beyond the Syllabus)":
+      - "AI Assistants for Data Analysis": Tech510/b1_ai_tools.md
+      - "Statistics in Plain English": Tech510/b2_statistics.md
+      - "SQL Basics": Tech510/b3_sql_basics.md
+      - "Web Scraping & APIs": Tech510/b4_web_scraping.md
+      - "Interactive Dashboards (Plotly, Streamlit, Power BI)": Tech510/b5_interactive_dashboards.md
+      - "Data Lifecycle & Cloud": Tech510/b6_data_lifecycle_cloud.md
+  - Reference:
+      - Glossary: reference/glossary.md
+      - Cheat Sheet: reference/cheatsheet.md
+      - Datasets: reference/datasets.md
 
 theme:
   name: readthedocs
