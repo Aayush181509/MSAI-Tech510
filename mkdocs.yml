@@ -1,0 +1,33 @@
+site_name: MSAI Data Analytics
+site_description: Practical Data Analytics for Working Professionals
+
+docs_dir: docs
+site_dir: site
+nav:
+  - Getting Started: index.md
+
+theme:
+  name: readthedocs
+  collapse_navigation: false
+  navigation_depth: 3
+
+extra_css:
+  - stylesheets/readability.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tasklist
+
+extra:
+  generator: false
+
+copyright: Copyright &copy; 2026 - Aayush Raj Regmi
