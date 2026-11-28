@@ -1,49 +1,38 @@
 # How to Use Google Colab
 
-**Google Colab** is a free website from Google where you can write and run Python **in your browser**. Nothing to install, it works on any laptop, and your work is saved in Google Drive.
+Google Colab is a free website from Google where you can write and run Python in your browser. You don't install anything, it works on any laptop, and your notebooks are saved to your Google Drive.
 
-<div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy</p>
+If installing Python on your own laptop is like building your own kitchen, Colab is like being handed a hotel kitchen that's already stocked. Python, Pandas, Matplotlib and the rest are already there, so you can start cooking straight away.
 
-Installing Python on your own laptop is like **building your own kitchen**. Colab is like a **fully equipped hotel kitchen** you can use for free: the stove, the pots and the spices (Python, Pandas, Matplotlib…) are already there. You just walk in and cook.
-
-</div>
-
-## 1. Open a course notebook
+## Opening a course notebook
 
 1. Go to any session page on this site.
-2. Click the orange **Open in Colab** badge at the top.
-3. Sign in with your Google account (use your university one if you have it).
-4. Click **File → Save a copy in Drive**. ⚠️ **Do this first!** Otherwise your changes are not saved.
+2. Click the **Open in Colab** badge at the top.
+3. Sign in with your Google account (your university account if you have one).
+4. Click **File → Save a copy in Drive** before you change anything. If you skip this, your changes won't be saved.
 
-## 2. The two kinds of cells
+## Text cells and code cells
 
-| Cell type | Looks like | What it does |
-|---|---|---|
-| **Text (Markdown)** | Normal formatted text | Explanations, headings, your interpretation |
-| **Code** | Grey box with a ▶️ button | Python that runs when you press play |
+A notebook has two kinds of cells. Text cells hold explanations and headings, and later your own interpretation of the results. Code cells are the grey boxes with a play button on the left: they run Python when you press play.
 
-## 3. Running code
+## Running code
 
-- Click inside a code cell and press **Shift + Enter**. The cell runs and Colab moves to the next one.
-- Or click the ▶️ button on the left of the cell.
-- A number like `[3]` appears next to the cell: it was the 3rd cell you ran.
+Click inside a code cell and press **Shift + Enter**. The cell runs and Colab moves to the next one. You can also click the play button. A number such as `[3]` appears next to the cell afterwards, meaning it was the third cell you ran.
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Golden rule: run from the top</p>
+<p class="admonition-title">Run cells from the top</p>
 
-Notebooks have **memory**. If cell 5 uses something created in cell 2, you must run cell 2 first. When things get confusing, use **Runtime → Restart and run all**.
+A notebook remembers what you've already run. If cell 5 uses something created in cell 2, cell 2 has to run first. When things stop making sense, use **Runtime → Restart and run all** to start clean.
 
 </div>
 
-## 4. Adding your own cells
+## Adding your own cells
 
-- **+ Code** adds a code cell; **+ Text** adds a text cell (buttons at the top).
-- Write your interpretation in text cells. Graders love a line like **"What this tells us: …"** after each result.
+The **+ Code** and **+ Text** buttons at the top add new cells. Use text cells to write what each result means. A sentence starting "What this tells us:" after each output goes a long way when your work is graded.
 
-## 5. Uploading your own data (for your project)
+## Uploading your own data
 
-**Option A — Upload (quick, temporary):**
+For a quick upload (the file disappears when the session ends):
 
 ```python
 from google.colab import files
@@ -52,9 +41,7 @@ import pandas as pd
 df = pd.read_csv("your_file.csv")
 ```
 
-Uploaded files disappear when the session ends. Upload again next time.
-
-**Option B — Google Drive (permanent):**
+To keep files between sessions, put them in Google Drive and mount it:
 
 ```python
 from google.colab import drive
@@ -62,38 +49,33 @@ drive.mount("/content/drive")
 df = pd.read_csv("/content/drive/MyDrive/TECH510/your_file.csv")
 ```
 
-## 6. When things go wrong
+## When something goes wrong
 
-| You see | It usually means | Fix |
+| You see | It usually means | What to do |
 |---|---|---|
-| `NameError: name 'pd' is not defined` | The setup cell has not been run | Run the cells from the top |
-| `FileNotFoundError` | Wrong file name or path | Check the spelling, or upload the file again |
+| `NameError: name 'pd' is not defined` | The setup cell hasn't been run | Run the cells from the top |
+| `FileNotFoundError` | The file name or path is wrong | Check the spelling, or upload the file again |
 | `KeyError: 'Amount'` | The column name is wrong | Print `df.columns` and copy the exact name |
-| `SyntaxError` | A typo: a missing bracket, quote or colon | Look at the line with the `^` arrow |
-| The cell runs forever `[*]` | It is still computing, or stuck | **Runtime → Interrupt execution** |
+| `SyntaxError` | A typo: a missing bracket, quote or colon | Look at the line the `^` points to |
+| The cell shows `[*]` for a long time | It's still running, or it's stuck | **Runtime → Interrupt execution** |
 
-<div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Read errors from the bottom</p>
+Error messages look alarming at first, but the last line usually says what went wrong. If it still doesn't make sense, paste that line into a search engine or an AI assistant. The [AI Assistants for Data Analysis](../Tech510/b1_ai_tools.md) page explains how to do that well.
 
-Error messages look scary, but the **last line** usually tells you exactly what's wrong. Copy it into Google or ask an AI assistant to explain it. See the bonus page **[AI Assistants for Data Analysis](../Tech510/b1_ai_tools.md)**.
+## Submitting a notebook
 
-</div>
+Most assignments ask for an `.ipynb` file:
 
-## 7. Submitting notebooks
-
-Most assignments ask for a `.ipynb` file:
-
-1. **Runtime → Restart and run all**, so every output is visible and in order.
-2. **File → Download → Download .ipynb**.
+1. Choose **Runtime → Restart and run all**, so every output is visible and in order.
+2. Choose **File → Download → Download .ipynb**.
 3. Upload that file to the course portal.
 
-## Useful keyboard shortcuts
+## Keyboard shortcuts
 
-| Shortcut | Action |
+| Shortcut | What it does |
 |---|---|
-| `Shift + Enter` | Run the cell, move to the next one |
-| `Ctrl/Cmd + Enter` | Run the cell, stay on it |
-| `Ctrl/Cmd + M  B` | New code cell below |
-| `Ctrl/Cmd + M  M` | Turn the cell into text |
-| `Ctrl/Cmd + /` | Comment / uncomment lines |
-| `Tab` | Autocomplete names (try `df.` then Tab!) |
+| `Shift + Enter` | Run the cell and move to the next one |
+| `Ctrl/Cmd + Enter` | Run the cell and stay on it |
+| `Ctrl/Cmd + M  B` | Add a code cell below |
+| `Ctrl/Cmd + M  M` | Turn the cell into a text cell |
+| `Ctrl/Cmd + /` | Comment or uncomment lines |
+| `Tab` | Autocomplete (type `df.` and press Tab) |

@@ -1,29 +1,29 @@
-# Session 1.3 — Data Cleaning & Pre-processing Pipeline
+# Session 1.3: Data Cleaning & Pre-processing Pipeline
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aayush181509/MSAI-Tech510/blob/main/notebooks/03_data_cleaning.ipynb)
 
-**Big idea:** Real data is always a bit dirty. Before you analyse anything, you wash it: fix the types, remove duplicates, standardise the spelling and decide what to do with gaps. Clean data in, trustworthy answers out.
+Real data is always a bit dirty. Before you analyse anything you have to wash it: fix the types, remove duplicates, standardise the spelling and decide what to do with the gaps. If the data going in is clean, you can trust the answers coming out.
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">🎯 Learning goals</p>
+<p class="admonition-title">Learning goals</p>
 
 By the end of this session you can:
 
-- **Detect and handle** missing values, duplicates and wrong data types.
-- **Apply Pandas operations** to reshape, merge and group a dataset.
-- **Produce a clean, analysis-ready dataset** from a raw source with a repeatable pipeline function.
+- detect and handle missing values, duplicates and wrong data types;
+- use Pandas to reshape, merge and group a dataset;
+- turn a raw source into a clean, analysis-ready dataset with a repeatable pipeline function.
 
 </div>
 
-🧭 **Where we are:** Last session you loaded a *clean* invoice dataset and asked it questions. Today you get the **messy** version, which is what real data looks like, and you clean it step by step. Next session we learn CRISP-DM and start the team project.
+Last session you loaded a clean invoice dataset and asked it questions. Today you get the messy version, which is closer to what real data looks like, and you'll clean it step by step. Next session we cover CRISP-DM and start the team project.
 
-## ▶️ Setup
+## Setup
 
-Run the cell below first. Click it and press **Shift + Enter**.
+Run the cell below first: click it and press **Shift + Enter**.
 
 
 ```python
-# ▶️ SETUP — just run this cell (Shift + Enter). No need to understand it yet.
+# Setup: run this cell first (Shift + Enter). You don't need to understand it yet.
 import os
 import numpy as np
 import pandas as pd
@@ -44,11 +44,11 @@ print("Ready! Pandas version:", pd.__version__)
 ## 1. Why clean data at all?
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: washing vegetables before cooking</p>
+<p class="admonition-title">Think of it this way: washing vegetables</p>
 
-You bring saag, potatoes and tomatoes home from the haat bazaar. Before cooking you **wash off the mud**, **throw away the rotten ones**, **remove the stones** mixed in with the rice, and **cut everything to the same size**. Nobody skips this step, because dirty vegetables spoil the whole dish.
+When you bring saag, potatoes and tomatoes home from the haat bazaar, you wash off the mud, throw away the rotten ones, pick the stones out of the rice and cut everything to a similar size before cooking. Nobody skips this, because dirty vegetables spoil the whole dish.
 
-Data is the same. If you analyse dirty data, your totals, averages and charts will be wrong, and so will the decisions based on them. Analysts often say **"garbage in, garbage out"**. In real projects, cleaning takes **60–80% of the time**.
+Data works the same way. Analyse dirty data and your totals, averages and charts will be wrong, and so will the decisions based on them. Analysts call this "garbage in, garbage out". In real projects, cleaning often takes 60–80% of the time.
 
 </div>
 
@@ -58,13 +58,13 @@ Data is the same. If you analyse dirty data, your totals, averages and charts wi
 |---|---|---|---|
 | 1 | **Missing values** | An empty spot in the basket | An invoice with no amount |
 | 2 | **Duplicates** | The same potato counted twice | The same invoice entered twice |
-| 3 | **Wrong types** | Rice stored in the oil bottle | Amount `"Rs. 1,200"` stored as **text**, so Python can't add it |
+| 3 | **Wrong types** | Rice stored in the oil bottle | Amount `"Rs. 1,200"` stored as text, so Python can't add it |
 | 4 | **Inconsistent text** | "aloo", "Aalu", "potato" for one thing | `KTM`, `kathmandu`, `" Kathmandu "` for one city |
 | 5 | **Invalid or outlier values** | A stone in the dal | A negative bill, or a date in the year 2099 |
 
 ## 2. Load the messy data and look at it
 
-Our dataset `wallet_invoices_messy.csv` is the same kind of eSewa/Khalti bill payments as last session, but collected from several branches that each typed things their own way.
+Our dataset `wallet_invoices_messy.csv` holds the same kind of eSewa/Khalti bill payments as last session, but it was collected from several branches, and each branch typed things its own way.
 
 
 ```python
@@ -203,7 +203,7 @@ raw.head(8)
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
 Look at the `date` and `amount_npr` columns above. How many different date styles can you spot? What type do you think Pandas gave the `amount_npr` column: number or text?
 
@@ -231,7 +231,7 @@ raw.info()
     memory usage: 26.7 KB
 
 
-The `amount_npr` column is stored as **text** (`str`, or `object` in older Pandas), not as a number. One `"Rs. 3,840"` is enough to make the whole column text. Let's see why that hurts:
+The `amount_npr` column is stored as text (`str`, or `object` in older Pandas), not as a number. A single `"Rs. 3,840"` is enough to make the whole column text. Here's why that matters:
 
 
 ```python
@@ -245,7 +245,7 @@ print("Sum:", first_three.sum())
     Sum: Rs. 3,8402560.011920.0
 
 
-Python did not add the amounts; it **glued the text together** like beads on a string! And asking for an average fails completely:
+Python didn't add the amounts. It glued the text together like beads on a string. Asking for an average fails completely:
 
 
 ```python
@@ -253,17 +253,17 @@ try:
     print(raw["amount_npr"].mean())
 except TypeError as error:
     print("TypeError:", str(error)[:80])
-    print("👉 Text cannot be averaged like numbers. We must convert this column first.")
+    print("Text cannot be averaged like numbers. We must convert this column first.")
 ```
 
     TypeError: Cannot perform reduction 'mean' with string dtype
-    👉 Text cannot be averaged like numbers. We must convert this column first.
+    Text cannot be averaged like numbers. We must convert this column first.
 
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Golden rule</p>
+<p class="admonition-title">Keep the raw data</p>
 
-**Never overwrite the raw data.** Keep `raw` untouched and do all cleaning on a copy called `df`. If you make a mistake, you can always start again from `raw`.
+Never overwrite the raw data. Leave `raw` untouched and do all the cleaning on a copy called `df`. If you make a mistake, you can always start again from `raw`.
 
 </div>
 
@@ -272,9 +272,9 @@ except TypeError as error:
 df = raw.copy()
 ```
 
-## 3. Find the dirt (detective step)
+## 3. Find the dirt
 
-Before fixing anything, **measure** the problems. This becomes your "before" report.
+Before fixing anything, measure the problems. This becomes your "before" report.
 
 
 ```python
@@ -373,19 +373,19 @@ df["date"].sample(8, random_state=42).tolist()
 
 
 
-### ✍️ Your turn
+### Exercise
 
-Check the `category` and `payment_method` columns with `value_counts()`. Are there spelling problems? Use `value_counts(dropna=False)` to also count the missing values.
+Check the `category` and `payment_method` columns with `value_counts()`. Are there spelling problems? Use `value_counts(dropna=False)` to count the missing values too.
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 print(df["category"].value_counts())
@@ -398,12 +398,7 @@ The categories are spelled consistently. `payment_method` has clean spellings bu
 
 ## 4. Step 1: Remove duplicates
 
-<div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy</p>
-
-A sahakari cashier accidentally enters the same deposit slip twice. At the end of the day the cash book shows more money than the drawer. Duplicates make totals **too big**.
-
-</div>
+Picture a sahakari cashier who accidentally enters the same deposit slip twice. At the end of the day the cash book shows more money than the drawer. Duplicates make totals too big.
 
 
 ```python
@@ -536,11 +531,7 @@ print("Repeated invoice IDs:", df["invoice_id"].duplicated().sum())
 
 ## 5. Step 2: Fix inconsistent text
 
-Three tools do most of the work:
-
-- `.str.strip()` removes extra spaces at the start and end (`" Kathmandu "` → `"Kathmandu"`).
-- `.str.title()` makes Title Case (`"kathmandu"` → `"Kathmandu"`, `"PAID"` → `"Paid"`).
-- `.replace({...})` maps nicknames to official names (`"Ktm"` → `"Kathmandu"`).
+Most of the work here is done by `.str.strip()`, which removes extra spaces at the start and end (`" Kathmandu "` → `"Kathmandu"`), and `.str.title()`, which makes Title Case (`"kathmandu"` → `"Kathmandu"`, `"PAID"` → `"Paid"`). For nicknames we use `.replace({...})` to map them to official names (`"Ktm"` → `"Kathmandu"`).
 
 
 ```python
@@ -566,7 +557,7 @@ df["city"].value_counts()
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
 `"Ktm"` and `"Patan"` are still there. Patan is the old name of Lalitpur. What should the mapping dictionary look like?
 
@@ -614,7 +605,7 @@ df["status"].value_counts()
 
 ## 6. Step 3: Fix wrong types (text amounts → numbers)
 
-To turn `"Rs. 1,200"` into the number `1200` we remove the `"Rs."` and the comma, then convert.
+To turn `"Rs. 1,200"` into the number `1200`, we remove the `"Rs."` and the comma, then convert.
 
 
 ```python
@@ -634,7 +625,7 @@ pd.to_numeric(cleaned, errors="coerce")
 
 
 
-`errors="coerce"` means: *if something still cannot become a number, put `NaN` instead of crashing*. Now the real column:
+`errors="coerce"` means: *if something still can't become a number, put `NaN` there instead of crashing*. Now the real column:
 
 
 ```python
@@ -653,9 +644,9 @@ print("Missing amounts:", df["amount_npr"].isna().sum())
     Missing amounts: 30
 
 
-The missing count should be the **same** as before conversion. If it went up, some text could not be converted and you should look at those rows.
+The missing count should be the same as before the conversion. If it went up, some text couldn't be converted, and you should look at those rows.
 
-## 7. Step 4: Standardise mixed dates (the honest truth)
+## 7. Step 4: Standardise mixed dates
 
 The `date` column has three styles: `2025-04-03`, `18/04/2025` and `Sep 11 2025`. The quick answer you'll find online is:
 
@@ -734,16 +725,15 @@ pd.DataFrame({
 
 
 <div class="admonition danger" markdown="1">
-<p class="admonition-title">🚨 Neither shortcut is fully right</p>
+<p class="admonition-title">Neither shortcut is fully right</p>
 
-- With `dayfirst=True`, `2025-04-03` became **4 March** instead of 3 April. The flag also flipped the clean ISO dates!
-- Without it, `05/01/2025` became **1 May** instead of 5 January.
+With `dayfirst=True`, `2025-04-03` became 4 March instead of 3 April, so the flag flipped the clean ISO dates as well. Without it, `05/01/2025` became 1 May instead of 5 January.
 
-Is `05/01` the 5th of January (Nepal/UK style) or May 1st (US style)? **The text alone cannot tell you.** You must find out how each source wrote dates (ask the branch, read the documentation) and then tell Pandas *exactly*. Never trust a guess without checking a few rows.
+Is `05/01` the 5th of January (Nepal/UK style) or May 1st (US style)? The text alone can't tell you. You have to find out how each source wrote its dates (ask the branch, read the documentation) and then tell Pandas exactly. Don't trust a guess until you've checked a few rows.
 
 </div>
 
-The safe method is to parse **each known format separately**, then combine the results:
+The safe method is to parse each known format separately and then combine the results:
 
 
 ```python
@@ -762,21 +752,21 @@ print("Range:", df["date"].min().date(), "to", df["date"].max().date())
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Format codes</p>
+<p class="admonition-title">Format codes</p>
 
-`%Y` = 4-digit year, `%m` = month number, `%d` = day, `%b` = short month name (Jan, Feb...). Full list: search "strftime cheat sheet".
+`%Y` = 4-digit year, `%m` = month number, `%d` = day, `%b` = short month name (Jan, Feb...). For the full list, search for "strftime cheat sheet".
 
 </div>
 
-## 8. Step 5: Handle missing values (and say WHY)
+## 8. Step 5: Handle missing values (and say why)
 
-There is no single right answer. You choose a method and **justify it in writing**. Graders and managers care about the *why*.
+There's no single right answer here. You choose a method and justify it in writing, because whoever reads your work (me, or later a manager) needs to know why.
 
 | Option | When it makes sense | Risk |
 |---|---|---|
 | **Drop the row** | Few rows are affected and the value is essential | You lose information |
 | **Fill with the median** | A number is missing, and a "typical" value is reasonable | You invent data and hide variation |
-| **Fill with "Unknown"** | A category is missing | None really, it is honest |
+| **Fill with "Unknown"** | A category is missing | Very little; it's honest |
 
 
 ```python
@@ -798,14 +788,14 @@ df.isna().sum()
 
 
 
-**Decision 1: `payment_method`** is a category. We don't know how these people paid, so we write `"Unknown"` honestly instead of guessing "eSewa".
+`payment_method` is a category. We don't know how these people paid, so we write `"Unknown"` rather than guessing "eSewa".
 
 
 ```python
 df["payment_method"] = df["payment_method"].fillna("Unknown")
 ```
 
-**Decision 2: `amount_npr`** is the money itself. Filling a median would invent revenue that may never have been paid. Let's see what the median fill *would* do before deciding:
+`amount_npr` is the money itself, and filling in a median would invent revenue that may never have been paid. Before deciding, let's see what a median fill would do:
 
 
 ```python
@@ -832,15 +822,17 @@ print(f"Dropped {before - len(df)} rows with no amount. Rows now: {len(df)}")
 
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">📝 Example justification (copy this style)</p>
+<p class="admonition-title">Example justification</p>
 
 *"30 invoices (7.5%) had no amount. Because the amount is the main value we report, and a guessed amount would distort revenue totals, we removed these rows. Missing payment methods (15 rows) were labelled 'Unknown' so the invoices still count in totals."*
+
+Write yours in a similar style.
 
 </div>
 
 ## 9. Step 6: Check for invalid values
 
-Dirt number 5 hides inside "clean-looking" numbers. Ask common-sense questions:
+The fifth kind of dirt hides inside numbers that look clean, so ask some common-sense questions:
 
 
 ```python
@@ -868,7 +860,7 @@ df["amount_npr"].describe().round(0)
 
 
 
-The maximum (about NPR 40,000) is large but believable for a tuition fee, so we keep it. **An outlier is not automatically an error**: check the context before deleting.
+The maximum (about NPR 40,000) is large but believable for a tuition fee, so we keep it. An outlier isn't automatically an error; check the context before deleting anything.
 
 ## 10. Before vs after
 
@@ -911,21 +903,21 @@ df.dtypes
 ## 11. Tidy data in plain words
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the tidy khata</p>
+<p class="admonition-title">Think of it this way: the tidy khata</p>
 
-A tidy shop ledger follows three simple rules:
+A tidy shop ledger follows three rules:
 
-1. **Each row is one thing** (one invoice).
-2. **Each column is one kind of fact** (date, city, amount), with one type of value.
-3. **Each cell has one value** (not "1200 + 300" or "Ktm/Patan").
+1. Each row is one thing (one invoice).
+2. Each column is one kind of fact (date, city, amount), with one type of value.
+3. Each cell has one value (not "1200 + 300" or "Ktm/Patan").
 
-Our cleaned `df` now follows all three. Tidy data is the easiest to filter, group, chart and feed into machine learning.
+Our cleaned `df` now follows all three. **Tidy data** is the easiest to filter, group, chart and feed into machine learning.
 
 </div>
 
 ## 12. Merging: adding information from another table
 
-The province of each city is not in our data, but we can build a tiny **lookup table** and **merge** it in, like Excel's `VLOOKUP`.
+The province of each city isn't in our data, but we can build a small lookup table and **merge** it in, much like Excel's `VLOOKUP`.
 
 
 ```python
@@ -1000,7 +992,7 @@ df[["invoice_id", "city", "province"]].head()
 
 
 
-`how="left"` keeps **every invoice**, even if a city is missing in the lookup table (it would get `NaN`). This is one more reason to clean the city names first: `"KTM"` would not have matched `"Kathmandu"`.
+`how="left"` keeps every invoice, even if its city is missing from the lookup table (it would get `NaN`). That's one more reason to clean the city names first: `"KTM"` wouldn't have matched `"Kathmandu"`.
 
 
 ```python
@@ -1012,7 +1004,7 @@ print("Invoices with no province found:", df["province"].isna().sum())
 
 ## 13. Grouping and reshaping with `pivot_table`
 
-A **pivot table** reshapes long data into a summary grid, exactly like Excel's PivotTable.
+A **pivot table** reshapes long data into a summary grid, just like Excel's PivotTable.
 
 
 ```python
@@ -1099,19 +1091,19 @@ df.groupby("month")["amount_npr"].sum().head(6)
 
 
 
-### ✍️ Your turn
+### Exercise
 
-Make a pivot table showing the **number** of invoices (use `aggfunc="count"`) for each `category` (rows) and `payment_method` (columns).
+Make a pivot table showing the number of invoices (use `aggfunc="count"`) for each `category` (rows) and `payment_method` (columns).
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 pd.pivot_table(df, values="invoice_id", index="category", columns="payment_method",
@@ -1122,7 +1114,7 @@ pd.pivot_table(df, values="invoice_id", index="category", columns="payment_metho
 
 ## 14. The whole pipeline in one function
 
-Cleaning by hand is fine to learn, but next month the branch sends a new messy file. A **function** lets you repeat every step with one line. That is a **pipeline**.
+Cleaning by hand is a good way to learn, but next month the branch will send a new messy file. Wrapping every step in a **function** lets you repeat the whole thing with one line. That's what we mean by a **pipeline**.
 
 
 ```python
@@ -1257,44 +1249,44 @@ clean.head()
 
 
 
-Finally, save the clean table so your team (or the next notebook) can use it. Run this in Colab, then find the file in the 📁 **Files** panel on the left and download it:
+Finally, save the clean table so your team (or the next notebook) can use it. Run this in Colab, then find the file in the **Files** panel on the left and download it:
 
 ```py
 clean.to_csv("wallet_invoices_clean.csv", index=False)
 ```
 
-## 🎲 Class activity: "Dirty data detectives"
+## Class activity: Spot the dirty data
 
 <div class="admonition activity" markdown="1">
-<p class="admonition-title">🎲 Class activity (15 minutes)</p>
+<p class="admonition-title">In class (15 minutes)</p>
 
-1. In pairs, each student writes **10 fake kirana pasal sales** on paper: date, customer, item, amount. Write them the way people *really* write in a hurry: "Rs 500", "5 hundred", "ktm", missing dates, the same sale twice.
-2. Swap papers. Your partner must find and **label each problem** with one of the 5 kinds of dirt (M = missing, D = duplicate, T = wrong type, I = inconsistent text, X = invalid).
-3. For each problem, write the Pandas tool you would use (`drop_duplicates`, `str.title`, `to_numeric`...).
-4. The pair that finds the most correct problems wins a round of chiya ☕.
+1. In pairs, each of you writes 10 made-up kirana pasal sales on paper: date, customer, item, amount. Write them the way people actually write in a hurry: "Rs 500", "5 hundred", "ktm", missing dates, the same sale twice.
+2. Swap papers. Your partner finds each problem and labels it with one of the 5 kinds of dirt (M = missing, D = duplicate, T = wrong type, I = inconsistent text, X = invalid).
+3. Next to each problem, write the Pandas tool you'd use (`drop_duplicates`, `str.title`, `to_numeric`...).
+4. The pair that finds the most correct problems wins a round of chiya.
 
 </div>
 
-## ⚠️ Common mistakes
+## Common mistakes
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Watch out</p>
+<p class="admonition-title">Watch out for</p>
 
-- **Cleaning `raw` directly.** Always work on a copy so you can start again.
-- **Forgetting to save the result:** `df["city"].str.title()` alone changes nothing. Write `df["city"] = df["city"].str.title()`.
-- **`.replace("Rs.", "")` without `regex=False`:** the dot can mean "any character" in patterns. Be explicit.
-- **Trusting `format="mixed"` blindly.** Check a few dates you know the answer to.
-- **Filling everything with 0.** A missing amount is not a free invoice. Zero changes averages and totals.
-- **Cleaning without writing down why.** Your report must explain each decision.
+- Cleaning `raw` directly. Work on a copy so you can start again.
+- Forgetting to save the result. `df["city"].str.title()` on its own changes nothing; write `df["city"] = df["city"].str.title()`.
+- Using `.replace("Rs.", "")` without `regex=False`. In patterns, the dot can mean "any character", so be explicit.
+- Trusting `format="mixed"` without checking a few dates you know the answer to.
+- Filling everything with 0. A missing amount isn't a free invoice, and zeros pull down averages and totals.
+- Cleaning without writing down why. Your report needs to explain each decision.
 
 </div>
 
-## ✅ Quick quiz
+## Check your understanding
 
 **1.** Name the 5 kinds of dirty data.
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 Missing values, duplicates, wrong types, inconsistent text, and invalid/outlier values.
 
@@ -1303,38 +1295,38 @@ Missing values, duplicates, wrong types, inconsistent text, and invalid/outlier 
 **2.** Why did `raw["amount_npr"].sum()` fail?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-Because the column was **text** (some values were like `"Rs. 3,840"`). Text cannot be added like numbers. We removed `"Rs."` and commas and used `pd.to_numeric(..., errors="coerce")`.
+The column was text (some values looked like `"Rs. 3,840"`), and text can't be added like numbers. We removed `"Rs."` and the commas and used `pd.to_numeric(..., errors="coerce")`.
 
 </details>
 
 **3.** Is `03/04/2025` the 3rd of April or the 4th of March?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-**It depends on the source.** Day-first (Nepal, UK) gives 3 April; month-first (US) gives 4 March. You must find out how the data was entered and parse with an explicit format such as `format="%d/%m/%Y"`.
+It depends on the source. Day-first (Nepal, UK) gives 3 April; month-first (US) gives 4 March. You need to find out how the data was entered and parse it with an explicit format such as `format="%d/%m/%Y"`.
 
 </details>
 
 **4.** A survey has a missing "district" for 20 people. Drop, median or "Unknown"?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-**"Unknown"**: it is a category, so a median makes no sense, and dropping would throw away their other answers. Write that reason down.
+"Unknown". District is a category, so a median makes no sense, and dropping the rows would throw away the rest of those people's answers. Write that reason down.
 
 </details>
 
-## 📝 Assignment connection: Lab "Data Pre-processing and Cleaning Pipeline" (5%)
+## Linking to the assignment: Lab "Data Pre-processing and Cleaning Pipeline" (5%)
 
-You will get a messy dataset similar to today's. Use this checklist, which follows the rubric:
+You'll get a messy dataset similar to today's. This checklist follows the rubric:
 
 - [ ] **Loading & inspection:** `head()`, `info()`, `shape`, `isna().sum()`. *(10%)*
 - [ ] **Identify issues:** list every problem you found, grouped by the 5 kinds of dirt, with counts. *(20%)*
 - [ ] **Date standardisation:** convert to real dates, explain the formats you found and how you handled ambiguity. *(15%)*
-- [ ] **Missing values:** handle each column and **justify** drop vs fill. *(15%)*
+- [ ] **Missing values:** handle each column and justify drop vs fill. *(15%)*
 - [ ] **Duplicates:** show them, remove them, report how many. *(10%)*
 - [ ] **Pipeline & tidy dataset:** one `clean_...()` function and a saved clean CSV. *(10%)*
 - [ ] **Documentation:** justification of every step plus a short before/after summary. *(10%)*
@@ -1342,20 +1334,20 @@ You will get a messy dataset similar to today's. Use this checklist, which follo
 - [ ] **Accountability:** your own work; note any AI tools you used and how. *(5%)*
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Tip for a high grade</p>
+<p class="admonition-title">Tip</p>
 
-Finish with a **before/after table** like section 10 and three sentences: what was wrong, what you did, and what you would ask the data owner to fix at the source.
+End with a before/after table like the one in section 10, plus three sentences: what was wrong, what you did, and what you'd ask the data owner to fix at the source.
 
 </div>
 
-## 📚 Go further
+## Further reading
 
-- Course Reader: **Module 03** (pp. 95–114) and **Module 07 – Data Cleaning** (pp. 219–258).
+- Course Reader: **Module 03** (pp. 95–114) and **Module 07, Data Cleaning** (pp. 219–258).
 - [Pandas user guide: Working with missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html).
 - [Pandas user guide: Merge, join and concatenate](https://pandas.pydata.org/docs/user_guide/merging.html).
 - [Tidy Data (Hadley Wickham, plain-language paper)](https://vita.had.co.nz/papers/tidy-data.pdf).
 
-## 🗣️ New words
+## Vocabulary
 
 | Word | Plain meaning |
 |---|---|

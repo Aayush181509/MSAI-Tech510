@@ -1,36 +1,36 @@
-# Bonus — Getting Data: Web Scraping & APIs
+# Bonus: Getting Data, Web Scraping & APIs
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aayush181509/MSAI-Tech510/blob/main/notebooks/b4_web_scraping.ipynb)
 
-**Big idea:** Data does not always arrive as a neat CSV. Sometimes you ask a website's **API** for it politely, and sometimes you carefully **scrape** it from a web page. Either way, ethics come first.
+Data doesn't always arrive as a neat CSV. Sometimes you ask a website's API for it, and sometimes you carefully scrape it from a web page. In both cases, check that you're allowed to before you start.
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">📌 Bonus topic</p>
+<p class="admonition-title">Bonus topic</p>
 
-This is a **bonus / reference page**. The course description mentions **"data scraping"**, and **CLO1** covers the data lifecycle, whose first steps are *generating* and *collecting* data. No session covers collection from the web, so this page does.
+This is a reference page. The course description mentions "data scraping", and CLO1 covers the data lifecycle, which starts with generating and collecting data. No session covers collecting data from the web, so this page does.
 
 </div>
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">🎯 Learning goals</p>
+<p class="admonition-title">Learning goals</p>
 
 By the end of this page you can:
 
-- List the main ways to **collect data** and pick a sensible one.
-- Explain the **ethics and legal basics** of scraping: robots.txt, terms of service, rate limits, personal data.
-- Call a free **API** and turn its answer into a DataFrame and a chart.
-- **Scrape** a practice website with `requests` and `BeautifulSoup`.
-- Read an **HTML table** straight into pandas.
+- List the main ways to collect data and pick a sensible one.
+- Explain the ethical and legal basics of scraping: robots.txt, terms of service, rate limits, personal data.
+- Call a free API and turn its answer into a DataFrame and a chart.
+- Scrape a practice website with `requests` and `BeautifulSoup`.
+- Read an HTML table straight into pandas.
 
 </div>
 
-🧭 **Where we are:** All course datasets so far were ready-made CSV files. This page shows where data comes from *before* it becomes a CSV.
+Every course dataset so far has been a ready-made CSV file. This page looks at where data comes from before it becomes a CSV.
 
-## ▶️ Setup
+## Setup
 
 
 ```python
-# ▶️ SETUP — just run this cell (Shift + Enter). No need to understand it yet.
+# Setup: run this cell first (Shift + Enter). You don't need to understand it yet.
 import os
 import io
 import time
@@ -49,10 +49,10 @@ def load_data(name):
 
 # A polite, generic name for our programme when we visit websites
 HEADERS = {"User-Agent": "TECH510-classroom-demo (educational use)"}
-print("Ready!")
+print("Ready.")
 ```
 
-    Ready!
+    Ready.
 
 
 ## 1. Five ways to collect data
@@ -66,27 +66,24 @@ print("Ready!")
 | **Sensors / machines** | Smart electricity meters, a shop's POS machine, GPS in a microbus | Varies | Huge amounts of data, often automatic |
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: API vs scraping</p>
+<p class="admonition-title">Think of it this way: API vs scraping</p>
 
-You want to know what a restaurant sells.
+Say you want to know what a restaurant sells. Using an **API** is like ordering from the menu: you ask for "one chicken thali" in the agreed way, and the kitchen hands you exactly that. The restaurant wants you to order like this.
 
-- **API** = ordering from the **menu**. You say "one chicken thali" in the agreed format, and the kitchen hands you exactly that on a plate. The restaurant *wants* you to order this way.
-- **Scraping** = standing outside and **copying the menu board by hand** into your notebook. It works, but it is slower, the board may change tomorrow, and the owner may not like you doing it.
-
-Always look for the menu (an API or a download) before you start copying the board.
+**Scraping** is like standing outside and copying the menu board into your notebook by hand. It works, but it's slower, the board might change tomorrow, and the owner may not like it. So look for the menu (an API or a download) before you start copying the board.
 
 </div>
 
 ## 2. Ethics and legality first
 
 <div class="admonition danger" markdown="1">
-<p class="admonition-title">🚨 Rules of polite data collection</p>
+<p class="admonition-title">Rules for polite data collection</p>
 
-1. **Check robots.txt.** Most websites have a file at `/robots.txt` that says which pages robots may visit. Respect it.
-2. **Read the terms of service.** Some sites forbid scraping. "It's public" does not automatically mean "it's allowed".
-3. **Go slowly (rate limits).** Wait a second or more between requests. Hammering a small site can crash it, like 500 people rushing one kirana pasal at once.
-4. **No personal data.** Do not collect names, phone numbers, photos or profiles of real people. In Nepal, the **Individual Privacy Act 2075 (2018)** protects personal information.
-5. **Prefer an API or official download** if one exists.
+1. **Check robots.txt.** Most websites have a file at `/robots.txt` saying which pages robots may visit. Respect it.
+2. **Read the terms of service.** Some sites forbid scraping. Being public doesn't automatically make it allowed.
+3. **Go slowly.** Wait a second or more between requests. Hammering a small site can bring it down, a bit like 500 people rushing one kirana pasal at once.
+4. **Leave personal data alone.** Don't collect names, phone numbers, photos or profiles of real people. In Nepal the Individual Privacy Act 2075 (2018) protects personal information.
+5. **Use an API or official download** if one exists.
 6. **Say who you are** with a simple User-Agent, and never pretend to be someone else.
 
 </div>
@@ -111,9 +108,9 @@ except Exception as error:
 
 ## 3. APIs: ordering from the menu
 
-An **API** (Application Programming Interface) is a web address you send a question to; it replies with data, usually in **JSON** format (labelled values, like a Python dictionary).
+An **API** (Application Programming Interface) is a web address you send a question to. It replies with data, usually in **JSON** format, which is a set of labelled values much like a Python dictionary.
 
-We'll use **Open-Meteo**, a free weather API that needs no account or key. We ask for the 7-day forecast for **Chitlang** (latitude 27.65, longitude 85.17).
+We'll use Open-Meteo, a free weather API that needs no account or key, and ask for the 7-day forecast for Chitlang (latitude 27.65, longitude 85.17).
 
 
 ```python
@@ -130,9 +127,9 @@ try:
     response.raise_for_status()                  # stop here if the server said "error"
     data = response.json()                       # turn the JSON reply into a Python dictionary
     weather = pd.DataFrame(data["daily"])
-    print("✅ Live forecast downloaded from Open-Meteo.")
+    print("Live forecast downloaded from Open-Meteo.")
 except Exception as error:
-    print("⚠️ Could not reach the API (offline?). Using a small built-in example instead.")
+    print("Could not reach the API (offline?). Using a small built-in example instead.")
     print("   Reason:", type(error).__name__)
     weather = pd.DataFrame({
         "time": pd.date_range("2025-11-01", periods=7, freq="D").strftime("%Y-%m-%d"),
@@ -144,7 +141,7 @@ except Exception as error:
 weather
 ```
 
-    ✅ Live forecast downloaded from Open-Meteo.
+    Live forecast downloaded from Open-Meteo.
 
 
 
@@ -231,12 +228,9 @@ weather
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 What just happened?</p>
+<p class="admonition-title">What just happened?</p>
 
-1. `requests.get(...)` sent our "order" (the URL plus `params`) to the API.
-2. `timeout=10` means "give up after 10 seconds", so the notebook never hangs.
-3. `.json()` unpacked the reply, and `pd.DataFrame(...)` turned it into a table.
-4. The `try/except` means that if there is no internet, we use a small example table instead of crashing.
+`requests.get(...)` sent our order (the URL plus `params`) to the API, and `timeout=10` told it to give up after 10 seconds so the notebook never hangs. `.json()` unpacked the reply, and `pd.DataFrame(...)` turned it into a table. If there's no internet, the `try/except` catches the error and we use a small example table instead of crashing.
 
 </div>
 
@@ -264,22 +258,22 @@ plt.show()
     
 
 
-**What this tells us:** a homestay owner could use this to plan: on cold nights, offer extra blankets and hot jhol momo; on rainy days, suggest indoor activities instead of Kulekhani boating.
+A homestay owner could plan around this: extra blankets and hot jhol momo on cold nights, and indoor activities instead of Kulekhani boating on rainy days.
 
-### ✍️ Your turn
+### Exercise
 
-Change the latitude and longitude to **Pokhara** (28.21, 83.99) and get its forecast. Which city will be warmer this week?
+Change the latitude and longitude to Pokhara (28.21, 83.99) and get its forecast. Which place will be warmer this week?
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 # Hint: copy the API cell, change params["latitude"] and params["longitude"]
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 params_pokhara = dict(params, latitude=28.21, longitude=83.99)
@@ -296,15 +290,11 @@ Pokhara is lower in altitude than Chitlang, so it is usually warmer.
 ## 4. How a web page is built: HTML
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the labelled store room</p>
+<p class="admonition-title">Think of it this way: the labelled store room</p>
 
-A web page's code (**HTML**) is like a well-organised **store room** in a big kirana pasal. Everything sits in **labelled boxes**, and boxes sit inside bigger boxes:
+A web page's code, **HTML**, is like the store room of a big, well-organised kirana pasal. Everything sits in labelled boxes, and boxes sit inside bigger boxes. `<h3>` is a box labelled "small heading", `<p class="price_color">` is a paragraph box of the kind "price_color", and `<a href="...">` is a link.
 
-- `<h3>` is a box labelled "small heading",
-- `<p class="price_color">` is a box labelled "paragraph, of the kind *price colour*",
-- `<a href="...">` is a box labelled "link".
-
-**Scraping** means sending a helper into the store room with instructions: *"Bring me what is inside every box labelled price_color."* **BeautifulSoup** is that helper.
+**Scraping** means sending a helper into the store room with instructions like "bring me what's inside every box labelled price_color". **BeautifulSoup** is that helper.
 
 </div>
 
@@ -331,15 +321,15 @@ print(prices)
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 See the HTML of any page yourself</p>
+<p class="admonition-title">Tip: look at the HTML of any page</p>
 
-In Chrome, right-click on any part of a web page and choose **Inspect**. You'll see the labelled boxes (tags) behind it. This is how you find which tag holds the data you want.
+In Chrome, right-click on any part of a web page and choose Inspect. You'll see the tags behind it, and that's how you find which tag holds the data you want.
 
 </div>
 
 ## 5. Scraping a practice website
 
-**books.toscrape.com** is a fake bookshop built specially for people to practise scraping. Its robots.txt and purpose allow this kind of exercise. We'll collect the **title, price and star rating** of the 20 books on page 1.
+books.toscrape.com is a fake bookshop built for people to practise scraping on, so this kind of exercise is exactly what it's for. We'll collect the title, price and star rating of the 20 books on page 1.
 
 
 ```python
@@ -350,21 +340,17 @@ try:
     page.raise_for_status()
     soup = BeautifulSoup(page.content, "html.parser")
     books_html = soup.find_all("article", class_="product_pod")   # one box per book
-    print("✅ Downloaded the page. Books found:", len(books_html))
+    print("Downloaded the page. Books found:", len(books_html))
 except Exception as error:
-    print("⚠️ Could not reach the website (offline?). We'll use a built-in example below.")
+    print("Could not reach the website (offline?). We'll use a built-in example below.")
     print("   Reason:", type(error).__name__)
     books_html = []
 ```
 
-    ✅ Downloaded the page. Books found: 20
+    Downloaded the page. Books found: 20
 
 
-Each book sits inside an `<article class="product_pod">` box. Inside it:
-
-- the title is in the `title` attribute of the `<a>` inside `<h3>`,
-- the price is in `<p class="price_color">`,
-- the rating is a class name such as `star-rating Three`.
+Each book sits inside an `<article class="product_pod">` box. Inside that, the title is in the `title` attribute of the `<a>` inside `<h3>`, the price is in `<p class="price_color">`, and the rating is a class name such as `star-rating Three`.
 
 
 ```python
@@ -453,7 +439,7 @@ books.head()
 
 
 
-Scraped data is almost always **messy text**. The price "£51.77" is text, not a number. We clean it just like in Session 1.3.
+Scraped data is almost always messy text. The price "£51.77" is a string, not a number, so we clean it the same way as in Session 1.3.
 
 
 ```python
@@ -599,9 +585,9 @@ books.groupby("rating")["price_gbp"].agg(["count", "mean"]).round(2)
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
-Do you think books with **5 stars** are more expensive than books with **1 star** on this site? Look at the table above, then make the chart.
+Do you think 5-star books cost more than 1-star books on this site? Look at the table above, then make the chart.
 
 </div>
 
@@ -624,25 +610,25 @@ plt.show()
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Scraping more than one page politely</p>
+<p class="admonition-title">Scraping more than one page politely</p>
 
-To scrape pages 2, 3, 4..., loop over URLs like `https://books.toscrape.com/catalogue/page-2.html` and add `time.sleep(1)` inside the loop, so you wait one second between requests. That is a **rate limit** you set yourself.
+To scrape pages 2, 3, 4 and so on, loop over URLs like `https://books.toscrape.com/catalogue/page-2.html` and put `time.sleep(1)` inside the loop so you wait a second between requests. That's a **rate limit** you set for yourself.
 
 </div>
 
-### ✍️ Your turn
+### Exercise
 
-Using the `books` DataFrame, find the **most expensive** book and the **number of books with 4 or more stars**.
+Using the `books` DataFrame, find the most expensive book and the number of books with 4 or more stars.
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 print(books.sort_values("price_gbp", ascending=False).iloc[0][["title", "price_gbp"]])
@@ -653,7 +639,7 @@ print("4+ stars:", (books["rating"] >= 4).sum())
 
 ## 6. Reading HTML tables directly with pandas
 
-Many websites (Wikipedia, government sites) show data in **HTML tables** (`<table>`). `pd.read_html` can turn them straight into DataFrames. Here we practise on a table saved as text, so no internet is needed.
+Many websites, including Wikipedia and government sites, show data in HTML tables (`<table>`), and `pd.read_html` can turn those straight into DataFrames. Here we practise on a table saved as text, so no internet is needed.
 
 
 ```python
@@ -770,40 +756,39 @@ print("Total districts in Nepal:", provinces["Districts"].sum())
     Total districts in Nepal: 77
 
 
-On a real page you would write `pd.read_html("https://...")` and pick the right table from the list.
+On a real page you'd write `pd.read_html("https://...")` and pick the right table from the list it returns.
 
-## 🎲 Class activity: "Human scraper"
+## Class activity: Human scraper
 
 <div class="admonition activity" markdown="1">
-<p class="admonition-title">🎲 Class activity (15 minutes, groups of 4)</p>
+<p class="admonition-title">In class (15 minutes, groups of 4)</p>
 
-1. The instructor prints a page from a local online shop's catalogue (or the books.toscrape.com page).
-2. One student is the **browser** (holds the page), one is **BeautifulSoup** (finds the boxes), one is the **cleaner** (turns "Rs. 1,200" into 1200), and one is **pandas** (writes the final table on the board).
-3. Race: which group produces a correct table of 10 products with **name, price (number), rating** first?
-4. Discuss: which step was slowest? What would break if the shop redesigned its page tomorrow? Would an API be better?
+I'll hand out a printed page from a local online shop's catalogue (or the books.toscrape.com page). In each group, one of you is the browser and holds the page, one is BeautifulSoup and finds the boxes, one is the cleaner who turns "Rs. 1,200" into 1200, and one is pandas and writes the final table on the board.
+
+The first group to produce a correct table of 10 products with name, price (as a number) and rating wins. Afterwards we'll discuss which step was slowest, what would break if the shop redesigned its page tomorrow, and whether an API would be better.
 
 </div>
 
-## ⚠️ Common mistakes
+## Common mistakes
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Watch out</p>
+<p class="admonition-title">Watch out for</p>
 
-- **No timeout** → your notebook can hang forever. Always pass `timeout=10`.
-- **No try/except** → one lost internet connection crashes the whole notebook.
-- **Too many requests too fast** → you may get blocked (and it is rude). Add `time.sleep(1)`.
-- **Forgetting to clean** scraped text ("£51.77", "Rs. 1,200") before doing maths.
-- **Scraping personal data** or ignoring a site's terms of service.
-- **Code breaks next month** because the website changed its HTML. Scrapers need maintenance.
+- Leaving out the timeout, so your notebook can hang forever. Always pass `timeout=10`.
+- Leaving out `try/except`, so one dropped connection crashes the whole notebook.
+- Sending too many requests too fast. You may get blocked, and it's rude. Add `time.sleep(1)`.
+- Doing maths on scraped text ("£51.77", "Rs. 1,200") before cleaning it.
+- Scraping personal data or ignoring a site's terms of service.
+- Expecting a scraper to keep working. When the website changes its HTML next month, your code breaks, so scrapers need maintenance.
 
 </div>
 
-## ✅ Quick quiz
+## Check your understanding
 
 **1.** Explain the difference between an API and scraping using the restaurant analogy.
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 An API is ordering from the menu: you ask in the agreed format and get exactly what you ordered. Scraping is copying the menu board by hand: slower, fragile and not always welcome.
 
@@ -812,7 +797,7 @@ An API is ordering from the menu: you ask in the agreed format and get exactly w
 **2.** Name three things to check before scraping a website.
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 Its **robots.txt**, its **terms of service**, and whether there is an **API or official download** instead. Also: do not collect personal data, and go slowly.
 
@@ -821,7 +806,7 @@ Its **robots.txt**, its **terms of service**, and whether there is an **API or o
 **3.** What format do most APIs return, and how do we turn it into a DataFrame?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 **JSON**. Use `response.json()` to get a Python dictionary, then `pd.DataFrame(...)` on the part you need.
 
@@ -830,27 +815,27 @@ Its **robots.txt**, its **terms of service**, and whether there is an **API or o
 **4.** Why do we wrap network code in `try/except`?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 So that if the internet or the website is down, the notebook shows a friendly message and uses fallback data instead of crashing.
 
 </details>
 
-## 📝 Use it in your project
+## Using this in your project
 
-- [ ] Write one sentence about **where your data came from** (download, API, scraping, survey) and why that method was suitable.
-- [ ] If you used an API or scraping: show the **robots.txt / terms** check, use a **timeout**, and add a **fallback** (a saved CSV copy).
-- [ ] **Save a copy** of the collected data with `df.to_csv("my_data.csv", index=False)` so your analysis still works if the website changes.
-- [ ] Confirm you collected **no personal data**.
+- [ ] Write one sentence about where your data came from (download, API, scraping, survey) and why that method suited it.
+- [ ] If you used an API or scraping, show the robots.txt or terms check, use a timeout, and add a fallback such as a saved CSV copy.
+- [ ] Save a copy of the collected data with `df.to_csv("my_data.csv", index=False)` so your analysis still works if the website changes.
+- [ ] Confirm that you collected no personal data.
 
-## 📚 Go further
+## Further reading
 
 - [Open-Meteo API docs](https://open-meteo.com/en/docs): try other variables such as humidity or wind.
 - [Beautiful Soup documentation](https://www.crummy.com/software/BeautifulSoup/bs4/doc/).
 - [Toscrape.com](https://toscrape.com/): two practice sites built for learning to scrape.
 - [Public APIs list (GitHub)](https://github.com/public-apis/public-apis): hundreds of free APIs to explore.
 
-## 🗣️ New words
+## Vocabulary
 
 | Word | Plain meaning |
 |---|---|

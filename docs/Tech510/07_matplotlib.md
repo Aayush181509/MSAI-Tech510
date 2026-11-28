@@ -1,29 +1,29 @@
-# Session 2.2 — Data Visualization with Matplotlib
+# Session 2.2: Data Visualization with Matplotlib
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aayush181509/MSAI-Tech510/blob/main/notebooks/07_matplotlib.ipynb)
 
-**Big idea:** A good chart answers one question at a glance. Matplotlib is Python's paintbrush: you choose the right kind of chart for your message, draw it, and then label and tidy it until a busy manager understands it in five seconds.
+A good chart answers one question at a glance. With Matplotlib you pick the right kind of chart for your message, draw it, and then label and tidy it until a busy manager understands it in five seconds.
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">🎯 Learning goals</p>
+<p class="admonition-title">Learning goals</p>
 
 By the end of this session you can:
 
-- Explain Matplotlib's **Figure / Axes** architecture and **select the right chart** for the message.
-- Build **line, bar and distribution charts** (and a scatter plot) from real-world data.
-- **Annotate and format** charts for a professional audience: titles, units, thousands separators, clean design and purposeful colour.
+- Explain Matplotlib's **Figure** / **Axes** architecture and select the right chart for the message.
+- Build line, bar and distribution charts (and a scatter plot) from real-world data.
+- Annotate and format charts for a professional audience: titles, units, thousands separators, clean design and purposeful colour.
 
 </div>
 
-🧭 **Where we are:** Last session (2.1) you explored the homestay data with numbers and quick charts. Today you learn to make those charts **properly**. Next session (2.3) we use Seaborn, a stylish helper built on top of Matplotlib, and build a small dashboard.
+Last session (2.1) you explored the homestay data with numbers and quick charts. Today you learn to make those charts properly. Next session (2.3) we use Seaborn, a stylish library built on top of Matplotlib, and put together a small dashboard.
 
-## ▶️ Setup
+## Setup
 
 Run the cell below first (click it and press **Shift + Enter**).
 
 
 ```python
-# ▶️ SETUP — just run this cell (Shift + Enter). No need to understand it yet.
+# Setup: run this cell first (Shift + Enter). You don't need to understand it yet.
 import os
 import numpy as np
 import pandas as pd
@@ -38,10 +38,10 @@ def load_data(name):
 # Today's main tool: Matplotlib's pyplot module, nicknamed plt
 import matplotlib.pyplot as plt
 from matplotlib.ticker import StrMethodFormatter   # helps print 10,000 instead of 10000
-print("Ready!")
+print("Ready")
 ```
 
-    Ready!
+    Ready
 
 
 
@@ -131,18 +131,16 @@ momo.head(3)
 
 
 
-`momo_shop_sales.csv` has one row per **day** and **momo type** (Buff, Chicken, Veg, Jhol) for a momo shop in 2025, with plates sold, price, the day's temperature and whether it was a festival day or a weekend.
+`momo_shop_sales.csv` has one row per day and momo type (Buff, Chicken, Veg, Jhol) for a momo shop in 2025, with plates sold, price, the day's temperature and whether it was a festival day or a weekend.
 
-## 1. Figure and Axes: the wall and the paintings
+## 1. Figure and Axes: the canvas and the charts on it
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the thangka scroll</p>
+<p class="admonition-title">Think of it this way: the thangka scroll</p>
 
-Picture a big **thangka scroll** hanging in a monastery. The scroll itself is the **Figure**: the whole canvas, with a size and a background. On that scroll the artist can paint **one** big picture or **several** small panels side by side. Each panel is an **Axes**: a single chart with its own x-axis, y-axis, title and data.
+Picture a big thangka scroll hanging in a monastery. The scroll itself is the **Figure**: the whole canvas, with a size and a background. On it the artist can paint one big picture or several small panels side by side. Each panel is an **Axes**, a single chart with its own x-axis, y-axis, title and data.
 
-- `fig` = the whole canvas (the scroll, or the wall).
-- `ax` = one painting on it (one chart).
-- `plt.subplots(1, 2)` = "give me a scroll with **1 row and 2 panels**".
+In code, `fig` is the whole canvas and `ax` is one chart on it. `plt.subplots(1, 2)` means "give me a scroll with 1 row and 2 panels".
 
 </div>
 
@@ -164,19 +162,18 @@ plt.show()
     
 
 
-**Takeaway:** every chart we make today follows the same recipe: **create** `fig, ax` → **draw** on `ax` → **label** `ax` → `plt.show()`.
+Every chart we make today follows the same recipe: create `fig, ax`, draw on `ax`, label `ax`, then `plt.show()`.
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Two styles you will see on the internet</p>
+<p class="admonition-title">Two styles you will see online</p>
 
-- `plt.plot(...)`, `plt.title(...)`: the quick style. Fine for a fast look (we used it in Session 2.1).
-- `fig, ax = plt.subplots()` then `ax.plot(...)`, `ax.set_title(...)`: the **professional** style. It works for one chart or twenty, so we use it from now on.
+`plt.plot(...)` and `plt.title(...)` are the quick style, fine for a fast look (we used it in Session 2.1). `fig, ax = plt.subplots()` followed by `ax.plot(...)` and `ax.set_title(...)` is the style professionals use. It works for one chart or twenty, so we'll use it from now on.
 
 </div>
 
 ## 2. Which chart should I use?
 
-Before drawing anything, ask: **"What is my message?"** Then choose the chart.
+Before drawing anything, ask yourself what the message is. Then choose the chart.
 
 | Your message is about... | Example question | Best chart | Matplotlib |
 |---|---|---|---|
@@ -187,9 +184,9 @@ Before drawing anything, ask: **"What is my message?"** Then choose the chart.
 | **Part of a whole** | What share of revenue is each momo type, month by month? | Stacked bar | `ax.bar(..., bottom=...)` |
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ What about pie charts?</p>
+<p class="admonition-title">What about pie charts?</p>
 
-Mostly avoid them. Human eyes are bad at comparing angles: is a slice 23% or 27%? Nobody can tell. A sorted bar chart shows the same information more clearly. A pie is only acceptable for 2–3 slices where one clearly dominates.
+Mostly avoid them. People are bad at comparing angles: is that slice 23% or 27%? Nobody can tell. A sorted bar chart shows the same information more clearly. A pie is only acceptable for 2–3 slices where one clearly dominates.
 
 </div>
 
@@ -217,7 +214,7 @@ daily.head()
 
 
 
-Daily numbers jump around a lot (weekends, weather). To see the big trend, we **resample** by month, which is like adding up each month's page in the khata.
+Daily numbers jump around a lot because of weekends and weather. To see the bigger trend we **resample** by month, which is like adding up each month's page in the khata.
 
 
 ```python
@@ -240,7 +237,7 @@ monthly.head()
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
 Which month do you think sold the most momo? Think about the cold weather and the festival season.
 
@@ -265,11 +262,11 @@ plt.show()
     
 
 
-**Takeaway:** sales dip in the hot monsoon months (June–September) and climb to the year's highest point in November, when Tihar and the cold arrive together.
+Sales dip in the hot monsoon months (June–September) and reach the year's highest point in November, when Tihar and the cold arrive together.
 
 ### Adding an annotation
 
-An **annotation** is an arrow plus a short note that points the reader to the important spot, like a teacher circling the answer in red pen.
+An **annotation** is an arrow plus a short note that points the reader to the important spot, the way a teacher circles the answer in red pen.
 
 
 ```python
@@ -295,20 +292,20 @@ plt.show()
     
 
 
-**Takeaway:** the arrow makes the reader's eye land on November straight away. The owner should order extra flour and meat before Tihar.
+The arrow makes the reader's eye land on November straight away. The practical message for the owner: order extra flour and meat before Tihar.
 
-### ✍️ Your turn
+### Exercise
 
-Draw a monthly line chart for **Jhol momo only**. Hint: filter `momo[momo["momo_type"] == "Jhol"]` first, then group by date and resample. Which months are best for jhol?
+Draw a monthly line chart for Jhol momo only. Hint: filter `momo[momo["momo_type"] == "Jhol"]` first, then group by date and resample. Which months are best for jhol?
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 jhol = momo[momo["momo_type"] == "Jhol"]
@@ -322,7 +319,7 @@ ax.set_ylabel("Plates sold per month")
 plt.show()
 ```
 
-Jhol momo (hot soup!) sells best in December–January and worst in the warm summer months.
+Jhol momo is served in hot soup, so it sells best in December–January and worst in the warm summer months.
 
 </details>
 
@@ -365,19 +362,18 @@ plt.show()
     
 
 
-**Takeaway:** Facebook is the number one channel, ahead of phone calls. Walk-ins are the smallest group.
+Facebook is the top channel, ahead of phone calls, and walk-ins are the smallest group.
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Why horizontal and sorted?</p>
+<p class="admonition-title">Why horizontal and sorted?</p>
 
-- **Horizontal** bars give long labels like "Booking Website" room to breathe, so you never need to tilt your head.
-- **Sorting** means the reader sees the ranking instantly, like a SEE merit list printed from first to last.
+Horizontal bars give long labels like "Booking Website" room to breathe, so nobody has to tilt their head. Sorting lets the reader see the ranking straight away, like an SEE merit list printed from first to last.
 
 </div>
 
 ### Colour with purpose
 
-Use **one** highlight colour to point at the bar you are talking about, and grey for the rest.
+Use one highlight colour for the bar you're talking about and grey for the rest.
 
 
 ```python
@@ -403,7 +399,7 @@ plt.show()
     
 
 
-**Takeaway:** the orange bar shouts "Facebook!" and the grey bars quietly provide context.
+The orange bar draws attention to Facebook and the grey bars sit quietly in the background as context.
 
 ## 5. Histogram: a distribution
 
@@ -431,11 +427,11 @@ plt.show()
     
 
 
-**Takeaway:** the cheap Standard rooms dominate; a long tail of pricier Deluxe and Family Cottage bookings stretches out to NPR 8,700.
+The cheap Standard rooms dominate, and a long tail of pricier Deluxe and Family Cottage bookings stretches out to NPR 8,700.
 
 ## 6. Scatter plot: a relationship
 
-**Question:** Do cold days really sell more **jhol momo**?
+**Question:** Do cold days really sell more jhol momo?
 
 
 ```python
@@ -455,12 +451,12 @@ plt.show()
     
 
 
-**Takeaway:** the cloud of dots slopes **downwards**: the colder the day, the more jhol momo sold (correlation about −0.67).
+The cloud of dots slopes downwards: the colder the day, the more jhol momo sold (correlation about −0.67).
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Why alpha=0.5?</p>
+<p class="admonition-title">Why alpha=0.5?</p>
 
-`alpha` controls transparency (0 = invisible, 1 = solid). With 365 dots, many sit on top of each other. Half-transparent dots show where they crowd together, like seeing how many people are packed into a microbus through tinted glass.
+`alpha` controls transparency (0 = invisible, 1 = solid). With 365 dots, many sit on top of each other, and half-transparent dots let you see where they crowd together.
 
 </div>
 
@@ -500,21 +496,21 @@ plt.show()
     
 
 
-**Takeaway:** one figure, four different questions answered: trend, comparison, distribution and relationship. This is exactly the mix your assignment asks for.
+One figure now answers four different questions: trend, comparison, distribution and relationship. That's the same mix your assignment asks for.
 
 ## 8. Before and after: a chart makeover
 
-Here is a chart a busy student might make at midnight before the deadline.
+Here is the kind of chart someone might make at midnight before a deadline.
 
 
 ```python
-# ❌ The BAD chart
+# Avoid: the weak version
 revenue = momo.groupby("momo_type")["revenue_npr"].sum()
 
 fig, ax = plt.subplots(figsize=(9, 5))
 ax.bar(revenue.index, revenue.values, color=["red", "lime", "blue", "magenta"])
 ax.grid(True, color="black", linewidth=1)
-ax.set_ylim(3_000_000, 8_500_000)       # y-axis does not start at zero!
+ax.set_ylim(3_000_000, 8_500_000)       # y-axis does not start at zero
 plt.show()
 ```
 
@@ -525,28 +521,28 @@ plt.show()
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 What's wrong?</p>
+<p class="admonition-title">What's wrong with it?</p>
 
-Find at least **five** problems before opening the answer.
+Find at least five problems before opening the answer.
 
 </div>
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
-1. **No title**, so we don't know what the chart says.
-2. **No axis labels or units**: revenue in NPR? In lakhs? Per day?
-3. **Y-axis starts at 3 million**, which makes Veg look almost zero. That exaggerates differences and misleads the reader.
-4. **Rainbow colours** with no meaning; they distract.
-5. **Heavy black grid lines** (chart junk) fight with the data.
-6. **Ugly numbers** like `1e6` on the axis instead of readable rupees.
-7. **Not sorted**, so the ranking is hard to see.
+1. No title, so we don't know what the chart is saying.
+2. No axis labels or units. Is that revenue in NPR? In lakhs? Per day?
+3. The y-axis starts at 3 million, which makes Veg look almost zero. That exaggerates the differences and misleads the reader.
+4. Rainbow colours that mean nothing and only distract.
+5. Heavy black grid lines (chart junk) competing with the data.
+6. Hard-to-read numbers like `1e6` on the axis instead of rupees.
+7. The bars aren't sorted, so the ranking is hard to see.
 
 </details>
 
 
 ```python
-# ✅ The GOOD chart
+# Better: the cleaned-up version
 revenue_lakh = (revenue / 100_000).sort_values()          # 1 lakh = 100,000 NPR
 
 fig, ax = plt.subplots(figsize=(9, 5))
@@ -568,7 +564,7 @@ plt.show()
     
 
 
-**Takeaway:** Buff momo brought in about NPR 80 lakh, roughly double Veg momo's NPR 38.5 lakh. Same data, but now the message is honest and instant.
+Buff momo brought in about NPR 80 lakh, roughly double Veg momo's NPR 38.5 lakh. It's the same data, but now the message is honest and quick to read.
 
 ## 9. Saving your chart
 
@@ -597,27 +593,25 @@ print("Saved as momo_revenue.png")
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 savefig tips</p>
+<p class="admonition-title">Notes on savefig</p>
 
-- Call `savefig` **before** `plt.show()`, otherwise you may save an empty canvas.
-- `dpi=200` gives a sharp image for reports. `bbox_inches="tight"` trims extra white space.
-- In Colab, the file appears in the **Files** panel on the left. Right-click → Download.
+Call `savefig` before `plt.show()`, otherwise you may save an empty canvas. `dpi=200` gives a sharp image for reports, and `bbox_inches="tight"` trims extra white space. In Colab the file appears in the Files panel on the left; right-click it and choose Download.
 
 </div>
 
-### ✍️ Your turn
+### Exercise
 
-Make a **professional** bar chart of the **average rating per room type** for the homestay. Requirements: a title that states the finding, axis labels, an x-axis starting at 0 (ratings run 1–5), the value on each bar, and no top/right box lines.
+Make a professional bar chart of the average rating per room type for the homestay. It should have a title that states the finding, axis labels, an x-axis starting at 0 (ratings run 1–5), the value on each bar, and no top/right box lines.
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 # Hint: stays.groupby("room_type")["rating"].mean().sort_values()
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 avg_rating = stays.groupby("room_type")["rating"].mean().sort_values()
@@ -636,65 +630,65 @@ plt.show()
 
 </details>
 
-## 🎲 Class activity: "Chart doctor"
+## Class activity: Fix a real chart
 
 <div class="admonition activity" markdown="1">
-<p class="admonition-title">🎲 Class activity (15 minutes)</p>
+<p class="admonition-title">In class (15 minutes)</p>
 
 1. In pairs, find a chart in a Nepali newspaper, a bank's annual report, a Facebook post or a TV news screenshot.
-2. Be the **chart doctor**: diagnose its problems using the makeover checklist (title, labels, units, zero baseline, colours, clutter, sorting).
-3. Write a "prescription": which chart type should it be, and what would the better title say?
-4. Bonus: redraw it in Matplotlib with made-up numbers. Share the before/after with the class.
+2. Go through its problems using the makeover checklist: title, labels, units, zero baseline, colours, clutter, sorting.
+3. Write down what you'd change: which chart type it should be, and what a better title would say.
+4. If you have time, redraw it in Matplotlib with made-up numbers and share the before and after with the class.
 
 </div>
 
-## ⚠️ Common mistakes
+## Common mistakes
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Watch out</p>
+<p class="admonition-title">Watch out for</p>
 
-- **No title or units.** A chart without units ("Revenue" in what?) is a riddle, not a chart.
-- **Bar charts not starting at zero.** Bar length must be honest. (Line charts may zoom in, but say so.)
-- **Rainbow colours.** Use one colour, plus one highlight colour for the point you are making.
-- **Pie charts with 8 slices.** Use a sorted bar chart instead.
-- **Saving after `plt.show()`.** Call `fig.savefig(...)` first.
-- **Overlapping panels in subplots.** Add `fig.tight_layout()`.
+- No title or units. A chart that just says "Revenue" without saying in what is a riddle.
+- Bar charts that don't start at zero. Bar length has to be honest. (Line charts may zoom in, but say so.)
+- Rainbow colours. Use one colour, plus a highlight colour for the point you're making.
+- Pie charts with 8 slices. Use a sorted bar chart instead.
+- Saving after `plt.show()`. Call `fig.savefig(...)` first.
+- Overlapping panels in subplots. Add `fig.tight_layout()`.
 
 </div>
 
-## ✅ Quick quiz
+## Check your understanding
 
 **1.** What is the difference between a Figure and an Axes?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-The **Figure** is the whole canvas (the thangka scroll). An **Axes** is one chart drawn on it. One Figure can hold many Axes.
+The Figure is the whole canvas (the thangka scroll). An Axes is one chart drawn on it. One Figure can hold many Axes.
 
 </details>
 
 **2.** You want to show how NEA electricity bills changed month by month over two years. Which chart?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-A **line chart** (trend over time).
+A line chart, since it's a trend over time.
 
 </details>
 
 **3.** You want to compare the number of eSewa, Khalti, bank and cash payments. Which chart?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-A **sorted bar chart** (comparing categories).
+A sorted bar chart, since you're comparing categories.
 
 </details>
 
 **4.** Which line of code turns `12000` into `12,000` on the y-axis?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 ```py
 ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
@@ -705,40 +699,40 @@ ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
 **5.** Why is a bar chart with a y-axis starting at 3 million misleading?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-Readers judge bars by their **length**. If the axis does not start at zero, small differences look huge (Veg momo looks close to zero even though it earned NPR 38 lakh).
+Readers judge bars by their length. If the axis doesn't start at zero, small differences look huge (Veg momo looks close to zero even though it earned NPR 38 lakh).
 
 </details>
 
-## 📝 Assignment connection: Project Work, Data Visualization
+## Linking to the assignment: Project Work, Data Visualization
 
-Create **at least 4 Matplotlib charts** on your project dataset, covering **different perspectives**: trend, comparison, distribution and relationship. Submit a **notebook** plus a **1–2 page APA report**. Use this checklist, which follows the rubric:
+Create at least 4 Matplotlib charts on your project dataset, covering different perspectives: trend, comparison, distribution and relationship. Submit a notebook plus a 1–2 page APA report. The checklist below follows the rubric:
 
 - [ ] **Dataset:** a suitable dataset, loaded and briefly described. *(10%)*
 - [ ] **Variety:** at least 4 charts of different types (e.g. line, bar, histogram, scatter). *(15%)*
 - [ ] **Technical quality:** `fig, ax = plt.subplots()`, correct data, no errors, charts saved with `savefig`. *(15%)*
-- [ ] **Design and clarity:** title that states the finding, labelled axes **with units**, readable numbers, zero baselines for bars, no chart junk, colour with purpose. *(15%)*
+- [ ] **Design and clarity:** title that states the finding, labelled axes with units, readable numbers, zero baselines for bars, no chart junk, colour with purpose. *(15%)*
 - [ ] **Takeaways:** a one-line caption under each chart. *(10%)*
 - [ ] **Findings:** what the charts show together, in plain English. *(15%)*
 - [ ] **Recommendations:** what the business should do. *(10%)*
 - [ ] **Notebook quality, APA formatting and teamwork.** *(10%)*
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Tip for a high grade</p>
+<p class="admonition-title">Tip</p>
 
-In your APA report, label each chart as "Figure 1", "Figure 2" and so on, with an italic title above it and a one-sentence note below. Then refer to it in the text: "As Figure 2 shows, Facebook brings more than one in three bookings."
+In your APA report, label each chart "Figure 1", "Figure 2" and so on, with an italic title above it and a one-sentence note below. Then refer to it in the text: "As Figure 2 shows, Facebook brings more than one in three bookings."
 
 </div>
 
-## 📚 Go further
+## Further reading
 
-- Course Reader: **Module 04 – Matplotlib** (pp. 115–141).
+- Course Reader: Module 04, Matplotlib (pp. 115–141).
 - [Data visualization methods in Python (Machine Learning Mastery)](https://machinelearningmastery.com/data-visualization-methods-in-python/).
 - [Matplotlib: Quick start guide](https://matplotlib.org/stable/users/explain/quick_start.html) (official).
 - [From Data to Viz: which chart should I use?](https://www.data-to-viz.com/) (a decision tree for chart types).
 
-## 🗣️ New words
+## Vocabulary
 
 | Word | Plain meaning |
 |---|---|

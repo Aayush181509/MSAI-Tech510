@@ -1,29 +1,29 @@
-# Session 1.2 — NumPy & Pandas: Your First Data Table
+# Session 1.2: NumPy & Pandas, Your First Data Table
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aayush181509/MSAI-Tech510/blob/main/notebooks/02_numpy_pandas.ipynb)
 
-**Big idea:** NumPy is a super-fast calculator for lists of numbers, and Pandas is like Excel inside Python. You load a table, ask it questions and get answers in seconds.
+NumPy is a fast calculator for lists of numbers, and Pandas is something like Excel inside Python. You load a table, ask it questions and get answers in seconds.
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">🎯 Learning goals</p>
+<p class="admonition-title">Learning goals</p>
 
 By the end of this session you can:
 
-- Create and use **NumPy arrays** for fast calculations on money data.
-- Build Pandas **Series** and **DataFrames** and load data from a CSV/Excel file.
-- **Select, filter and summarise** a real-looking dataset (totals, averages, group totals).
+- create and use NumPy arrays for quick calculations on money data;
+- build Pandas Series and DataFrames, and load data from a CSV or Excel file;
+- select, filter and summarise a realistic dataset (totals, averages, group totals).
 
 </div>
 
-🧭 **Where we are:** Last session you learned Python basics (variables, `if`, loops). Today we use two *libraries*, which are ready-made toolboxes, to work with whole tables of data. Next session we clean messy data.
+Last session you learned Python basics: variables, `if` and loops. Today we use two *libraries*, ready-made toolboxes, to work with whole tables of data. Next session we'll clean messy data.
 
-## ▶️ Setup
+## Setup
 
-Run the cell below first. Click it and press **Shift + Enter**. It loads our toolboxes and a small helper to open course datasets.
+Run the cell below first: click it and press **Shift + Enter**. It loads our toolboxes and a small helper that opens the course datasets.
 
 
 ```python
-# ▶️ SETUP — just run this cell (Shift + Enter). No need to understand it yet.
+# Setup: run this cell first (Shift + Enter). You don't need to understand it yet.
 import os
 import numpy as np
 import pandas as pd
@@ -44,20 +44,17 @@ print("Ready! NumPy version:", np.__version__, "| Pandas version:", pd.__version
 ## 1. What is a library?
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy</p>
+<p class="admonition-title">Think of it this way</p>
 
-Imagine you want to cook dal bhat. You *could* grow the rice, grind the spices and build a stove yourself. Or you can go to the **kirana pasal** and buy ready-made things.
+To cook dal bhat you *could* grow the rice, grind the spices and build the stove yourself. Most of us just go to the kirana pasal and buy what's ready.
 
-A **library** is the kirana pasal of programming: someone already built the tools, and you just `import` them.
-
-- `import numpy as np` brings in the **calculator** shop (we nickname it `np`).
-- `import pandas as pd` brings in the **ledger/table** shop (we nickname it `pd`).
+A **library** is the kirana pasal of programming. Someone has already built the tools, and you `import` them. `import numpy as np` brings in the calculator shop, nicknamed `np`, and `import pandas as pd` brings in the ledger shop, nicknamed `pd`.
 
 </div>
 
 ## 2. NumPy arrays: a whole column of numbers at once
 
-A Python **list** is like a row of steel tiffin boxes: it can hold anything. A NumPy **array** is like an egg tray: every slot holds the **same type** of thing (all numbers). Because of that, NumPy can do maths on the whole tray in one go.
+A Python list is like a row of steel tiffin boxes: it can hold anything. A NumPy **array** is more like an egg tray, where every slot holds the same type of thing (here, numbers). Because of that, NumPy can do maths on the whole tray in one go.
 
 
 ```python
@@ -72,15 +69,15 @@ print("Type:", type(bills))
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
-NEA adds a 10% service charge to every bill. What do you think `bills * 1.10` will give: one number, or five numbers?
+NEA adds a 10% service charge to every bill. What do you think `bills * 1.10` will give: one number, or five?
 
 </div>
 
 
 ```python
-# Add 10% to EVERY bill — no loop needed!
+# Add 10% to EVERY bill, no loop needed
 bills_with_charge = bills * 1.10
 print(bills_with_charge)
 ```
@@ -88,7 +85,7 @@ print(bills_with_charge)
     [ 935.  1320.   704.  2530.  1072.5]
 
 
-With a normal Python list you would need a `for` loop. NumPy does it in one line, called **vectorisation**. It is also much faster when you have millions of numbers.
+With a normal Python list you'd need a `for` loop. NumPy does it in one line, which is called **vectorisation**. It's also much faster once you have millions of numbers.
 
 
 ```python
@@ -117,23 +114,23 @@ print(bills[big_bills])       # keep only the big ones
     [1200 2300]
 
 
-### ✍️ Your turn
+### Exercise
 
 A tea stall sold these cups of chiya on 7 days: `[120, 135, 98, 160, 210, 230, 145]`. One cup costs NPR 30.
 
 1. Make a NumPy array called `cups`.
-2. Calculate the **money earned each day**.
-3. Find the **total** money for the week and the **best day's** earnings.
+2. Calculate the money earned each day.
+3. Find the total for the week and the best day's earnings.
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 cups = np.array([120, 135, 98, 160, 210, 230, 145])
@@ -147,7 +144,7 @@ print("Best day  :", earnings.max())
 
 ## 3. Pandas Series: a labelled column
 
-A **Series** is a NumPy array with **labels** (an *index*), like a column in Excel where every row has a name.
+A **Series** is a NumPy array with labels (an *index*), like an Excel column where every row has a name.
 
 
 ```python
@@ -183,16 +180,7 @@ print("Average per day:", momo.mean())
 
 ## 4. DataFrame: the whole Excel sheet
 
-<div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy</p>
-
-A **DataFrame** is the shopkeeper's **khata (ledger)**:
-
-- Every **row** is one entry (one customer, one invoice, one booking).
-- Every **column** is one kind of information (name, date, amount).
-- The **index** is the row number written on the left margin.
-
-</div>
+A **DataFrame** is the shopkeeper's khata (ledger). Each row is one entry, such as a customer, an invoice or a booking. Each column is one kind of information (name, date, amount), and the **index** is the row number written in the left margin.
 
 
 ```python
@@ -268,11 +256,11 @@ khata
 
 
 
-In real life we don't type data by hand. We **load** it from a file.
+In practice we don't type data by hand. We load it from a file.
 
-## 5. Loading a real-looking dataset
+## 5. Loading a realistic dataset
 
-Our dataset `wallet_invoices.csv` has **600 bill payments** made in 2025 through eSewa, Khalti, bank transfer or cash. (It is synthetic practice data shaped like the real thing.)
+Our dataset `wallet_invoices.csv` has 600 bill payments made in 2025 through eSewa, Khalti, bank transfer or cash. It's synthetic practice data shaped like the real thing.
 
 
 ```python
@@ -283,13 +271,13 @@ invoices = load_data("wallet_invoices.csv")
 # invoices = pd.read_excel("wallet_invoices.xlsx")
 ```
 
-### The three "first look" commands
+### Three commands for a first look
 
-Whenever you open a new dataset, do these three things, like checking a used bike before buying: look at it, check the papers, test the numbers.
+Whenever you open a new dataset, start with these. It's a bit like checking a used bike before you buy it: look at it, check the papers, then test it.
 
 
 ```python
-# 1) head() — look at the first 5 rows
+# 1) head(): look at the first 5 rows
 invoices.head()
 ```
 
@@ -388,7 +376,7 @@ invoices.head()
 
 
 ```python
-# 2) info() — the "papers": how many rows, column names, data types, missing values
+# 2) info(): the "papers": how many rows, column names, data types, missing values
 invoices.info()
 ```
 
@@ -411,7 +399,7 @@ invoices.info()
 
 
 ```python
-# 3) describe() — quick statistics for the number columns
+# 3) describe(): quick statistics for the number columns
 invoices.describe()
 ```
 
@@ -479,12 +467,12 @@ invoices.describe()
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 How to read describe()</p>
+<p class="admonition-title">How to read describe()</p>
 
-- **count**: how many values are filled in.
-- **mean**: the average. **50%** is the **median** (the middle value).
-- **min / max**: the smallest and biggest values. Always check them for strange numbers.
-- **std**: how spread out the numbers are. A big std means the amounts vary a lot.
+- **count** is how many values are filled in.
+- **mean** is the average, and **50%** is the median (the middle value).
+- **min / max** are the smallest and biggest values. Check them for numbers that look wrong.
+- **std** shows how spread out the numbers are. A large std means the amounts vary a lot.
 
 </div>
 
@@ -521,7 +509,7 @@ invoices["amount_npr"].head()
 
 
 ```python
-# Several columns (gives a DataFrame) — note the DOUBLE square brackets
+# Several columns (gives a DataFrame). Note the DOUBLE square brackets
 invoices[["customer", "category", "amount_npr"]].head()
 ```
 
@@ -589,7 +577,7 @@ invoices[["customer", "category", "amount_npr"]].head()
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
 What will `invoices["payment_method"].value_counts()` show? Guess which method is the most popular before running it.
 
@@ -614,7 +602,7 @@ invoices["payment_method"].value_counts()
 
 ## 7. Filtering rows (asking questions)
 
-Filtering works like the **filter button in Excel**. You write a condition, and Pandas keeps only the rows where it is `True`.
+Filtering works like the filter button in Excel. You write a condition, and Pandas keeps only the rows where it is `True`.
 
 
 ```python
@@ -851,19 +839,19 @@ print("Invoices during Dashain season:", len(dashain_season))
     Invoices during Dashain season: 40
 
 
-### ✍️ Your turn
+### Exercise
 
-Find all invoices that are **Hotel Booking** **and** were paid using **Khalti**. How many are there, and what is their total amount?
+Find all invoices in the Hotel Booking category that were paid with Khalti. How many are there, and what is their total amount?
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 hotel_khalti = invoices[(invoices["category"] == "Hotel Booking") &
@@ -889,11 +877,9 @@ print("Median invoice             :", invoices["amount_npr"].median(), "NPR")
 
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: groupby</p>
+<p class="admonition-title">Think of it this way: groupby</p>
 
-At the end of Tihar, a shop owner sorts the receipts into **piles by category** (sweets, clothes, lights), then adds up each pile. That is exactly what `groupby` does:
-
-**split** into piles → **apply** a calculation (sum, mean, count) → **combine** into one small table.
+After Tihar, a shop owner sorts the receipts into piles by category (sweets, clothes, lights) and adds up each pile. `groupby` does the same thing. It **splits** the rows into piles, **applies** a calculation such as sum, mean or count, and **combines** the results into one small table.
 
 </div>
 
@@ -1027,20 +1013,20 @@ np.round(share, 1)
 
 
 
-### ✍️ Your turn
+### Exercise
 
-Which **customer** has paid the most money in total? Show the top 5 customers.
+Which customer has paid the most money in total? Show the top 5 customers.
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 # Hint: groupby("customer"), then sum the amount, then sort_values(...).head()
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 invoices.groupby("customer")["amount_npr"].sum().sort_values(ascending=False).head()
@@ -1048,9 +1034,9 @@ invoices.groupby("customer")["amount_npr"].sum().sort_values(ascending=False).he
 
 </details>
 
-## 9. Reading an error message (don't panic!)
+## 9. Reading an error message
 
-Errors are normal. Even professionals see them all day. Read the **last line** first.
+Everyone who writes code sees errors all day, so get used to reading them. Start with the last line.
 
 
 ```python
@@ -1058,56 +1044,56 @@ try:
     invoices["Amount"]          # wrong column name (capital A, missing _npr)
 except KeyError as error:
     print("KeyError:", error)
-    print("👉 Fix: check the exact spelling with invoices.columns")
+    print("Fix: check the exact spelling with invoices.columns")
 ```
 
     KeyError: 'Amount'
-    👉 Fix: check the exact spelling with invoices.columns
+    Fix: check the exact spelling with invoices.columns
 
 
-## 🎲 Class activity: "Human DataFrame"
+## Class activity: Human DataFrame
 
 <div class="admonition activity" markdown="1">
-<p class="admonition-title">🎲 Class activity (10 minutes)</p>
+<p class="admonition-title">In class (10 minutes)</p>
 
-1. Each student writes on a card: **name**, **district**, **favourite momo** (buff/chicken/veg/jhol), **cups of tea per day**.
-2. Students stand in a line. **You are now a DataFrame** and each person is a row.
-3. The instructor shouts commands and students act them out:
-    - `df.head(3)` → the first 3 people wave.
-    - `df[df["momo"] == "jhol"]` → only jhol lovers step forward (**filter**).
-    - `df.groupby("district")["tea"].sum()` → students form groups by district and add up their tea cups (**groupby**).
-    - `df.describe()` → the class calculates the min, max and average tea cups together.
+1. Each student writes on a card: name, district, favourite momo (buff/chicken/veg/jhol) and cups of tea per day.
+2. Students stand in a line. The class is now a DataFrame, and each person is a row.
+3. I call out commands and you act them out:
+    - `df.head(3)`: the first 3 people wave.
+    - `df[df["momo"] == "jhol"]`: only the jhol fans step forward (a filter).
+    - `df.groupby("district")["tea"].sum()`: form groups by district and add up your tea cups (a groupby).
+    - `df.describe()`: the class works out the min, max and average tea cups together.
 
 </div>
 
-## ⚠️ Common mistakes
+## Common mistakes
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Watch out</p>
+<p class="admonition-title">Watch out for</p>
 
-- **Forgot to run the setup cell** → `NameError: name 'pd' is not defined`. Run the cells from the top.
-- **Single vs double brackets:** `df["a", "b"]` ❌ → `df[["a", "b"]]` ✅
-- **`and` / `or` in filters:** use `&` and `|`, and wrap each condition in `( )`.
-- **`=` vs `==`:** `=` *stores* a value, `==` *compares* two values.
-- **Spelling and capitals matter:** `"esewa"` is not the same as `"eSewa"`.
+- Forgetting to run the setup cell gives `NameError: name 'pd' is not defined`. Run the cells from the top.
+- Single vs double brackets: write `df[["a", "b"]]`, not `df["a", "b"]`.
+- In filters, use `&` and `|` instead of `and` / `or`, and wrap each condition in `( )`.
+- `=` *stores* a value, `==` *compares* two values.
+- Spelling and capitals matter: `"esewa"` is not the same as `"eSewa"`.
 
 </div>
 
-## ✅ Quick quiz
+## Check your understanding
 
 **1.** What is the main difference between a Python list and a NumPy array?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-A NumPy array holds values of **one type** and can do maths on all of them at once (vectorisation). This makes it much faster and simpler for numbers.
+A NumPy array holds values of one type and can do maths on all of them at once (vectorisation), which makes it much faster and simpler for numbers.
 
 </details>
 
 **2.** You open a new dataset. Which three commands do you run first, and why?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 `head()` to look at the rows, `info()` to check columns, types and missing values, and `describe()` to get quick statistics and spot strange numbers.
 
@@ -1116,7 +1102,7 @@ A NumPy array holds values of **one type** and can do maths on all of them at on
 **3.** Write the filter for "invoices from Pokhara that are still Pending".
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 ```py
 invoices[(invoices["city"] == "Pokhara") & (invoices["status"] == "Pending")]
@@ -1127,39 +1113,39 @@ invoices[(invoices["city"] == "Pokhara") & (invoices["status"] == "Pending")]
 **4.** In one sentence, what does `groupby` do?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-It **splits** the rows into groups, **applies** a calculation to each group and **combines** the results into a small summary table.
+It splits the rows into groups, applies a calculation to each group and combines the results into a small summary table.
 
 </details>
 
-## 📝 Assignment connection: Lab "Data Loading, Exploration and Basic Analysis" (5%)
+## Linking to the assignment: Lab "Data Loading, Exploration and Basic Analysis" (5%)
 
-You will get an invoice/payment dataset (very similar to today's). Use this checklist, which follows the rubric:
+You'll get an invoice/payment dataset very similar to today's. This checklist follows the rubric:
 
 - [ ] **Load** the data into a DataFrame and show it worked (`head()`, `shape`). *(15%)*
-- [ ] **Inspect** with `head()`, `info()`, `describe()` and **write 2–3 sentences** explaining what you see: types, missing values, ranges. *(15%)*
-- [ ] **Select columns and filter** with at least **3 different conditions**: a customer, a date range, a payment status. *(15%)*
-- [ ] **Analyse:** total amount, summary statistics, and **group totals** (by customer, category or payment type). *(25%)*
+- [ ] **Inspect** with `head()`, `info()`, `describe()` and write 2–3 sentences on what you see: types, missing values, ranges. *(15%)*
+- [ ] **Select columns and filter** with at least 3 different conditions: a customer, a date range, a payment status. *(15%)*
+- [ ] **Analyse:** total amount, summary statistics, and group totals (by customer, category or payment type). *(25%)*
 - [ ] **Interpret:** what do the numbers mean for the business? *(15%)*
 - [ ] **Notebook quality:** Markdown headings, comments, every cell run with visible output. *(10%)*
 - [ ] Clear, professional explanations. *(5%)*
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Tip for a high grade</p>
+<p class="admonition-title">Tip</p>
 
-After **every** output, add a Markdown cell starting with **"What this tells us:"** and write one plain-English sentence. Graders look for interpretation, not just code.
+After each output, add a Markdown cell starting with "What this tells us:" and write one plain-English sentence. I'm looking for interpretation, not just code.
 
 </div>
 
-## 📚 Go further
+## Further reading
 
-- Course Reader: **Module 02 – NumPy** (pp. 55–80) and **Module 03 – Pandas** (pp. 81–114).
+- Course Reader: **Module 02, NumPy** (pp. 55–80) and **Module 03, Pandas** (pp. 81–114).
 - [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html) (official, short).
 - [NumPy: the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html).
-- [Pandas cheat sheet (PDF)](https://pandas.pydata.org/Pandas_Cheat_Sheet.pdf): print it and keep it next to you.
+- [Pandas cheat sheet (PDF)](https://pandas.pydata.org/Pandas_Cheat_Sheet.pdf). Worth printing and keeping next to you.
 
-## 🗣️ New words
+## Vocabulary
 
 | Word | Plain meaning |
 |---|---|

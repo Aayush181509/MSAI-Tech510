@@ -56,7 +56,7 @@ Plain-English meanings for every technical word in the course, A to Z. When a se
 | **Pandas** | The Python library for tables | `pd.read_csv(...)` |
 | **Pipeline** | A fixed sequence of steps applied to data | Load → clean → features → model |
 | **Precision** | Of the cases predicted "yes", how many really were yes | Of the flagged loans, how many were truly late |
-| **Python** | The programming language we use | — |
+| **Python** | The programming language we use |  |
 | **R² (R-squared)** | How much of the variation a regression model explains (0–1) | 0.8 = it explains 80% |
 | **Recall** | Of the real "yes" cases, how many the model caught | Of the truly late payers, how many were flagged |
 | **Regression** | Predicting a **number** ("how much?") | How many plates will we sell tomorrow? |
@@ -69,7 +69,7 @@ Plain-English meanings for every technical word in the course, A to Z. When a se
 | **Standard deviation** | How far values typically are from the average | A big std means very mixed values |
 | **Supervised learning** | Learning from examples **with answers** | Past loans labelled late/on-time |
 | **Test set** | Data hidden from the model, used to check it fairly | The real exam paper |
-| **Tidy data** | Each column = one variable, each row = one observation | — |
+| **Tidy data** | Each column = one variable, each row = one observation |  |
 | **Training set** | Data the model learns from | Practice papers |
 | **Unsupervised learning** | Finding patterns **without answers** | Grouping customers |
 | **Variable** | A named box that stores a value | `price = 150` |

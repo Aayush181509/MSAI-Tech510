@@ -1,36 +1,36 @@
-# Bonus — SQL Basics with Python
+# Bonus: SQL Basics with Python
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aayush181509/MSAI-Tech510/blob/main/notebooks/b3_sql_basics.ipynb)
 
-**Big idea:** SQL is the language almost every company uses to ask questions of its databases. If you know pandas, you already know the *ideas*; SQL just says them in polite English-like sentences.
+SQL is the language almost every company uses to ask questions of its databases. If you know pandas, you already know the ideas. SQL just expresses them as short, English-like sentences.
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">📌 Bonus topic</p>
+<p class="admonition-title">Bonus topic</p>
 
-This is a **bonus / reference page**. **CLO3** says you will "apply Python **and SQL** to analyse, manipulate and manage data", but no session teaches SQL. This page fills that gap. It builds directly on **Session 1.2 (NumPy & Pandas)**.
+This is a reference page. CLO3 says you will "apply Python and SQL to analyse, manipulate and manage data", but no session actually teaches SQL, so this page fills that gap. It builds directly on Session 1.2 (NumPy & Pandas).
 
 </div>
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">🎯 Learning goals</p>
+<p class="admonition-title">Learning goals</p>
 
 By the end of this page you can:
 
-- Explain what a **database**, a **table** and **SQL** are.
+- Explain what a database, a table and SQL are.
 - Write `SELECT`, `WHERE`, `ORDER BY` and `LIMIT` queries.
-- Summarise with **aggregate functions**, `GROUP BY` and `HAVING`.
-- Combine two tables with a **JOIN**.
-- Translate between **SQL and pandas** in both directions.
+- Summarise with aggregate functions, `GROUP BY` and `HAVING`.
+- Combine two tables with a `JOIN`.
+- Translate between SQL and pandas in both directions.
 
 </div>
 
-🧭 **Where we are:** You can filter and group a DataFrame in pandas. Now you will do the same things in SQL, using the same invoice dataset, so you can compare them side by side.
+You can already filter and group a DataFrame in pandas. Here you'll do the same things in SQL on the same invoice dataset, so you can compare the two side by side.
 
-## ▶️ Setup
+## Setup
 
 
 ```python
-# ▶️ SETUP — just run this cell (Shift + Enter). No need to understand it yet.
+# Setup: run this cell first (Shift + Enter). You don't need to understand it yet.
 import os
 import sqlite3
 import numpy as np
@@ -44,22 +44,20 @@ def load_data(name):
     return pd.read_csv(local_path if os.path.exists(local_path) else DATA_URL + name)
 
 invoices = load_data("wallet_invoices.csv")
-print("Ready!", len(invoices), "invoices loaded into pandas.")
+print("Ready:", len(invoices), "invoices loaded into pandas.")
 ```
 
-    Ready! 600 invoices loaded into pandas.
+    Ready: 600 invoices loaded into pandas.
 
 
 ## 1. What is a database? What is SQL?
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the bank's ledger room</p>
+<p class="admonition-title">Think of it this way: the bank's ledger room</p>
 
-Imagine the back room of a big bank branch in New Road. It is full of **ledgers** (big record books): one for customers, one for accounts, one for transactions. That room is a **database**, and each ledger is a **table**.
+Picture the back room of a big bank branch on New Road, full of ledgers: one for customers, one for accounts, one for transactions. That room is a **database**, and each ledger is a **table**.
 
-You are not allowed to walk in and flip through the books yourself. Instead you fill in a **request slip** and hand it to the clerk: *"Please give me all transactions over NPR 10,000 from Pokhara, newest first."* The clerk fetches exactly that.
-
-**SQL** (Structured Query Language, often said "sequel") is that polite request slip. The **database software** is the clerk.
+You aren't allowed to walk in and flip through the books yourself. You fill in a request slip and hand it to the clerk: "Please give me all transactions over NPR 10,000 from Pokhara, newest first." The clerk fetches exactly that. **SQL** (Structured Query Language, often pronounced "sequel") is the request slip, and the database software is the clerk.
 
 </div>
 
@@ -72,15 +70,15 @@ You are not allowed to walk in and flip through the books yourself. Instead you 
 | **Query** | A question you ask, written in SQL |
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 SQL in Nepal's industry</p>
+<p class="admonition-title">SQL in Nepal's industry</p>
 
-Banks, insurance companies, telecoms (Nepal Telecom, Ncell), hospitals and the core systems behind digital wallets like **eSewa** and **Khalti** all keep their data in databases such as Oracle, Microsoft SQL Server, PostgreSQL or MySQL. In data analyst job adverts in Kathmandu, **SQL is one of the most requested skills**, often listed before Python.
+Banks, insurance companies, telecoms (Nepal Telecom, Ncell), hospitals and the systems behind digital wallets like eSewa and Khalti all keep their data in databases such as Oracle, Microsoft SQL Server, PostgreSQL or MySQL. In data analyst job adverts in Kathmandu, SQL is one of the most requested skills, often listed before Python.
 
 </div>
 
 ## 2. Creating a small database inside Python
 
-We'll use **SQLite**, a tiny database that comes built into Python (`sqlite3`). Nothing to install. We create it **in memory**, which means it lives only while this notebook is running.
+We'll use **SQLite**, a small database that comes built into Python (`sqlite3`), so there's nothing to install. We create it in memory, which means it only exists while this notebook is running.
 
 
 ```python
@@ -95,7 +93,7 @@ print("Table 'invoices' created.")
     Table 'invoices' created.
 
 
-Next, a small helper so every SQL query comes back as a nice pandas table.
+Next, a small helper so every SQL query comes back as a pandas table.
 
 
 ```python
@@ -199,7 +197,7 @@ sql("SELECT * FROM invoices LIMIT 5")
 
 
 
-**What this tells us:** `SELECT *` means "all columns", `FROM invoices` names the table, and `LIMIT 5` asks for only 5 rows. It is the SQL version of `invoices.head()`.
+`SELECT *` means "all columns", `FROM invoices` names the table, and `LIMIT 5` asks for only 5 rows. It's the SQL version of `invoices.head()`.
 
 ## 3. SELECT: choosing columns
 
@@ -342,11 +340,9 @@ invoices[["customer", "category", "amount_npr"]].head(5)
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 SQL writing style</p>
+<p class="admonition-title">SQL writing style</p>
 
-- SQL keywords are usually written in CAPITALS (`SELECT`, `FROM`, `WHERE`). This is a habit for readability, not a rule.
-- Text values go in **single quotes**: `'Pokhara'`.
-- Long queries can be split over many lines using Python's triple quotes `"""..."""`.
+SQL keywords are usually written in capitals (`SELECT`, `FROM`, `WHERE`). That's a readability habit, not a rule. Text values go in single quotes, as in `'Pokhara'`, and long queries can be split over several lines using Python's triple quotes `"""..."""`.
 
 </div>
 
@@ -680,9 +676,9 @@ invoices[(invoices["city"] == "Pokhara") & (invoices["status"] == "Late")][
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
-In SQL, a single `=` is used to compare (not `==` like pandas). What do you think `IN ('eSewa', 'Khalti')` does?
+In SQL a single `=` is used to compare (not `==` as in pandas). What do you think `IN ('eSewa', 'Khalti')` does?
 
 </div>
 
@@ -890,15 +886,15 @@ invoices.sort_values("amount_npr", ascending=False).head(5)[
 
 
 
-`DESC` means descending (biggest first). `ASC` (the default) means smallest first.
+`DESC` means descending (biggest first). `ASC`, the default, means smallest first.
 
-### ✍️ Your turn
+### Exercise
 
-Write an SQL query that shows the **10 most recent** Electricity Bill invoices (newest date first), with the columns `date`, `customer` and `amount_npr`.
+Write an SQL query that shows the 10 most recent Electricity Bill invoices (newest date first), with the columns `date`, `customer` and `amount_npr`.
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 # Hint: WHERE category = '...'   ORDER BY date DESC   LIMIT 10
 # sql("""  your query here  """)
 
@@ -906,7 +902,7 @@ Write an SQL query that shows the **10 most recent** Electricity Bill invoices (
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 sql("""
@@ -922,7 +918,7 @@ LIMIT 10
 
 ## 6. Aggregate functions: totals and averages
 
-**Aggregate** means "squash many rows into one number". The five you'll use most: `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`.
+To **aggregate** is to squash many rows into one number. The five you'll use most are `COUNT`, `SUM`, `AVG`, `MIN` and `MAX`.
 
 
 ```python
@@ -979,7 +975,7 @@ FROM invoices
 
 
 
-`AS` gives the result column a friendly name, like renaming a column in Excel.
+`AS` gives the result column a readable name, like renaming a column in Excel.
 
 
 ```python
@@ -1002,12 +998,9 @@ invoices["amount_npr"].agg(["count", "sum", "mean", "min", "max"])
 ## 7. GROUP BY and HAVING: totals per group
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the sahakari meeting</p>
+<p class="admonition-title">Think of it this way: the sahakari meeting</p>
 
-At the end of the year, the **sahakari** (cooperative) treasurer sorts all receipts into piles **by ward**, adds up each pile, and reads out only the wards that saved **more than NPR 5 lakh**.
-
-- Sorting into piles and adding up = **GROUP BY** with `SUM`.
-- "Only read out piles above 5 lakh" = **HAVING** (a filter applied *after* grouping).
+At the end of the year, the sahakari (cooperative) treasurer sorts all the receipts into piles by ward, adds up each pile, and reads out only the wards that saved more than NPR 5 lakh. Sorting into piles and adding up is `GROUP BY` with `SUM`. Reading out only the piles above 5 lakh is `HAVING`, a filter applied after grouping.
 
 </div>
 
@@ -1216,27 +1209,26 @@ ORDER BY num_invoices DESC
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 WHERE vs HAVING</p>
+<p class="admonition-title">WHERE vs HAVING</p>
 
-- **WHERE** filters **rows before** grouping ("only look at Paid invoices").
-- **HAVING** filters **groups after** grouping ("only show cities with more than 50 invoices").
+`WHERE` filters rows before grouping ("only look at Paid invoices"). `HAVING` filters groups after grouping ("only show cities with more than 50 invoices").
 
 </div>
 
-### ✍️ Your turn
+### Exercise
 
-For **Late** invoices only, show the total late amount per **category**, but only categories where the late total is **more than NPR 50,000**. Biggest first.
+For Late invoices only, show the total late amount per category, but only for categories where the late total is more than NPR 50,000. Biggest first.
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 # Hint: WHERE ... GROUP BY ... HAVING SUM(...) > 50000 ORDER BY ...
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 sql("""
@@ -1253,7 +1245,7 @@ ORDER BY late_total_npr DESC
 
 ## 8. JOIN: combining two tables
 
-Real databases split information across many tables to avoid repeating it. Our invoices know the **city**, but not the **province**. Let's make a small lookup table.
+Real databases split information across many tables so it isn't repeated. Our invoices know the city but not the province, so let's make a small lookup table.
 
 
 ```python
@@ -1332,12 +1324,7 @@ sql("SELECT * FROM provinces")
 
 
 
-<div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: matching two lists</p>
-
-You have the class attendance list (roll number, name) and the SEE result sheet (roll number, marks). To make a report card, you **match rows that share the same roll number**. That matching is a **JOIN**, and the roll number is the **key**.
-
-</div>
+Think of the class attendance list (roll number, name) and the SEE result sheet (roll number, marks). To make report cards, you match up rows that share the same roll number. That matching is a **JOIN**, and the roll number is the **key**.
 
 
 ```python
@@ -1467,11 +1454,9 @@ merged.groupby("province")["amount_npr"].agg(num_invoices="count", total_npr="su
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Types of JOIN (one line each)</p>
+<p class="admonition-title">Types of JOIN</p>
 
-- **INNER JOIN** (or just `JOIN`): keep only rows that match in both tables.
-- **LEFT JOIN**: keep every row from the left table, filling blanks where there's no match.
-- In pandas, these are `merge(..., how="inner")` and `merge(..., how="left")`.
+An `INNER JOIN` (or just `JOIN`) keeps only rows that match in both tables. A `LEFT JOIN` keeps every row from the left table and leaves blanks where there's no match. In pandas these are `merge(..., how="inner")` and `merge(..., how="left")`.
 
 </div>
 
@@ -1483,11 +1468,11 @@ try:
     sql("SELECT amount FROM invoices")    # wrong column name
 except Exception as error:
     print(type(error).__name__, ":", error)
-    print("👉 Fix: check the column names with  sql('PRAGMA table_info(invoices)')")
+    print("Fix: check the column names with  sql('PRAGMA table_info(invoices)')")
 ```
 
     DatabaseError : Execution failed on sql 'SELECT amount FROM invoices': no such column: amount
-    👉 Fix: check the column names with  sql('PRAGMA table_info(invoices)')
+    Fix: check the column names with  sql('PRAGMA table_info(invoices)')
 
 
 
@@ -1568,7 +1553,7 @@ sql("PRAGMA table_info(invoices)")[["name", "type"]]
 
 
 
-## 10. 📋 Cheat sheet: SQL ↔ pandas
+## 10. Cheat sheet: SQL and pandas
 
 | Task | SQL | pandas |
 |---|---|---|
@@ -1582,37 +1567,37 @@ sql("PRAGMA table_info(invoices)")[["name", "type"]]
 | Filter groups | `HAVING SUM(b) > 100` | filter the grouped result afterwards |
 | Join | `JOIN t2 ON t.k = t2.k` | `df.merge(df2, on="k")` |
 
-## 🎲 Class activity: "The bank clerk game"
+## Class activity: The bank clerk game
 
 <div class="admonition activity" markdown="1">
-<p class="admonition-title">🎲 Class activity (15 minutes)</p>
+<p class="admonition-title">In class (15 minutes)</p>
 
-1. Five volunteers are the **clerks**. Each holds a printed page of 20 invoices (the "table").
-2. The rest of the class writes **request slips** in SQL on paper, for example: `SELECT customer FROM invoices WHERE status = 'Late'`.
-3. Clerks must answer **exactly** what the slip asks: no more, no less. If the slip has a mistake (a missing quote, a wrong column), the clerk shouts "ERROR!" and hands it back.
-4. Bonus round: one slip with `GROUP BY payment_method`. The clerks must physically sort their pages into piles and count.
+1. Five volunteers act as clerks. Each holds a printed page of 20 invoices: that's their table.
+2. Everyone else writes SQL request slips on paper, for example `SELECT customer FROM invoices WHERE status = 'Late'`.
+3. Clerks answer exactly what the slip asks, no more and no less. If a slip has a mistake (a missing quote, a wrong column), the clerk calls out "Error" and hands it back.
+4. To finish, try one slip with `GROUP BY payment_method`. The clerks have to sort their pages into piles and count.
 
 </div>
 
-## ⚠️ Common mistakes
+## Common mistakes
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Watch out</p>
+<p class="admonition-title">Watch out for</p>
 
-- **Text needs single quotes:** `WHERE city = Pokhara` ❌ → `WHERE city = 'Pokhara'` ✅
-- **Order of clauses matters:** `SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT`.
-- **Using WHERE for a group condition:** `WHERE SUM(amount) > 1000` ❌ → use `HAVING`.
-- **Selecting a column that is not grouped:** in `GROUP BY city`, every other selected column should be inside `SUM`, `COUNT`, `AVG`, etc.
-- **Text matching is exact:** `'esewa'` is not the same as `'eSewa'`.
+- Forgetting quotes around text. Avoid `WHERE city = Pokhara`; write `WHERE city = 'Pokhara'`.
+- Putting clauses in the wrong order. It's always `SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT`.
+- Using `WHERE` for a group condition such as `WHERE SUM(amount) > 1000`. That belongs in `HAVING`.
+- Selecting a column that isn't grouped. With `GROUP BY city`, every other selected column should be inside `SUM`, `COUNT`, `AVG` and so on.
+- Expecting text matching to ignore case: `'esewa'` is not the same as `'eSewa'`.
 
 </div>
 
-## ✅ Quick quiz
+## Check your understanding
 
 **1.** In the bank analogy, what are the database, the table and SQL?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 The database is the ledger room, a table is one ledger, and SQL is the request slip you hand to the clerk.
 
@@ -1621,7 +1606,7 @@ The database is the ledger room, a table is one ledger, and SQL is the request s
 **2.** Write SQL for: "number of invoices per city".
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 ```py
 sql("SELECT city, COUNT(*) AS n FROM invoices GROUP BY city")
@@ -1632,7 +1617,7 @@ sql("SELECT city, COUNT(*) AS n FROM invoices GROUP BY city")
 **3.** What is the difference between WHERE and HAVING?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 WHERE filters individual rows before grouping; HAVING filters groups after grouping.
 
@@ -1641,26 +1626,26 @@ WHERE filters individual rows before grouping; HAVING filters groups after group
 **4.** What is the pandas equivalent of `JOIN provinces ON invoices.city = provinces.city`?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 `invoices.merge(provinces, on="city")`
 
 </details>
 
-## 📝 Use it in your project
+## Using this in your project
 
 - [ ] Load your project CSV into SQLite with `df.to_sql(...)` and the `sql()` helper.
-- [ ] Answer **at least two** of your analysis questions in **both SQL and pandas**, and check the numbers match.
-- [ ] Use a `GROUP BY` and, if it makes sense, a `JOIN` with a small lookup table (e.g. city → province, product → category).
-- [ ] Mention in your write-up that this is how you would query the company's real database.
+- [ ] Answer at least two of your analysis questions in both SQL and pandas, and check that the numbers match.
+- [ ] Use a `GROUP BY` and, if it makes sense, a `JOIN` with a small lookup table (city to province, product to category).
+- [ ] Mention in your write-up that this is how you'd query the company's real database.
 
-## 📚 Go further
+## Further reading
 
-- [SQLBolt](https://sqlbolt.com/): short interactive lessons in your browser, perfect for beginners.
+- [SQLBolt](https://sqlbolt.com/): short interactive lessons in your browser, good for beginners.
 - [Mode SQL Tutorial](https://mode.com/sql-tutorial/): practical SQL for data analysts.
 - [pandas: comparison with SQL](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html) (official side-by-side guide).
 
-## 🗣️ New words
+## Vocabulary
 
 | Word | Plain meaning |
 |---|---|

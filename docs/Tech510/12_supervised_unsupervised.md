@@ -1,44 +1,41 @@
-# Session 3.2 — Supervised & Unsupervised Learning in Practice
+# Session 3.2: Supervised & Unsupervised Learning in Practice
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aayush181509/MSAI-Tech510/blob/main/notebooks/12_supervised_unsupervised.ipynb)
 
-**Big idea:** Today we build three real models: one that answers "**will this member pay late?**" (classification), one that answers "**how many plates will we sell?**" (regression), and one that finds **customer groups nobody labelled** (clustering). Then we ask the most important question of all: *should we trust it?*
+Today we build three models. One answers "will this member pay late?" (classification), one answers "how many plates will we sell?" (regression), and one finds customer groups that nobody labelled (clustering). Then we ask whether we should trust them.
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">🎯 Learning goals</p>
+<p class="admonition-title">Learning goals</p>
 
 By the end of this session you can:
 
 - Train and evaluate a simple **classification** model (late-payment prediction) and a **regression** model (momo sales).
 - Apply **KNN** (K-Nearest Neighbours) to classify new observations.
-- Apply **K-Means** to segment customers **without labels**.
-- Interpret model output **responsibly**, noting limitations and ethics.
+- Apply **K-Means** to segment customers without labels.
+- Interpret model output responsibly, noting limitations and ethics.
 
 </div>
 
-🧭 **Where we are:** In Session 3.1 you learned features, labels, train/test splits and trained your first decision tree. Today we practise the main model types. Next session (3.3) you bring everything together in your capstone project.
+Last session you met features, labels and train/test splits, and trained your first decision tree. Today we practise the main model types. Next session (3.3) you bring everything together in your capstone project.
 
 <div class="admonition fix" markdown="1">
-<p class="admonition-title">🛠️ Correction to the printed syllabus</p>
+<p class="admonition-title">Correction to the syllabus</p>
 
-The printed assignment and rubric say: *"perform a **K-Nearest Neighbors (KNN) segmentation** and justify your choice of k"*. That mixes up two different methods:
+The printed assignment and rubric say: *"perform a K-Nearest Neighbors (KNN) segmentation and justify your choice of k"*. That mixes up two different methods.
 
-- **KNN** is a **supervised classifier**. It needs **labels** (answers) and predicts a label for a new case.
-- **Segmentation** (grouping customers **without** labels) is done with **K-Means clustering**, which is **unsupervised**.
+**KNN** is a supervised classifier. It needs labels (answers) and predicts a label for a new case. **Segmentation**, grouping customers without labels, is done with **K-Means clustering**, which is unsupervised. Both have a "k", but it means different things: in KNN, k is how many neighbours vote; in K-Means, k is how many groups to make.
 
-Both have a "k", but it means different things: in **KNN**, k = **how many neighbours vote**; in **K-Means**, k = **how many groups** to make.
-
-**For the assignment:** do your segmentation with **K-Means**, and justify k with the **elbow method** and the **silhouette score**. If you also use KNN, use it **as a classifier** and justify its k with a **k-vs-accuracy plot**. Both are shown in this notebook.
+**For the assignment:** do your segmentation with K-Means, and justify k with the elbow method and the silhouette score. If you also use KNN, use it as a classifier and justify its k with a k-vs-accuracy plot. This notebook shows both.
 
 </div>
 
-## ▶️ Setup
+## Setup
 
-Run the cell below first. Click it and press **Shift + Enter**.
+Click the cell below and press **Shift + Enter**.
 
 
 ```python
-# ▶️ SETUP — just run this cell (Shift + Enter). No need to understand it yet.
+# Setup: run this cell first (Shift + Enter). You don't need to understand it yet.
 import os
 import numpy as np
 import pandas as pd
@@ -51,33 +48,33 @@ def load_data(name):
     return pd.read_csv(local_path if os.path.exists(local_path) else DATA_URL + name)
 
 import matplotlib.pyplot as plt
-print("Ready! Pandas version:", pd.__version__)
+print("Ready. Pandas version:", pd.__version__)
 ```
 
-    Ready! Pandas version: 3.1.1
+    Ready. Pandas version: 3.1.1
 
 
 ## KNN vs K-Means at a glance
 
-Keep this table nearby. Students mix these two up every year.
+Keep this table nearby. These two are very easy to mix up.
 
 | | **KNN** (K-Nearest Neighbours) | **K-Means** clustering |
 |---|---|---|
 | **Family** | Supervised (needs labels) | Unsupervised (no labels) |
-| **Job** | **Classify** a new case: "Late or on time?" | **Segment** data into groups: "What kinds of customers do we have?" |
-| **What "k" means** | How many **neighbours vote** | How many **groups** to make |
+| **Job** | Classify a new case: "Late or on time?" | Segment data into groups: "What kinds of customers do we have?" |
+| **What "k" means** | How many neighbours vote | How many groups to make |
 | **How to choose k** | Accuracy-vs-k plot (or cross-validation) | Elbow plot + silhouette score + business sense |
 | **Output** | A label for each new case | A group number for every row |
 | **Nepali picture** | "Ask your 5 nearest neighbours in the tole" | "Sort the Dashain shopping bag into piles" |
 
-## Part A — Classification with KNN: "Will this member repay late?"
+## Part A. Classification with KNN: will this member repay late?
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: you are the average of your 5 nearest neighbours</p>
+<p class="admonition-title">Think of it this way: your nearest neighbours in the tole</p>
 
-A new family moves into your **tole** (neighbourhood). Will they join the Tihar deusi-bhailo? You don't know them yet, so you look at the **5 houses closest to them**. If 4 of those 5 houses join every year, you guess: "Yes, probably!"
+A new family moves into your tole. Will they join the Tihar deusi-bhailo? You don't know them yet, so you look at the 5 houses closest to them. If 4 of those 5 join every year, you'd guess yes.
 
-That is **K-Nearest Neighbours (KNN)** with k = 5. To classify a new sahakari member, KNN finds the **k past members most similar** to them (similar income, loan size, age...) and lets them **vote**. The majority wins.
+That is **K-Nearest Neighbours (KNN)** with k = 5. To classify a new sahakari member, KNN finds the k past members most similar to them (similar income, loan size, age and so on) and lets them vote. The majority wins.
 
 </div>
 
@@ -180,7 +177,7 @@ print("Training:", X_train.shape, "| Test:", X_test.shape)
 
 ### A1. Scaling: making the clues fair
 
-KNN measures **distance**: how far apart two members are. But look at the numbers: income is in **tens of thousands** of rupees, while previous late payments are **0 to 5**.
+KNN measures distance, how far apart two members are. But look at the numbers: income is in tens of thousands of rupees, while previous late payments run from 0 to 5.
 
 
 ```python
@@ -247,15 +244,15 @@ X_train.describe().loc[["min", "max", "mean"]].round(0)
 
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: marks out of 100 vs out of 25</p>
+<p class="admonition-title">Think of it this way: marks out of 100 vs out of 25</p>
 
-Sita scored **80 out of 100** in Maths and **20 out of 25** in Computer. Is she better at Maths? No, both are 80%! You must put both on the **same scale** before comparing.
+Sita scored 80 out of 100 in Maths and 20 out of 25 in Computer. Is she better at Maths? No, both are 80%. You have to put them on the same scale before comparing.
 
-Without scaling, KNN thinks a difference of NPR 1,000 in income is **1,000 times** more important than one extra late payment. Income would "shout" and every other clue would "whisper".
-
-**StandardScaler** converts every column to the same scale: "how many steps above or below average is this person?" After scaling, 0 means average, +1 means one step above average and −1 means one step below.
+Without scaling, KNN treats a difference of NPR 1,000 in income as 1,000 times more important than one extra late payment, so income drowns out every other clue.
 
 </div>
+
+**StandardScaler** puts every column on the same scale: how many steps above or below average is this person? After scaling, 0 means average, +1 means one step above average and −1 one step below.
 
 
 ```python
@@ -320,12 +317,12 @@ pd.DataFrame(X_train_s, columns=feature_cols).describe().loc[["mean", "std"]].ro
 
 
 
-Now every column has an average of 0 and the same spread of 1. Fair comparison!
+Every column now has an average of 0 and a spread of 1, so the comparison is fair.
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Fit the scaler on training data only</p>
+<p class="admonition-title">Fit the scaler on training data only</p>
 
-We `fit` the scaler on the **training** set, then apply it to the test set. If we fit it on all the data, a little information from the "exam" leaks into "practice". That is a small form of peeking.
+We `fit` the scaler on the training set, then apply it to the test set. If we fit it on all the data, a little information from the exam leaks into practice, which is a quiet form of peeking.
 
 </div>
 
@@ -349,9 +346,9 @@ print("Lazy baseline (always 'on time'):", round((y_test == 0).mean() * 100, 1),
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
-What will happen to accuracy if we **forget to scale** and train KNN on the raw rupee numbers?
+What will happen to accuracy if we forget to scale and train KNN on the raw rupee numbers?
 
 </div>
 
@@ -364,23 +361,20 @@ print("KNN WITHOUT scaling:", round(accuracy_score(y_test, knn_raw.predict(X_tes
     KNN WITHOUT scaling: 47.5 %
 
 
-Without scaling, KNN does worse than the lazy guess! Income and loan amount drowned out the other clues. **Always scale before KNN** (and before K-Means).
+Without scaling, KNN does worse than the lazy guess. Income and loan amount drowned out the other clues. Scale before KNN, and before K-Means too.
 
 ### A3. The confusion matrix: where exactly is the model wrong?
 
-Accuracy is one number. But **which** mistakes does the model make? There are two kinds of wrong.
+Accuracy is a single number. It doesn't tell you which mistakes the model makes, and there are two kinds of wrong.
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: airport security at Tribhuvan Airport</p>
+<p class="admonition-title">Think of it this way: security at Tribhuvan Airport</p>
 
-The scanner beeps for some bags and not for others.
+The scanner beeps for some bags and not for others. If it beeps and the bag really holds a forbidden item, that's a **true positive**; if it stays silent and the bag is fine, a **true negative**. Both are correct.
 
-- ✅ **True positive:** beeps, and the bag really has a forbidden item.
-- ✅ **True negative:** silent, and the bag is fine.
-- ❌ **False positive (false alarm):** beeps, but it was only a steel tiffin box. Annoying, but safe.
-- ❌ **False negative (missed):** silent, but there *was* a knife. Dangerous!
+The two mistakes are different. A **false positive** is a false alarm: it beeps, but it was only a steel tiffin box. Annoying, but safe. A **false negative** is a miss: it stays silent, but there was a knife.
 
-For our sahakari, "positive" = **predicted late**. A **false negative** means a risky member was approved with no extra support. A **false positive** means a reliable member got extra checks they did not need.
+For our sahakari, "positive" means predicted late. A false negative means a risky member was approved with no extra support. A false positive means a reliable member got extra checks they didn't need.
 
 </div>
 
@@ -403,16 +397,14 @@ plt.show()
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 How to read it</p>
+<p class="admonition-title">How to read it</p>
 
-- The **diagonal** (top-left and bottom-right) = correct guesses.
-- **Top-right** = false alarms (said "Late", but they paid on time).
-- **Bottom-left** = missed cases (said "On time", but they paid late).
+The diagonal (top-left and bottom-right) holds the correct guesses. Top-right are the false alarms (said "Late", but they paid on time) and bottom-left the misses (said "On time", but they paid late).
 
-Two more words, one line each:
+Two more words:
 
-- **Precision**: when the model says "Late", how often is it right? (Few false alarms = high precision.)
-- **Recall**: of all members who really paid late, how many did the model catch? (Few misses = high recall.)
+- **Precision**: when the model says "Late", how often is it right? Few false alarms means high precision.
+- **Recall**: of all the members who really paid late, how many did the model catch? Few misses means high recall.
 
 </div>
 
@@ -428,18 +420,13 @@ print("Recall   :", round(recall_score(y_test, knn_pred) * 100, 1), "%")
     Recall   : 54.0 %
 
 
-For a sahakari, **recall** usually matters more: missing a risky loan costs the cooperative money, while a false alarm only means an extra friendly phone call.
+For a sahakari, recall usually matters more. Missing a risky loan costs the cooperative money, while a false alarm only means an extra friendly phone call.
 
 ### A4. Choosing k: how many neighbours should vote?
 
-k = 1 means "copy your single nearest neighbour", which is very jumpy (think of overfitting). A huge k means "ask the whole village", which ignores local detail. We try many values and look.
+k = 1 means "copy your single nearest neighbour", which is very jumpy (close to overfitting). A huge k means asking the whole village, which ignores local detail. So we try many values and look.
 
-<div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: pre-board exams</p>
-
-Schools hold **pre-board (send-up) exams** before the SEE, so the real exam stays untouched. We do the same: we test each k on **mock exams cut from the training data** (this is called **cross-validation**), and keep the real test set for the very end.
-
-</div>
+We can't use the test set for this, or it stops being an unseen exam. Schools hold pre-board (send-up) exams before the SEE for the same reason. Here we test each k on mock exams cut from the training data, a method called **cross-validation**, and keep the real test set for the very end.
 
 
 ```python
@@ -479,9 +466,9 @@ plt.show()
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 How to justify k in your report</p>
+<p class="admonition-title">How to justify k in your report</p>
 
-"We tried odd values of k from 1 to 31 using 5-fold cross-validation on the training data. Accuracy was low and unstable for very small k, rose and then levelled off. We chose k = ___ because it gave the highest average accuracy, and nearby values were similar, so the choice is stable."
+Something like: "We tried odd values of k from 1 to 31 using 5-fold cross-validation on the training data. Accuracy was low and unstable for very small k, rose and then levelled off. We chose k = ___ because it gave the highest average accuracy, and nearby values were similar, so the choice is stable."
 
 </div>
 
@@ -504,7 +491,7 @@ new_member = pd.DataFrame({
     "age": [29], "monthly_income_npr": [24000], "loan_amount_npr": [220000],
     "loan_term_months": [12], "previous_late_payments": [1]})
 
-new_member_s = scaler.transform(new_member)          # same scaling as before!
+new_member_s = scaler.transform(new_member)          # same scaling as before
 chance_late = final_knn.predict_proba(new_member_s)[0][1]
 print("Prediction:", "Late" if final_knn.predict(new_member_s)[0] == 1 else "On time")
 print(f"{round(chance_late * best_k)} of the {best_k} nearest neighbours paid late")
@@ -514,19 +501,19 @@ print(f"{round(chance_late * best_k)} of the {best_k} nearest neighbours paid la
     10 of the 15 nearest neighbours paid late
 
 
-### ✍️ Your turn
+### Exercise
 
-Try a member aged **50**, income **NPR 55,000**, loan **NPR 150,000**, term **48 months**, **0** previous late payments. Remember to **scale** first.
+Try a member aged 50, income NPR 55,000, loan NPR 150,000, term 48 months, 0 previous late payments. Remember to scale first.
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 m = pd.DataFrame({"age": [50], "monthly_income_npr": [55000], "loan_amount_npr": [150000],
@@ -534,13 +521,13 @@ m = pd.DataFrame({"age": [50], "monthly_income_npr": [55000], "loan_amount_npr":
 print(final_knn.predict(scaler.transform(m)), final_knn.predict_proba(scaler.transform(m)))
 ```
 
-A small loan, a long term and a clean history: the neighbours vote **On time**.
+A small loan, a long term and a clean history: the neighbours vote On time.
 
 </details>
 
 ### A6. Bonus: compare with logistic regression
 
-**Logistic regression** is another popular classifier. Instead of asking neighbours, it gives each clue a **weight** and adds them up into a probability, a bit like a scorecard a bank officer fills in.
+**Logistic regression** is another popular classifier. Instead of asking neighbours, it gives each clue a weight and adds them up into a probability, rather like the scorecard a bank officer fills in.
 
 
 ```python
@@ -573,18 +560,11 @@ pd.Series(logreg.coef_[0], index=feature_cols).round(2).sort_values()
 
 
 
-On this data, logistic regression does a little better than KNN, **and** it is easier to explain: more previous late payments and bigger loans push risk up, while longer terms (smaller monthly instalments) and higher income push it down. In real projects, **try more than one model** and pick the one that is accurate **and** explainable.
+On this data logistic regression does a little better than KNN, and it's easier to explain. More previous late payments and bigger loans push risk up; longer terms (smaller monthly instalments) and higher income push it down. In real projects, try more than one model and pick one that is both accurate and explainable.
 
-## Part B — Regression: "How many plates of jhol momo will we sell?"
+## Part B. Regression: how many plates of jhol momo will we sell?
 
-<div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the momo dai's rule of thumb</p>
-
-Every momo shop owner has a feeling like: *"When it is cold, people want hot jhol momo. On Saturdays it gets busy. During Dashain and Tihar, it is crazy."*
-
-**Linear regression** turns that feeling into numbers: "start from a base number of plates, add **X plates** for every degree colder, **Y plates** on weekends and **Z plates** on festival days."
-
-</div>
+Every momo shop owner has a feel for this: when it's cold people want hot jhol momo, Saturdays are busy, and Dashain and Tihar are chaos. **Linear regression** turns that feeling into numbers. It starts from a base number of plates, then adds so many plates for every degree colder, so many on weekends and so many on festival days.
 
 
 ```python
@@ -704,7 +684,7 @@ print("Trained on", len(Xr_train), "days; testing on", len(Xr_test), "days")
 
 ### B1. Reading the coefficients in plain words
 
-Each **coefficient** says how much the prediction changes when that clue goes up by one (keeping the others the same).
+Each **coefficient** says how much the prediction changes when that clue goes up by one, with the others held the same.
 
 
 ```python
@@ -722,20 +702,20 @@ print("Starting point (intercept):", round(reg.intercept_, 1), "plates")
 
 
 ```python
-print(f"• Every 1°C COLDER → about {abs(coef['temperature_c'])} MORE plates of jhol momo.")
-print(f"• A weekend day     → about {coef['is_weekend']} more plates.")
-print(f"• A festival day    → about {coef['is_festival']} more plates.")
+print(f"- Every 1°C COLDER → about {abs(coef['temperature_c'])} MORE plates of jhol momo.")
+print(f"- A weekend day     → about {coef['is_weekend']} more plates.")
+print(f"- A festival day    → about {coef['is_festival']} more plates.")
 ```
 
-    • Every 1°C COLDER → about 2.4 MORE plates of jhol momo.
-    • A weekend day     → about 26.9 more plates.
-    • A festival day    → about 43.8 more plates.
+    - Every 1°C COLDER → about 2.4 MORE plates of jhol momo.
+    - A weekend day     → about 26.9 more plates.
+    - A festival day    → about 43.8 more plates.
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
-Tomorrow is a **Saturday** (weekend), **not** a festival, and the forecast is **8°C**. Roughly how many plates should the shop prepare? Make a guess using the coefficients, then run the cell.
+Tomorrow is a Saturday (weekend), not a festival, and the forecast is 8°C. Roughly how many plates should the shop prepare? Make a guess from the coefficients, then run the cell.
 
 </div>
 
@@ -766,10 +746,11 @@ print("R² :", round(r2, 2))
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 What these numbers mean</p>
+<p class="admonition-title">What these numbers mean</p>
 
-- **MAE (Mean Absolute Error)**: on an average day, the prediction is off by about this many plates. Lower is better. For the shop: "prepare the predicted number, plus a small buffer of about one MAE".
-- **R² (R-squared)**: how much of the ups and downs in sales the model explains, from 0 (nothing) to 1 (everything). An R² of 0.7 means temperature, weekends and festivals explain about **70%** of the day-to-day changes. The rest is things we didn't measure: rain, a cricket match, a road blockade.
+**MAE (Mean Absolute Error)** tells you that on an average day the prediction is off by about this many plates. Lower is better. For the shop, a sensible plan is to prepare the predicted number plus a buffer of about one MAE.
+
+**R² (R-squared)** is how much of the ups and downs in sales the model explains, from 0 (nothing) to 1 (everything). An R² of 0.7 means temperature, weekends and festivals explain about 70% of the day-to-day changes. The rest comes from things we didn't measure: rain, a cricket match, a road blockade.
 
 </div>
 
@@ -792,22 +773,22 @@ plt.show()
     
 
 
-Dots close to the red line are good predictions. Dots far away are days the model got wrong. Ask the shop owner what happened on those days!
+Dots close to the red line are good predictions. Dots far from it are days the model got wrong, and those are worth asking the shop owner about.
 
-### ✍️ Your turn
+### Exercise
 
-Repeat the regression for **Buff** momo. Is the temperature effect bigger or smaller than for jhol? Why might that be?
+Repeat the regression for Buff momo. Is the temperature effect bigger or smaller than for jhol? Why might that be?
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 # Hint: filter momo_type == "Buff", then copy the steps above
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 buff = momo[momo["momo_type"] == "Buff"]
@@ -816,22 +797,22 @@ reg_b = LinearRegression().fit(Xb, buff["plates_sold"])
 print(pd.Series(reg_b.coef_, index=reg_features).round(1))
 ```
 
-The temperature effect for buff is much **smaller** (about 1 plate per degree instead of about 2.5). Hot soup (jhol) is what people crave on cold days; steamed buff momo sells well all year.
+The temperature effect for buff is much smaller (about 1 plate per degree instead of about 2.5). Hot soup is what people want on cold days; steamed buff momo sells well all year.
 
 </details>
 
-## Part C — Unsupervised: K-Means customer segments
+## Part C. Unsupervised: K-Means customer segments
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: sorting the Dashain shopping bag</p>
+<p class="admonition-title">Think of it this way: sorting the Dashain shopping bag</p>
 
-A Bhatbhateni-style supermarket has 320 loyalty-card customers. Nobody has labelled them as "families" or "students". **K-Means** looks at how much each customer spends, how often they come and how old they are, and sorts them into **k piles** of similar people. Then **we** look at each pile and give it a name.
+A Bhatbhateni-style supermarket has 320 loyalty-card customers. Nobody has labelled them "families" or "students". **K-Means** looks at how much each customer spends, how often they come and how old they are, and sorts them into k piles of similar people. Then we look at each pile and give it a name.
 
-How it works, in three steps:
+It works in three steps:
 
-1. Drop **k** flags at random spots (the group centres).
-2. Every customer walks to their **nearest flag**.
-3. Move each flag to the **middle** of its group. Repeat steps 2–3 until nobody changes group.
+1. Drop k flags at random spots (the group centres).
+2. Every customer walks to their nearest flag.
+3. Move each flag to the middle of its group, then repeat steps 2 and 3 until nobody changes group.
 
 </div>
 
@@ -916,14 +897,14 @@ shoppers.head()
 
 
 
-Notice: there is **no label column**. Nobody told us the answer. That is what makes this unsupervised.
+There's no label column. Nobody told us the answer, which is what makes this unsupervised.
 
 
 ```python
 seg_features = ["annual_spend_npr", "visits_per_month", "age"]
 
 seg_scaler = StandardScaler()
-S = seg_scaler.fit_transform(shoppers[seg_features])   # scale: spend in lakhs vs visits in single digits!
+S = seg_scaler.fit_transform(shoppers[seg_features])   # scale: spend in lakhs vs visits in single digits
 print("Scaled data shape:", S.shape)
 ```
 
@@ -932,14 +913,9 @@ print("Scaled data shape:", S.shape)
 
 ### C1. Choosing k (how many groups): the elbow method
 
-We try k = 1 to 8 and measure **inertia**: how spread out people are around their group centre. Lower is tighter. More groups always lower it, so we look for the "**elbow**" where adding another group stops helping much.
+We try k = 1 to 8 and measure **inertia**, how spread out people are around their group centre. Lower means tighter groups. More groups always lower it, so we look for the "elbow" where adding another group stops helping much.
 
-<div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: how many microbus routes?</p>
-
-One microbus for the whole valley: everybody walks far. Two routes: much better. Five: better still. At some point, adding another route barely shortens anyone's walk. That point is the elbow.
-
-</div>
+Think of microbus routes. With one microbus for the whole valley, everybody walks a long way. Two routes are much better, five better still, but at some point another route barely shortens anyone's walk. That point is the elbow.
 
 
 ```python
@@ -968,7 +944,7 @@ plt.show()
 
 ### C2. Second opinion: the silhouette score
 
-The **silhouette score** (from −1 to 1) asks every customer: "*Are you much closer to your own group than to the next-nearest group?*" Higher is better; above 0.5 is good separation.
+The **silhouette score** runs from −1 to 1. For every customer it asks: are you much closer to your own group than to the next-nearest group? Higher is better, and above 0.5 is good separation.
 
 
 ```python
@@ -995,13 +971,13 @@ for k in range(2, 9):
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Combining the evidence (this is what "justify k" means)</p>
+<p class="admonition-title">Combining the evidence (this is what "justify k" means)</p>
 
-- The **elbow** bends around k = 3–4; after 4 the curve is nearly flat.
-- The **silhouette** is highest at k = 3, with k = 4 very close behind (both above 0.5).
-- **Business sense:** with k = 3, two groups that need very different offers (middle-aged loyal families and young daily snackers) get merged. With k = 4 each group gets a clear, different marketing action.
+The elbow bends around k = 3–4, and after 4 the curve is nearly flat. The silhouette is highest at k = 3, with k = 4 very close behind (both above 0.5).
 
-So we choose **k = 4**: well supported by the elbow, a good silhouette, and useful for the business. Writing all three reasons is a strong justification.
+Then there's business sense. With k = 3, two groups that need very different offers, middle-aged loyal families and young daily snackers, get merged. With k = 4 each group gets its own clear marketing action.
+
+So we choose k = 4. Writing down all three reasons (elbow, silhouette, business use) makes a strong justification.
 
 </div>
 
@@ -1109,7 +1085,7 @@ profile
 
 
 
-Now **we** name the groups by reading the profile table. Group numbers are arbitrary, so we sort the segments from lowest to highest annual spend and name them in that order.
+Now we name the groups by reading the profile table. The group numbers are arbitrary, so we sort the segments from lowest to highest annual spend and name them in that order.
 
 
 ```python
@@ -1219,24 +1195,24 @@ plt.show()
 
 | Segment | Who they look like | Business action |
 |---|---|---|
-| 🛍️ **Dashain bulk buyers** | Older, few visits, very large baskets | Pre-Dashain bulk packs, free home delivery, an early-booking SMS |
-| 👨‍👩‍👧 **Loyal families** | Middle-aged, about 8 visits a month, steady spending | Loyalty points, weekly family-combo offers |
-| 🍜 **Daily snackers** | Young, visit very often, small baskets | eSewa/Khalti cashback on small buys, snacks near the counter |
-| 🚶 **Occasional shoppers** | Rare visits, low spend | "Come back" coupon, find out what brings them to a competitor |
+| **Dashain bulk buyers** | Older, few visits, very large baskets | Pre-Dashain bulk packs, free home delivery, an early-booking SMS |
+| **Loyal families** | Middle-aged, about 8 visits a month, steady spending | Loyalty points, weekly family-combo offers |
+| **Daily snackers** | Young, visit very often, small baskets | eSewa/Khalti cashback on small buys, snacks near the counter |
+| **Occasional shoppers** | Rare visits, low spend | "Come back" coupon, find out what brings them to a competitor |
 
-### ✍️ Your turn
+### Exercise
 
-Rerun the segmentation with **k = 3**. Which two segments get merged? Would that be worse for the marketing team?
+Rerun the segmentation with k = 3. Which two segments get merged? Would that be worse for the marketing team?
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 km3 = KMeans(n_clusters=3, random_state=42, n_init=10)
@@ -1244,35 +1220,37 @@ shoppers["seg3"] = km3.fit_predict(S)
 print(pd.crosstab(shoppers["segment_name"], shoppers["seg3"]))
 ```
 
-The crosstab shows which of today's four segments land in the same k = 3 group. Almost all the **Loyal families** join the **Daily snackers**, so one marketing message would have to fit both middle-aged families doing weekly shopping and young people buying snacks. That is less useful.
+The crosstab shows which of today's four segments land in the same k = 3 group. Almost all the Loyal families join the Daily snackers, so one marketing message would have to suit both middle-aged families doing their weekly shop and young people buying snacks. That's less useful.
 
 </details>
 
-## Part D — Responsible interpretation
+## Part D. Responsible interpretation
 
-A model output is not the truth. It is a **careful guess** with limits.
+A model's output is not the truth. It's a careful guess, and it has limits.
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Limitations to state in every report</p>
+<p class="admonition-title">Limitations to state in every report</p>
 
-- **Synthetic data:** today's datasets are made up for practice. Real data will be messier.
-- **Correlation is not causation:** cold days *go with* more jhol momo sales. Making the shop colder will not sell more momo!
-- **Small data:** 800 loans and 365 days are small. Results could change with more data.
-- **Missing clues:** we don't know family emergencies, remittance delays or rainfall. The model can't see what isn't in the table.
-- **Accuracy is not everything:** look at the confusion matrix, recall and the baseline too.
+- **Synthetic data.** Today's datasets were made up for practice; real data will be messier.
+- **Correlation is not causation.** Cold days go with more jhol momo sales, but making the shop colder won't sell more momo.
+- **Small data.** 800 loans and 365 days is not much, and results could change with more.
+- **Missing clues.** We don't know about family emergencies, remittance delays or rainfall. The model can't see what isn't in the table.
+- **Accuracy is not everything.** Look at the confusion matrix, recall and the baseline as well.
 
 </div>
 
 <div class="admonition danger" markdown="1">
-<p class="admonition-title">⚖️ Ethics: privacy, fairness and a human in the loop</p>
+<p class="admonition-title">Ethics: privacy, fairness and a human in the loop</p>
 
-- **Privacy:** loan data is very sensitive. Remove names and phone numbers, store it securely, and use it only for the purpose members agreed to.
-- **Fairness:** check whether the model makes more mistakes for some groups (occupation, district, gender). A model that wrongly flags most farmers as "late" could block their planting loans.
-- **Human in the loop:** use the model to **support** the loan committee (for example, "offer a longer term or a reminder call"), never to automatically reject someone. Members should be able to ask *why* and appeal.
+Loan data is very sensitive. Remove names and phone numbers, store it securely, and use it only for the purpose members agreed to.
+
+Check whether the model makes more mistakes for some groups (occupation, district, gender). A model that wrongly flags most farmers as "late" could block their planting loans.
+
+Use the model to support the loan committee, for example by suggesting a longer term or a reminder call, and never to reject someone automatically. Members should be able to ask why and to appeal.
 
 </div>
 
-Let us check fairness: is our KNN model **equally accurate** for every occupation?
+Let's check fairness: is our KNN model equally accurate for every occupation?
 
 
 ```python
@@ -1297,42 +1275,42 @@ check["correct"] = (final_knn.predict(X_test_s) == y_test)
 
 
 
-If one occupation has a much lower accuracy, that group bears more of the model's mistakes. With so few test members per group (Civil Servants have only about 12), these numbers are noisy, which is itself a limitation worth writing down.
+If one occupation has much lower accuracy, that group bears more of the model's mistakes. With so few test members per group (Civil Servants have only about 12) these numbers are noisy, which is itself a limitation worth writing down.
 
-## 🎲 Class activity: "Human KNN" and "Human K-Means"
+## Class activity: Human KNN and human K-Means
 
 <div class="admonition activity" markdown="1">
-<p class="admonition-title">🎲 Class activity (20 minutes)</p>
+<p class="admonition-title">In class (20 minutes)</p>
 
-Clear the floor and use tape to mark two axes: **left → right = hours of sleep last night**, **back → front = cups of tea per day**. Every student stands at their own spot.
+We'll clear the floor and tape two axes: left to right is hours of sleep last night, back to front is cups of tea per day. Everyone stands at their own spot.
 
-**Round 1: Human KNN (supervised, 10 min)**
+**Round 1: human KNN (supervised, 10 min)**
 
-1. Each student holds a card: **"Morning person ☀️"** or **"Night owl 🌙"** (this is the **label**).
-2. The instructor brings in a "new student" with no card and places them in the grid.
-3. Count the **3 nearest** classmates, then the **7 nearest**. Do they vote the same way? That is choosing **k**.
+1. Each student holds a card saying "Morning person" or "Night owl". This is the label.
+2. I bring in a "new student" with no card and place them in the grid.
+3. Count the 3 nearest classmates, then the 7 nearest. Do they vote the same way? That is choosing k.
 
-**Round 2: Human K-Means (unsupervised, 10 min)**
+**Round 2: human K-Means (unsupervised, 10 min)**
 
-1. Everyone puts their cards **away**: no labels now.
-2. Three volunteers are the **centres** (flags). Everyone walks to the nearest flag.
-3. Each flag moves to the middle of their group. People switch if another flag is now closer. Repeat until nobody moves.
-4. Name your groups ("Sleepy tea-lovers"?). Then try **k = 2** and **k = 5**: which felt most natural?
+1. Everyone puts their cards away. No labels now.
+2. Three volunteers act as the centres (flags), and everyone walks to the nearest one.
+3. Each flag moves to the middle of its group. People switch if another flag is now closer. Repeat until nobody moves.
+4. Name your groups ("Sleepy tea-lovers"?). Then try k = 2 and k = 5. Which felt most natural?
 
-**Discuss:** In which round did we need the cards? That is the difference between supervised and unsupervised.
+Finally, discuss: in which round did we need the cards? That is the difference between supervised and unsupervised learning.
 
 </div>
 
-## ⚠️ Common mistakes
+## Common mistakes
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Watch out</p>
+<p class="admonition-title">Watch out for</p>
 
-- **Calling KNN a "segmentation" method.** KNN classifies with labels; K-Means segments without labels.
-- **Forgetting to scale** before KNN or K-Means. Big-number columns take over.
+- **Calling KNN a "segmentation" method.** KNN classifies with labels; K-Means segments without them.
+- **Forgetting to scale** before KNN or K-Means, so the big-number columns take over.
 - **Fitting the scaler on all the data.** Fit on training data, then transform the test data.
-- **Choosing k on the test set.** Use cross-validation (mock exams) for KNN; keep the test set for the final score.
-- **Treating cluster numbers as meaningful.** "Segment 2" is not better than "Segment 0". Numbers are just names.
+- **Choosing k on the test set.** Use cross-validation (mock exams) for KNN and keep the test set for the final score.
+- **Treating cluster numbers as meaningful.** "Segment 2" is not better than "Segment 0"; the numbers are just names.
 - **Reading coefficients as causes.** "Colder → more sales" is a pattern, not a law.
 
 </div>
@@ -1340,32 +1318,32 @@ Clear the floor and use tape to mark two axes: **left → right = hours of sleep
 
 ```python
 # A common error on purpose: predicting with an unscaled member on a model trained on scaled data
-raw_guess = final_knn.predict(new_member.values)   # forgot scaler.transform!
-print("Unscaled input gives:", raw_guess, "← no error message, but the answer is meaningless!")
-print("👉 Fix: always use scaler.transform(new_data) before predicting.")
+raw_guess = final_knn.predict(new_member.values)   # forgot scaler.transform
+print("Unscaled input gives:", raw_guess, "← no error message, but the answer is meaningless.")
+print("Fix: always use scaler.transform(new_data) before predicting.")
 ```
 
-    Unscaled input gives: [0] ← no error message, but the answer is meaningless!
-    👉 Fix: always use scaler.transform(new_data) before predicting.
+    Unscaled input gives: [0] ← no error message, but the answer is meaningless.
+    Fix: always use scaler.transform(new_data) before predicting.
 
 
-This is the most dangerous kind of mistake: Python does not complain at all.
+This is the most dangerous kind of mistake, because Python doesn't complain at all.
 
-## ✅ Quick quiz
+## Check your understanding
 
 **1.** What does k mean in KNN, and what does it mean in K-Means?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-In **KNN**, k is how many nearest neighbours **vote** on the label. In **K-Means**, k is how many **groups** to create.
+In KNN, k is how many nearest neighbours vote on the label. In K-Means, k is how many groups to create.
 
 </details>
 
 **2.** Why do we scale data before KNN?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 KNN uses distance. Without scaling, columns with big numbers (income in NPR) dominate columns with small numbers (late payments), like comparing marks out of 100 with marks out of 25.
 
@@ -1374,7 +1352,7 @@ KNN uses distance. Without scaling, columns with big numbers (income in NPR) dom
 **3.** A model has high accuracy but low recall for "Late". What does that mean for the sahakari?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 It misses many members who will actually pay late (false negatives). The cooperative would be surprised by late payments it could have prepared for.
 
@@ -1383,7 +1361,7 @@ It misses many members who will actually pay late (false negatives). The coopera
 **4.** The regression coefficient for `is_festival` is about 44. Explain it to a momo shop owner.
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 "On a festival day you sell about 44 more plates of jhol momo than on a normal day with the same weather, so prepare extra dough and filling."
 
@@ -1392,34 +1370,34 @@ It misses many members who will actually pay late (false negatives). The coopera
 **5.** Name two pieces of evidence you can use to justify k in K-Means.
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-The **elbow plot** (where the inertia curve flattens) and the **silhouette score** (higher is better), plus **business sense** (are the groups different enough to act on?).
+The elbow plot (where the inertia curve flattens) and the silhouette score (higher is better). Business sense helps too: are the groups different enough to act on?
 
 </details>
 
-## 📝 Assignment connection: Project "Modelling" (5%)
+## Linking to the assignment: Project "Modelling" (5%)
 
 <div class="admonition fix" markdown="1">
-<p class="admonition-title">🛠️ Reminder: corrected assignment wording</p>
+<p class="admonition-title">Correction to the syllabus</p>
 
-Where the printed brief says "**KNN segmentation**", do a **K-Means** segmentation and justify k with the **elbow method** and **silhouette score**. If you also use KNN, use it as a **classifier** and justify its k with a **k-vs-accuracy plot**.
+Where the printed brief says "KNN segmentation", do a **K-Means** segmentation and justify k with the elbow method and silhouette score. If you also use KNN, use it as a **classifier** and justify its k with a k-vs-accuracy plot.
 
 </div>
 
 Use this checklist, which follows the rubric:
 
-- [ ] **Model selection (15%)**: choose classification **or** regression and explain why it fits your question ("will it happen?" vs "how much?").
+- [ ] **Model selection (15%)**: choose classification or regression and explain why it fits your question ("will it happen?" vs "how much?").
 - [ ] **Model development (15%)**: features and label named, train/test split, scaling where needed, code commented.
-- [ ] **Evaluation metric (15%)**: a suitable metric (accuracy + confusion matrix + recall for classification; MAE + R² for regression) **and** a baseline.
-- [ ] **Segmentation (15%)**: **K-Means** on scaled features, profile table, named segments, a coloured scatter plot.
+- [ ] **Evaluation metric (15%)**: a suitable metric (accuracy + confusion matrix + recall for classification; MAE + R² for regression) and a baseline.
+- [ ] **Segmentation (15%)**: K-Means on scaled features, profile table, named segments, a coloured scatter plot.
 - [ ] **Justification of k (10%)**: elbow plot + silhouette scores + one business reason (and the k-vs-accuracy plot if you used KNN).
-- [ ] **Insights (15%)**: a **4–5 sentence interpretation** in plain English: what the model says and what the business should do.
+- [ ] **Insights (15%)**: a 4–5 sentence interpretation in plain English: what the model says and what the business should do.
 - [ ] **Limitations & ethics (10%)**: data limits, correlation vs causation, privacy, fairness, human in the loop.
 - [ ] **Documentation (5%)**: Markdown headings, a "What this tells us:" sentence after each output.
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 A 4–5 sentence interpretation template</p>
+<p class="admonition-title">A 4–5 sentence interpretation template</p>
 
 1. "We built a ___ model to predict ___ using ___."
 2. "On unseen test data it achieved ___ (compared with a baseline of ___)."
@@ -1429,14 +1407,14 @@ Use this checklist, which follows the rubric:
 
 </div>
 
-## 📚 Go further
+## Further reading
 
-- **Data Preparation for Machine Learning**, pp. 86–96 (scaling and preparing features).
-- Course Reader: **Module 09** Classification (pp. 296–312) and Regression (pp. 313–327); **Module 10** Clustering (pp. 328–349).
+- *Data Preparation for Machine Learning*, pp. 86–96 (scaling and preparing features).
+- Course Reader: Module 09 Classification (pp. 296–312) and Regression (pp. 313–327); Module 10 Clustering (pp. 328–349).
 - [scikit-learn: Nearest Neighbors](https://scikit-learn.org/stable/modules/neighbors.html) and [Clustering](https://scikit-learn.org/stable/modules/clustering.html#k-means) (official user guide).
-- [StatQuest: K-means clustering (video)](https://www.youtube.com/watch?v=4b5d3muPQmA): a friendly, clear explanation.
+- [StatQuest: K-means clustering (video)](https://www.youtube.com/watch?v=4b5d3muPQmA): a clear, friendly explanation.
 
-## 🗣️ New words
+## Vocabulary
 
 | Word | Plain meaning |
 |---|---|

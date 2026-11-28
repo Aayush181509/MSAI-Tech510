@@ -1,36 +1,36 @@
-# Bonus — The Data Lifecycle, Data Ecosystem & Cloud
+# Bonus: The Data Lifecycle, Data Ecosystem & Cloud
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aayush181509/MSAI-Tech510/blob/main/notebooks/b6_data_lifecycle_cloud.ipynb)
 
-**Big idea:** Every number in a dataset has a life story: it is born, collected, stored, cleaned, analysed, shown, acted on and finally archived or deleted. Many different people and tools, often in the cloud, look after it along the way.
+Every number in a dataset has a life story. It's created, collected, stored, cleaned, analysed, shown to someone, acted on, and finally archived or deleted. Along the way it's handled by many different people and tools, often in the cloud.
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">📌 Bonus topic</p>
+<p class="admonition-title">Bonus topic</p>
 
-This is a **bonus / reference page**. It supports **CLO1** (real-world applications, the data lifecycle and cloud computing) and **CLO2** (the data ecosystem and the analyst's tasks, skills and tools). Read it early in the course for the "big picture", and come back to it when you write the introduction of your project report.
+This is a reference page. It supports CLO1 (real-world applications, the data lifecycle and cloud computing) and CLO2 (the data ecosystem and the analyst's tasks, skills and tools). Read it early in the course for the big picture, and come back to it when you write the introduction to your project report.
 
 </div>
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">🎯 Learning goals</p>
+<p class="admonition-title">Learning goals</p>
 
 By the end of this page you can:
 
-- Describe the **eight stages of the data lifecycle** using a real example.
-- Name the main **roles in the data ecosystem** and the skills and tools each one uses.
-- Tell **structured, semi-structured and unstructured** data apart, and load JSON into pandas.
-- Explain **cloud computing** and **IaaS / PaaS / SaaS** in plain words.
-- Explain the basics of **data governance, quality and privacy**, including Nepal's context.
+- Describe the eight stages of the data lifecycle using a real example.
+- Name the main roles in the data ecosystem and the skills and tools each one uses.
+- Tell structured, semi-structured and unstructured data apart, and load JSON into pandas.
+- Explain cloud computing and IaaS / PaaS / SaaS in plain words.
+- Explain the basics of data governance, quality and privacy, including the Nepali context.
 
 </div>
 
-🧭 **Where we are:** This is the "why and where" behind everything else in the course. The other sessions teach the *how*.
+The other sessions teach you how to work with data. This page covers the why and the where.
 
-## ▶️ Setup
+## Setup
 
 
 ```python
-# ▶️ SETUP — just run this cell (Shift + Enter). No need to understand it yet.
+# Setup: run this cell first (Shift + Enter). You don't need to understand it yet.
 import os
 import json
 import numpy as np
@@ -44,20 +44,15 @@ def load_data(name):
     local_path = os.path.join("..", "data", name)
     return pd.read_csv(local_path if os.path.exists(local_path) else DATA_URL + name)
 
-print("Ready!")
+print("Ready.")
 ```
 
-    Ready!
+    Ready.
 
 
 ## 1. The data lifecycle: the life of one eSewa payment
 
-<div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 The story</p>
-
-It is a cold evening in Chitlang. **Sunita** pays her NPR 1,240 NEA electricity bill with eSewa on her phone. Let's follow that single payment through its whole life.
-
-</div>
+It's a cold evening in Chitlang, and Sunita pays her NPR 1,240 NEA electricity bill with eSewa on her phone. Let's follow that one payment through its whole life.
 
 | # | Stage | What happens to Sunita's payment |
 |---|---|---|
@@ -70,7 +65,7 @@ It is a cold evening in Chitlang. **Sunita** pays her NPR 1,240 NEA electricity 
 | 7 | **Act** | Decisions are made: add server capacity at month-end, offer cashback for NEA payments, flag unusual transactions as possible fraud. |
 | 8 | **Archive / delete** | After the legally required period, old records are moved to cheap long-term storage or securely deleted. |
 
-Let's draw it as a flow diagram with matplotlib.
+Here it is as a flow diagram drawn with matplotlib.
 
 
 ```python
@@ -110,14 +105,14 @@ plt.show()
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Think about it</p>
+<p class="admonition-title">Think about it</p>
 
-In this course, which stages do **you** practise? (Hint: Session 1.3 is all about one stage, Module 2 about two others, and Module 3 helps with "act".)
+Which of these stages do you practise in this course? Hint: Session 1.3 is all about one stage, Module 2 about two others, and Module 3 helps with "act".
 
 </div>
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 Mostly **Clean** (Session 1.3), **Analyse** and **Visualise** (Modules 1–2), and **Act** through predictive models (Module 3). The bonus page on web scraping and APIs covers **Collect**.
 
@@ -126,13 +121,11 @@ Mostly **Clean** (Session 1.3), **Analyse** and **Visualise** (Modules 1–2), a
 ## 2. The data ecosystem: who does what?
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: a busy restaurant kitchen in Thamel</p>
+<p class="admonition-title">Think of it this way: a busy restaurant kitchen in Thamel</p>
 
-- The **data engineer** is the person who builds the **water pipes, gas lines and store room**, and makes sure fresh vegetables arrive every morning. Without them, nobody can cook.
-- The **data analyst** is the **cook** who takes the ingredients and prepares clear, tasty dishes (reports and charts) for today's customers.
-- The **data scientist** is the **head chef who invents new recipes**: experiments, predictions, "what will customers order next Dashain?"
-- The **ML engineer** takes the head chef's best recipe and turns it into a **reliable process** that can serve 1,000 plates a day without mistakes.
-- The **BI developer** designs the **menu board and the order screen**: the dashboards managers look at every day.
+The **data engineer** builds the water pipes, gas lines and store room, and makes sure fresh vegetables arrive every morning. Without them, nobody can cook. The **data analyst** is the cook who turns those ingredients into clear dishes (reports and charts) for today's customers. The **data scientist** is the head chef inventing new recipes, experimenting and asking things like "what will customers order next Dashain?"
+
+The **ML engineer** takes the head chef's best recipe and turns it into a reliable process that can serve 1,000 plates a day without mistakes. And the **BI developer** designs the menu board and the order screen, meaning the dashboards managers look at every day.
 
 </div>
 
@@ -145,9 +138,9 @@ Mostly **Clean** (Session 1.3), **Analyse** and **Visualise** (Modules 1–2), a
 | **BI developer** | Build and maintain company dashboards and data models | SQL, data modelling, DAX, design | Power BI, Tableau, Looker Studio |
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 This course trains the data analyst</p>
+<p class="admonition-title">This course trains the data analyst</p>
 
-The **data analyst** role is the centre of TECH 510: Python, SQL, cleaning, EDA, charts, dashboards and a first taste of prediction. It is also the most common entry-level data job in Nepal's banks, telecoms, NGOs and tech companies.
+TECH 510 is built around the data analyst role: Python, SQL, cleaning, EDA, charts, dashboards and a first taste of prediction. It's also the most common entry-level data job in Nepal's banks, telecoms, NGOs and tech companies.
 
 </div>
 
@@ -238,7 +231,7 @@ invoices.head(3)
 
 
 
-**Semi-structured** data, like **JSON**, uses labels (keys) and values, and can have things nested inside other things. Here is what a wallet app might send for two payments:
+Semi-structured data such as **JSON** uses labels (keys) and values, and things can be nested inside other things. Here's what a wallet app might send for two payments:
 
 
 ```python
@@ -317,7 +310,7 @@ pd.json_normalize(payments)
 
 
 
-**Unstructured** data, like guest reviews, needs extra work before analysis. A very simple first step is counting words:
+Unstructured data, like guest reviews, needs extra work before you can analyse it. A very simple first step is counting words:
 
 
 ```python
@@ -342,7 +335,7 @@ words.value_counts().head(5)
 
 
 
-### ✍️ Your turn
+### Exercise
 
 Here is the JSON for a Chitlang homestay booking. Load it with `json.loads` and turn it into a one-row DataFrame with `pd.json_normalize`. Which column names appear?
 
@@ -350,13 +343,13 @@ Here is the JSON for a Chitlang homestay booking. Load it with `json.loads` and 
 ```python
 booking_json = '{"booking_id": "CH-9001", "guest": {"origin": "Kathmandu Valley", "count": 2}, "room": "Deluxe", "nights": 2}'
 
-# ✍️ Write your code below
+# Write your code below
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 booking = json.loads(booking_json)
@@ -369,15 +362,14 @@ The columns are `booking_id`, `room`, `nights`, `guest.origin` and `guest.count`
 
 ## 4. Cloud computing in plain words
 
-**Cloud computing** means using someone else's computers (servers in big data centres) over the internet, and paying only for what you use, instead of buying and maintaining your own.
+**Cloud computing** means using someone else's computers (servers in large data centres) over the internet and paying only for what you use, instead of buying and maintaining your own.
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: buying vs renting a microbus</p>
+<p class="admonition-title">Think of it this way: buying vs renting a microbus</p>
 
-You start a tour business taking guests from Kathmandu to Chitlang.
+Say you start a tour business taking guests from Kathmandu to Chitlang. If you buy a microbus, you make a big payment upfront and keep paying for servicing, insurance and parking even on days it sits empty. That's owning your own servers.
 
-- **Buy a microbus:** a big payment upfront, and you pay for servicing, insurance and parking even on days it sits empty. That is **owning your own servers**.
-- **Rent a microbus only on busy weekends and Dashain:** you pay for what you use, and the owner handles repairs. If 50 guests come, you rent three. That is **the cloud**.
+If you rent a microbus only on busy weekends and during Dashain, you pay for what you use and the owner handles repairs. When 50 guests turn up, you rent three. That's the cloud.
 
 </div>
 
@@ -386,17 +378,14 @@ You start a tour business taking guests from Kathmandu to Chitlang.
 | Model | Dal bhat version | You manage | The provider manages | Examples |
 |---|---|---|---|---|
 | **On-premises** | Grow the rice, buy the gas, cook everything at home | Everything | Nothing | A bank's own server room |
-| **IaaS** (Infrastructure as a Service) | **Rent a kitchen**: stove and gas provided, you bring ingredients and cook | Software, data, apps | Buildings, servers, network | AWS EC2, Azure Virtual Machines, Google Compute Engine |
-| **PaaS** (Platform as a Service) | **Buy a meal kit**: rice, dal and spices measured out, you just cook | Your code and data | Servers *and* the software platform | Google Colab, Streamlit Community Cloud, Azure App Service |
-| **SaaS** (Software as a Service) | **Eat at a bhojanalaya**: sit down, the dal bhat is served | Just your data and settings | Everything else | Gmail, Google Drive, Power BI service, eSewa's merchant portal |
+| **IaaS** (Infrastructure as a Service) | Rent a kitchen: stove and gas provided, you bring ingredients and cook | Software, data, apps | Buildings, servers, network | AWS EC2, Azure Virtual Machines, Google Compute Engine |
+| **PaaS** (Platform as a Service) | Buy a meal kit: rice, dal and spices measured out, you just cook | Your code and data | Servers *and* the software platform | Google Colab, Streamlit Community Cloud, Azure App Service |
+| **SaaS** (Software as a Service) | Eat at a bhojanalaya: sit down, the dal bhat is served | Just your data and settings | Everything else | Gmail, Google Drive, Power BI service, eSewa's merchant portal |
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 You are already using the cloud</p>
+<p class="admonition-title">You're already using the cloud</p>
 
-- **Google Colab** runs your Python code on Google's computers, not your laptop. That is why it works even on a cheap Chromebook.
-- **Google Drive** and **OneDrive** store your files in data centres.
-- The big three cloud providers are **AWS** (Amazon), **Microsoft Azure** and **Google Cloud Platform (GCP)**.
-- **Google BigQuery** offers free **public datasets** (weather, Wikipedia, COVID-19 and more) that you can query with SQL in the browser.
+Google Colab runs your Python code on Google's computers, not your laptop, which is why it works even on a cheap Chromebook. Google Drive and OneDrive store your files in data centres. The three biggest cloud providers are AWS (Amazon), Microsoft Azure and Google Cloud Platform (GCP), and Google BigQuery offers free public datasets (weather, Wikipedia, COVID-19 and more) that you can query with SQL in the browser.
 
 </div>
 
@@ -416,20 +405,15 @@ print("Operating system of the computer running this code:", platform.system())
     Operating system of the computer running this code: Darwin
 
 
-### Nepal context
+### The Nepali context
 
-Nepal has a growing number of **local data centres** (for example, run by telecom companies, internet service providers and the government's own data centre), and many Nepali companies also use international cloud providers. Banks and government bodies often have rules about **where** certain data may be stored, so "which cloud and which country?" is an important question, not just "how cheap?".
+Nepal has a growing number of local data centres, run for example by telecom companies, internet service providers and the government, and many Nepali companies also use international cloud providers. Banks and government bodies often have rules about where certain data may be stored, so "which cloud, and in which country?" matters as much as "how cheap?".
 
 ## 5. Data governance, quality and privacy
 
-<div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the sahakari's rules</p>
+A sahakari (cooperative) doesn't just keep money. It has rules about who can open the safe, who signs the ledger, how mistakes are corrected and how long records are kept. **Data governance** is the same idea applied to data: clear rules about who owns it, who may see or change it, how good it has to be and how long it's kept.
 
-A **sahakari** (cooperative) doesn't just keep money; it has **rules**: who can open the safe, who signs the ledger, how mistakes are corrected, how long records are kept. **Data governance** is the same idea for data: clear rules about who owns it, who may see or change it, how good it must be and how long it is kept.
-
-</div>
-
-**Data quality** has a few simple dimensions. We can check them in code:
+**Data quality** can be broken into a few simple dimensions, and we can check each one in code:
 
 | Dimension | Question | Quick pandas check |
 |---|---|---|
@@ -457,48 +441,50 @@ print("Different city spellings:", messy["city"].nunique(), "->", sorted(messy["
 
 
 <div class="admonition danger" markdown="1">
-<p class="admonition-title">🚨 Privacy basics</p>
+<p class="admonition-title">Privacy basics</p>
 
-- **Personal data** is anything that identifies a person: name, phone number, citizenship number, address, photo, account number.
-- In Nepal, the **Individual Privacy Act, 2075 (2018)** recognises the right to privacy of personal information and sets rules for how it may be collected, used and shared. Organisations such as banks also follow sector rules from their regulators. (Read the official text for details; this page only gives the general idea.)
-- Good habits: **collect only what you need**, **ask for consent**, **anonymise** before analysis or sharing, **limit access**, and **delete** data when it is no longer needed.
+**Personal data** is anything that identifies a person: name, phone number, citizenship number, address, photo, account number.
+
+In Nepal, the Individual Privacy Act, 2075 (2018) recognises the right to privacy of personal information and sets rules for how it may be collected, used and shared. Organisations such as banks also follow sector rules from their regulators. This page only gives the general idea, so read the official text for details.
+
+In practice: collect only what you need, ask for consent, anonymise before analysis or sharing, limit who has access, and delete data once it's no longer needed.
 
 </div>
 
-## 🎲 Class activity: "Who's who in the data team?"
+## Class activity: Who's who in the data team?
 
 <div class="admonition activity" markdown="1">
-<p class="admonition-title">🎲 Class activity (15 minutes)</p>
+<p class="admonition-title">In class (15 minutes)</p>
 
-1. The instructor reads out tasks, one at a time. For each, students hold up a card with the role they think does it: **Engineer / Analyst / Scientist / ML Engineer / BI Developer**.
+1. I'll read out tasks one at a time. For each one, hold up a card with the role you think does it: Engineer, Analyst, Scientist, ML Engineer or BI Developer.
     - "Build a pipeline that copies yesterday's eSewa transactions into the warehouse every night."
     - "Make a monthly report of late loan repayments for the sahakari board."
     - "Predict which homestay guests will come back next year."
     - "Put the fraud model into the app so it checks every payment in real time."
     - "Design the Power BI dashboard the bank's branch managers open each morning."
-2. Second round: for each task, which **lifecycle stage** is it? And is it **IaaS, PaaS or SaaS** if done in the cloud?
-3. Discuss: which role sounds most interesting to you, and why?
+2. Second round: which lifecycle stage is each task? And if it were done in the cloud, would it be IaaS, PaaS or SaaS?
+3. Discuss which role sounds most interesting to you, and why.
 
 </div>
 
-## ⚠️ Common mistakes
+## Common mistakes
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Watch out</p>
+<p class="admonition-title">Watch out for</p>
 
-- Thinking analysis is the whole story. Most of the work is in **collecting, storing and cleaning**.
-- Mixing up **data analyst** (answers today's questions) and **data scientist** (builds predictions and experiments). They overlap, but the focus differs.
-- Thinking "the cloud" is a magic place. It is **someone else's computers** in a real building, with real costs and rules.
-- Forgetting the last lifecycle stage. **Keeping data forever** is a privacy and security risk.
+- Thinking analysis is the whole story. Most of the work is in collecting, storing and cleaning.
+- Mixing up the data analyst (answers today's questions) and the data scientist (builds predictions and experiments). The roles overlap, but the focus differs.
+- Picturing "the cloud" as somewhere abstract. It's someone else's computers in a real building, with real costs and rules.
+- Forgetting the last lifecycle stage. Keeping data forever is a privacy and security risk.
 
 </div>
 
-## ✅ Quick quiz
+## Check your understanding
 
 **1.** Put these lifecycle stages in order: *Visualise, Collect, Clean, Generate, Act, Store, Archive, Analyse.*
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 Generate → Collect → Store → Clean → Analyse → Visualise → Act → Archive/Delete.
 
@@ -507,7 +493,7 @@ Generate → Collect → Store → Clean → Analyse → Visualise → Act → A
 **2.** Is a JSON reply from a weather API structured, semi-structured or unstructured? And a voice note?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 JSON is **semi-structured** (labelled but flexible and nested). A voice note is **unstructured**.
 
@@ -516,7 +502,7 @@ JSON is **semi-structured** (labelled but flexible and nested). A voice note is 
 **3.** Google Colab: IaaS, PaaS or SaaS? Gmail?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 Colab is closest to **PaaS** (you bring code and data; Google provides the machine and the Python platform). Gmail is **SaaS** (the whole application is provided).
 
@@ -525,7 +511,7 @@ Colab is closest to **PaaS** (you bring code and data; Google provides the machi
 **4.** Name two dimensions of data quality and a pandas check for each.
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 For example: **completeness** → `df.isna().sum()`; **uniqueness** → `df.duplicated().sum()`; **consistency** → `df["city"].unique()`.
 
@@ -534,27 +520,27 @@ For example: **completeness** → `df.isna().sum()`; **uniqueness** → `df.dupl
 **5.** Who builds the "water pipes" of data in a company?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 The **data engineer**.
 
 </details>
 
-## 📝 Use it in your project
+## Using this in your project
 
-- [ ] In your report's introduction, describe your dataset's **lifecycle**: where it was generated, how it was collected, and where it is stored.
-- [ ] Say whether your data is **structured, semi-structured or unstructured**, and how you turned it into a table.
-- [ ] Include a short **data quality** check (missing values, duplicates, inconsistent spellings) before analysis.
-- [ ] Add a **privacy note**: what personal data exists, and how you protected or removed it.
-- [ ] Mention which **role(s)** your project work resembles and which **cloud tools** you used (Colab, Drive, Streamlit Cloud).
+- [ ] In your report's introduction, describe your dataset's lifecycle: where it was generated, how it was collected, and where it's stored.
+- [ ] Say whether your data is structured, semi-structured or unstructured, and how you turned it into a table.
+- [ ] Include a short data quality check (missing values, duplicates, inconsistent spellings) before the analysis.
+- [ ] Add a privacy note covering what personal data exists and how you protected or removed it.
+- [ ] Mention which role(s) your project work resembles and which cloud tools you used (Colab, Drive, Streamlit Cloud).
 
-## 📚 Go further
+## Further reading
 
 - [Google Cloud: What is cloud computing?](https://cloud.google.com/learn/what-is-cloud-computing) (a clear overview).
 - [BigQuery public datasets](https://cloud.google.com/bigquery/public-data): free data to practise SQL on in the cloud.
 - [Microsoft Learn: Introduction to data roles](https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/) (free module on data concepts and roles).
 
-## 🗣️ New words
+## Vocabulary
 
 | Word | Plain meaning |
 |---|---|

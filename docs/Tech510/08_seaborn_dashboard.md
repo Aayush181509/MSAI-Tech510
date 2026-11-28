@@ -1,29 +1,29 @@
-# Session 2.3 — Seaborn & Building a Dashboard
+# Session 2.3: Seaborn & Building a Dashboard
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aayush181509/MSAI-Tech510/blob/main/notebooks/08_seaborn_dashboard.ipynb)
 
-**Big idea:** Seaborn draws beautiful statistical charts in one line, straight from a tidy table. Put four of them together with a shared style and a clear title, and you have a dashboard a business owner can read over a cup of chiya.
+Seaborn draws good-looking statistical charts in one line, straight from a tidy table. Put four of them together with a shared style and a clear title and you have a dashboard a business owner can read over a cup of chiya.
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">🎯 Learning goals</p>
+<p class="admonition-title">Learning goals</p>
 
 By the end of this session you can:
 
-- Use Seaborn **axes-level** and **figure-level** functions for statistical visualisation.
-- Apply **tidy-data** principles (long vs wide tables, `melt`), **themes** and **colour-blind-friendly palettes**.
-- Assemble a small **multi-chart dashboard** with a consistent style, a main title and a caption.
+- Use Seaborn axes-level and figure-level functions for statistical visualisation.
+- Apply **tidy data** principles (long vs wide tables, `melt`), themes and colour-blind-friendly palettes.
+- Assemble a small multi-chart **dashboard** with a consistent style, a main title and a caption.
 
 </div>
 
-🧭 **Where we are:** Last session (2.2) you built charts by hand with Matplotlib. Today Seaborn does much of the hard work for you, and we finish by building a 2×2 dashboard. Next session (2.4) you present your mid-project progress.
+Last session (2.2) you built charts by hand with Matplotlib. Today Seaborn does much of that work for you, and we finish by building a 2×2 dashboard. Next session (2.4) you present your mid-project progress.
 
-## ▶️ Setup
+## Setup
 
 Run the cell below first (click it and press **Shift + Enter**).
 
 
 ```python
-# ▶️ SETUP — just run this cell (Shift + Enter). No need to understand it yet.
+# Setup: run this cell first (Shift + Enter). You don't need to understand it yet.
 import os
 import numpy as np
 import pandas as pd
@@ -35,13 +35,13 @@ def load_data(name):
     local_path = os.path.join("..", "data", name)
     return pd.read_csv(local_path if os.path.exists(local_path) else DATA_URL + name)
 
-# Charting toolboxes: Matplotlib (the engine) and Seaborn (the tailor), nicknamed sns
+# Charting libraries: Matplotlib (the engine) and Seaborn (the tailor), nicknamed sns
 import matplotlib.pyplot as plt
 import seaborn as sns
-print("Ready! Seaborn version:", sns.__version__)
+print("Ready. Seaborn version:", sns.__version__)
 ```
 
-    Ready! Seaborn version: 0.13.2
+    Ready. Seaborn version: 0.13.2
 
 
 
@@ -171,11 +171,11 @@ momo["date"] = pd.to_datetime(momo["date"])
 ## 1. What is Seaborn?
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: Matplotlib with a good tailor</p>
+<p class="admonition-title">Think of it this way: Matplotlib with a good tailor</p>
 
-Matplotlib is like buying **plain cloth** at Asan bazaar. You can make anything, but you must measure, cut and stitch every piece yourself.
+Matplotlib is like buying plain cloth at Asan bazaar. You can make anything, but you measure, cut and stitch every piece yourself.
 
-Seaborn is like taking that cloth to a **good tailor** in New Road. You say "a daura suruwal, please", and it comes back well-fitted, with matching colours and neat stitching. Under the hood it is still the same cloth (Matplotlib), so you can always make small alterations with the usual `ax.set_title(...)`.
+Seaborn is like taking that cloth to a good tailor in New Road. You ask for a daura suruwal and it comes back well fitted, with matching colours and neat stitching. Underneath it's still the same cloth (Matplotlib), so you can always make small alterations with the usual `ax.set_title(...)`.
 
 </div>
 
@@ -185,8 +185,7 @@ Seaborn is like taking that cloth to a **good tailor** in New Road. You say "a d
 sns.set_theme(style="whitegrid", palette="colorblind", font_scale=1.0)
 ```
 
-- `style="whitegrid"`: a white background with light grid lines. Other options: `"white"`, `"ticks"`, `"darkgrid"`.
-- `palette="colorblind"`: colours that people with colour blindness (about 1 in 12 men) can still tell apart.
+`style="whitegrid"` gives a white background with light grid lines (other options are `"white"`, `"ticks"` and `"darkgrid"`). `palette="colorblind"` picks colours that people with colour blindness, about 1 in 12 men, can still tell apart.
 
 
 ```python
@@ -202,25 +201,18 @@ plt.show()
     
 
 
-**Takeaway:** these ten colours stay distinguishable even for colour-blind viewers, so we use them for every chart in this session.
+These ten colours stay distinguishable even for colour-blind viewers, so we use them for every chart in this session.
 
 ## 2. Tidy (long) vs wide data
 
-Seaborn loves **tidy** data. A table is tidy when:
-
-1. Each **row** is one observation (one booking, one day of sales).
-2. Each **column** is one variable (date, momo type, plates).
-3. Each **cell** holds one value.
+Seaborn works best with **tidy** data. A table is tidy when each row is one observation (one booking, one day of sales), each column is one variable (date, momo type, plates) and each cell holds a single value.
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: two ways to write a khata</p>
+<p class="admonition-title">Think of it this way: two ways to write a khata</p>
 
-A momo shop owner can write sales in two ways:
+A momo shop owner can record sales in two ways. The **wide** way has one row per day and one column per momo type (`Buff`, `Chicken`, `Veg`, `Jhol`). It's easy for people to read, like an Excel report. The **long** (tidy) way has one row per day and momo type, with a single `plates` column. It's longer, but every row is one fact, and that's what Seaborn wants.
 
-- **Wide:** one row per day, one column per momo type (`Buff`, `Chicken`, `Veg`, `Jhol`). Nice for humans to read, like an Excel report.
-- **Long (tidy):** one row per day **and** momo type, with a single `plates` column. Longer, but every row is one fact. This is what Seaborn wants.
-
-`melt` converts wide → long, like "melting" the wide columns down into rows.
+`melt` converts wide to long, melting the wide columns down into rows.
 
 </div>
 
@@ -372,7 +364,7 @@ long.head(6)
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
 The wide table has 12 rows and 4 momo columns. How many rows will the long table have?
 
@@ -388,7 +380,7 @@ print("Long shape:", long.shape)
     Long shape: (48, 3)
 
 
-12 months × 4 momo types = **48 rows**. Now one line of Seaborn can draw all four momo types, coloured automatically, using `hue`:
+12 months × 4 momo types = 48 rows. Now one line of Seaborn can draw all four momo types, coloured automatically, using `hue`:
 
 
 ```python
@@ -407,11 +399,11 @@ plt.show()
     
 
 
-**Takeaway:** Buff is the top seller every month, while Jhol rises and falls the most, from high in winter to low in summer.
+Buff is the top seller every month. Jhol rises and falls the most, high in winter and low in summer.
 
 ## 3. Axes-level vs figure-level functions
 
-Seaborn has two families of functions. This sounds technical, but the idea is simple.
+Seaborn has two families of functions. The names sound technical, but the idea is simple.
 
 | | Axes-level | Figure-level |
 |---|---|---|
@@ -421,11 +413,11 @@ Seaborn has two families of functions. This sounds technical, but the idea is si
 | Use it for | **Dashboards** (you control the layout) | Quick comparisons split into panels with `col=` |
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 The family pairs</p>
+<p class="admonition-title">How the functions pair up</p>
 
-- `displot` (figure) ↔ `histplot`, `kdeplot` (axes): **distributions**
-- `catplot` (figure) ↔ `boxplot`, `violinplot`, `barplot`, `countplot` (axes): **categories**
-- `relplot` (figure) ↔ `scatterplot`, `lineplot` (axes): **relationships**
+- `displot` (figure) ↔ `histplot`, `kdeplot` (axes): distributions
+- `catplot` (figure) ↔ `boxplot`, `violinplot`, `barplot`, `countplot` (axes): categories
+- `relplot` (figure) ↔ `scatterplot`, `lineplot` (axes): relationships
 
 </div>
 
@@ -447,9 +439,9 @@ plt.show()
     
 
 
-**Takeaway:** the bills are right-skewed. The smooth **KDE** line (Kernel Density Estimate, a "smoothed histogram") shows the overall shape without the jagged bars.
+The bills are right-skewed. The smooth **KDE** line (kernel density estimate, essentially a smoothed histogram) shows the overall shape without the jagged bars.
 
-Now the **figure-level** cousin, `displot`, which can split the chart into panels with `col=`:
+Its figure-level cousin, `displot`, can split the chart into panels with `col=`:
 
 
 ```python
@@ -466,7 +458,7 @@ plt.show()
     
 
 
-**Takeaway:** the three room types barely overlap in price: Standard is cheapest, Family Cottage most expensive.
+The three room types barely overlap in price. Standard is cheapest and Family Cottage most expensive.
 
 ## 5. Categories: boxplot, violinplot, countplot, barplot
 
@@ -488,9 +480,9 @@ plt.show()
     
 
 
-**Takeaway:** the median Family Cottage price is above NPR 6,000, about twice the Standard room's median.
+The median Family Cottage price is above NPR 6,000, about twice the Standard room's median.
 
-A **violin plot** is a boxplot that also shows the **shape** of the data. The wider the violin, the more bookings sit at that value, a bit like a dhaka topi that bulges where the head is widest.
+A **violin plot** is a boxplot that also shows the shape of the data. The wider the violin at some value, the more bookings sit there.
 
 
 ```python
@@ -508,11 +500,11 @@ plt.show()
     
 
 
-**Takeaway:** all three violins are centred around 4.2 stars, so room type does not change how happy guests are.
+All three violins are centred around 4.2 stars, so room type doesn't change how happy guests are.
 
 ### Countplot
 
-`countplot` counts rows for you, so there is no need for `value_counts()` first.
+`countplot` counts the rows for you, so you don't need `value_counts()` first.
 
 
 ```python
@@ -532,11 +524,11 @@ plt.show()
     
 
 
-**Takeaway:** compare this with Session 2.2, where we needed `value_counts()`, `sort_values()` and `barh`. Seaborn does it in one line.
+Compare this with Session 2.2, where we needed `value_counts()`, `sort_values()` and `barh`. Seaborn does it in one line.
 
 ### Barplot with hue
 
-`barplot` shows the **average** of a number for each group. The thin black line on each bar is the **confidence interval**: roughly, "the true average is probably somewhere in this range". A long line means we are less sure.
+`barplot` shows the average of a number for each group. The thin black line on each bar is the **confidence interval**: roughly, the range where the true average probably lies. A long line means we're less sure.
 
 
 ```python
@@ -558,20 +550,20 @@ plt.show()
     
 
 
-**Takeaway:** for every room type, monsoon prices are the lowest and Dashain-Tihar prices the highest.
+For every room type, monsoon prices are the lowest and Dashain-Tihar prices the highest.
 
-### ✍️ Your turn
+### Exercise
 
 Make a `boxplot` of `nights` (y) by `is_weekend` (x). Do weekend (Friday/Saturday) arrivals stay longer? Add a title and labels.
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 fig, ax = plt.subplots(figsize=(9, 5))
@@ -605,7 +597,7 @@ plt.show()
     
 
 
-**Takeaway:** groups of 3 or more appear in the Family Cottage colour at the top, which explains why `guests` and price are correlated.
+Groups of 3 or more show up in the Family Cottage colour at the top, which explains why `guests` and price are correlated.
 
 
 ```python
@@ -624,11 +616,11 @@ plt.show()
     
 
 
-**Takeaway:** the pattern is the same in all four panels, so guest origin does not change how the bill grows with nights.
+The pattern is the same in all four panels, so guest origin doesn't change how the bill grows with nights.
 
 ## 7. Heatmap: reading a correlation table in colour
 
-In Session 2.1, the correlation table was a wall of numbers. A **heatmap** paints each number as a colour, like a weather map of Nepal where hot districts are red and cold ones blue.
+In Session 2.1 the correlation table was a wall of numbers. A **heatmap** paints each number as a colour, much like a weather map of Nepal with hot districts in red and cold ones in blue.
 
 
 ```python
@@ -648,21 +640,19 @@ plt.show()
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 How to read a correlation heatmap</p>
+<p class="admonition-title">How to read a correlation heatmap</p>
 
-1. Each square is the correlation between its **row** and its **column** (from −1 to +1).
-2. **Deep red** = strong positive (they rise together). **Deep blue** = strong negative. **Pale** = little or no link.
-3. The diagonal is always 1.00 (every column matches itself perfectly). Ignore it.
-4. The top-right half is a mirror of the bottom-left half, so you only need to read one half.
-5. `annot=True` writes the number in each square, so nobody has to guess the colour.
+Each square is the correlation between its row and its column, from −1 to +1. Deep red means a strong positive link (they rise together), deep blue a strong negative one, and pale colours little or no link.
+
+The diagonal is always 1.00 because every column matches itself, so ignore it. The top-right half mirrors the bottom-left, so you only need to read one half. With `annot=True` the number is written in each square, so nobody has to guess from the colour.
 
 </div>
 
-**Takeaway:** `nights` and `total_bill_npr` (0.77) and `guests` and price (0.63) are the strongest links; `rating` is pale everywhere, so none of these numbers explains guest happiness.
+The strongest links are `nights` with `total_bill_npr` (0.77) and `guests` with price (0.63). `rating` is pale everywhere, so none of these numbers explains guest happiness.
 
 ## 8. Pairplot: every relationship at once
 
-A **pairplot** draws a scatter plot for every pair of number columns, plus a distribution on the diagonal. It is a quick "family photo" of the whole dataset.
+A **pairplot** draws a scatter plot for every pair of number columns, with a distribution on the diagonal. It's a quick overview of the whole dataset.
 
 
 ```python
@@ -678,27 +668,25 @@ plt.show()
     
 
 
-**Takeaway:** the room-type colours separate cleanly in the `guests` vs price panels, but mix completely along `nights`. Room type tells you about price and group size, not about length of stay.
+The room-type colours separate cleanly in the `guests` vs price panels but mix completely along `nights`. Room type tells you about price and group size, not about length of stay.
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Keep pairplots small</p>
+<p class="admonition-title">Keep pairplots small</p>
 
-A pairplot with 10 columns draws 100 charts and becomes slow and unreadable. Pick 3–4 columns that matter.
+A pairplot with 10 columns draws 100 charts and becomes slow and unreadable. Pick the 3–4 columns that matter.
 
 </div>
 
 ## 9. Building a 2×2 dashboard
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the microbus dashboard</p>
+<p class="admonition-title">Think of it this way: the microbus dashboard</p>
 
-A microbus driver on the Thankot road does not read a 50-page report while driving. He glances at a **dashboard**: speed, fuel, temperature, warning lights. Four small gauges, one look, instant decision.
-
-A data dashboard does the same for a business owner: **a few charts, one consistent style, one big title, one caption**.
+A microbus driver on the Thankot road doesn't read a 50-page report while driving. He glances at the dashboard: speed, fuel, temperature, warning lights. A data dashboard does the same job for a business owner, with a few charts, one consistent style, one big title and a caption.
 
 </div>
 
-Our dashboard recreates **2 Matplotlib charts from Session 2.2** in Seaborn (the momo trend line and bookings by channel) and adds **2 statistical plots** (a boxplot and a correlation heatmap).
+Our dashboard redraws two Matplotlib charts from Session 2.2 in Seaborn (the momo trend line and bookings by channel) and adds two statistical plots (a boxplot and a correlation heatmap).
 
 
 ```python
@@ -801,32 +789,32 @@ plt.show()
     
 
 
-**Takeaway:** in one glance the owner sees the busy season, the key marketing channel, the weak season for prices, and that ratings are not explained by price or stay length.
+At a glance the owner sees the busy season, the main marketing channel and the weak season for prices, and also that ratings aren't explained by price or length of stay.
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Dashboard design checklist</p>
+<p class="admonition-title">Dashboard design checklist</p>
 
-- **One theme** (`set_theme`) and **one palette** for all panels.
-- **Number the panels** and give each a title that states its finding.
-- A big **suptitle** saying what the dashboard is about, and a **caption** with the main message and the data source.
-- **Left-to-right, top-to-bottom story:** put the most important chart top-left.
+- One theme (`set_theme`) and one palette for all panels.
+- Number the panels and give each a title that states its finding.
+- A big suptitle saying what the dashboard is about, and a caption with the main message and the data source.
+- Readers go left to right, top to bottom, so put the most important chart top-left.
 - Save it with `fig.savefig("dashboard.png", dpi=200, bbox_inches="tight")`.
 
 </div>
 
-### ✍️ Your turn
+### Exercise
 
-Replace panel 4 with a `violinplot` of `rating` by `guest_origin`. Does the dashboard story change?
+Replace panel 4 with a `violinplot` of `rating` by `guest_origin`. Does the dashboard's story change?
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 # Hint: copy the dashboard cell and change only the Panel 4 lines
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 sns.violinplot(data=stays, x="guest_origin", y="rating", hue="guest_origin", legend=False, ax=axes[1, 1])
@@ -836,76 +824,76 @@ axes[1, 1].set_ylabel("Rating (stars)")
 axes[1, 1].tick_params(axis="x", rotation=15)
 ```
 
-The story stays the same: guest satisfaction is similar everywhere, so the dashboard's message is about season and channel, not rating.
+The story stays the same. Guest satisfaction is similar everywhere, so the dashboard's message is about season and channel, not rating.
 
 </details>
 
-## 🎲 Class activity: "Dashboard gallery walk"
+## Class activity: Dashboard gallery walk
 
 <div class="admonition activity" markdown="1">
-<p class="admonition-title">🎲 Class activity (20 minutes)</p>
+<p class="admonition-title">In class (20 minutes)</p>
 
-1. In teams of 3, sketch a 2×2 dashboard **on paper** (A3 or chart paper) for one audience: the homestay owner, the Chitlang tourism committee, or a Facebook marketing agency.
-2. For each panel write: the question, the chart type and the title that states the finding.
-3. Stick the posters on the wall. Everyone walks around with 3 sticky dots and votes for the **clearest** dashboard (not the prettiest).
-4. The winning team explains its design choices in 1 minute. Then build it in Seaborn as homework.
+1. In teams of 3, sketch a 2×2 dashboard on paper (A3 or chart paper) for one audience: the homestay owner, the Chitlang tourism committee, or a Facebook marketing agency.
+2. For each panel, write the question, the chart type and a title that states the finding.
+3. Stick the posters on the wall. Everyone walks around with 3 sticky dots and votes for the clearest dashboard, not the prettiest.
+4. The team with the most votes explains its design choices in one minute. Build yours in Seaborn as homework.
 
 </div>
 
-## ⚠️ Common mistakes
+## Common mistakes
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Watch out</p>
+<p class="admonition-title">Watch out for</p>
 
-- **Passing a figure-level function into a dashboard.** `displot`, `catplot` and `relplot` make their **own** figure and ignore `ax=`. In a dashboard use axes-level functions (`histplot`, `boxplot`, ...).
-- **Forgetting `ax=axes[r, c]`.** Without it, every chart lands on the last panel.
-- **Wide data with `hue`.** If Seaborn complains it cannot find a column, you probably need `melt` first.
-- **Red-green palettes.** Use `"colorblind"` or `"viridis"` so everyone can read your chart.
-- **Heatmaps without `annot=True`.** Readers cannot guess numbers from colour alone.
+- Using a figure-level function inside a dashboard. `displot`, `catplot` and `relplot` make their own figure and ignore `ax=`. In a dashboard, use axes-level functions (`histplot`, `boxplot` and so on).
+- Forgetting `ax=axes[r, c]`. Without it, every chart lands on the last panel.
+- Using wide data with `hue`. If Seaborn complains it can't find a column, you probably need `melt` first.
+- Red-green palettes. Use `"colorblind"` or `"viridis"` so everyone can read your chart.
+- Heatmaps without `annot=True`. Readers can't guess numbers from colour alone.
 
 </div>
 
-## ✅ Quick quiz
+## Check your understanding
 
 **1.** What is the difference between `histplot` and `displot`?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-`histplot` is **axes-level**: it draws on one `ax`, so it fits in a dashboard. `displot` is **figure-level**: it creates its own figure and can split into panels with `col=`.
+`histplot` is axes-level: it draws on one `ax`, so it fits in a dashboard. `displot` is figure-level: it creates its own figure and can split into panels with `col=`.
 
 </details>
 
 **2.** A table has columns `date, Buff, Chicken, Veg, Jhol`. Is it tidy? What would you do?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-No, it is **wide**. Use `melt(id_vars="date", var_name="momo_type", value_name="plates")` to make it long (tidy).
+No, it's wide. Use `melt(id_vars="date", var_name="momo_type", value_name="plates")` to make it long (tidy).
 
 </details>
 
 **3.** In a heatmap a square shows −0.70 in deep blue. What does it mean?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-A **strong negative** relationship: when one goes up, the other tends to go down (like temperature and jhol momo sales).
+A strong negative relationship: when one goes up, the other tends to go down (like temperature and jhol momo sales).
 
 </details>
 
-**4.** Name two things that make a dashboard "consistent".
+**4.** Name two things that make a dashboard consistent.
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-Any two of: one theme, one palette, the same fonts, numbered panels with finding-style titles, a shared suptitle and caption, the same units style.
+Any two of: one theme, one palette, the same fonts, numbered panels with finding-style titles, a shared suptitle and caption, the same style for units.
 
 </details>
 
-## 📝 Assignment connection: Seaborn Dashboard Visualization (5%)
+## Linking to the assignment: Seaborn Dashboard Visualization (5%)
 
-**Recreate 2** of your Matplotlib visualisations in Seaborn and add **2 statistical plots** (heatmap, boxplot, histogram or violin), all integrated into **one consistent dashboard**. Submit the notebook plus a **1–2 page APA report**. Use this checklist, which follows the rubric:
+Recreate 2 of your Matplotlib visualisations in Seaborn and add 2 statistical plots (heatmap, boxplot, histogram or violin), all in one consistent dashboard. Submit the notebook plus a 1–2 page APA report. The checklist below follows the rubric:
 
 - [ ] **Recreation:** 2 charts from your Matplotlib assignment redrawn with Seaborn (show the old and new versions side by side). *(15%)*
 - [ ] **Statistical plots:** 2 of heatmap / boxplot / histogram / violin, correctly read and explained. *(15%)*
@@ -915,14 +903,14 @@ Any two of: one theme, one palette, the same fonts, numbered panels with finding
 - [ ] **APA report:** figure numbers, titles, notes and references. *(10%)*
 - [ ] **Teamwork:** who did what, written in the report. *(10%)*
 
-## 📚 Go further
+## Further reading
 
-- Course Reader: **Module 05 – Seaborn** (pp. 142–180).
+- Course Reader: Module 05, Seaborn (pp. 142–180).
 - [Seaborn official tutorial](https://seaborn.pydata.org/tutorial.html), especially "Overview of seaborn plotting functions".
-- [Seaborn example gallery](https://seaborn.pydata.org/examples/index.html): find a chart you like and copy its code.
+- [Seaborn example gallery](https://seaborn.pydata.org/examples/index.html): find a chart you like and adapt its code.
 - [Tidy data in Pandas (melt and pivot)](https://pandas.pydata.org/docs/user_guide/reshaping.html).
 
-## 🗣️ New words
+## Vocabulary
 
 | Word | Plain meaning |
 |---|---|

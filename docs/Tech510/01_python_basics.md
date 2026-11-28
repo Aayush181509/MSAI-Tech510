@@ -1,29 +1,29 @@
-# Session 1.1 — Introduction to Python & Basic Programming
+# Session 1.1: Introduction to Python & Basic Programming
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aayush181509/MSAI-Tech510/blob/main/notebooks/01_python_basics.ipynb)
 
-**Big idea:** A computer program is just a very patient helper that follows your instructions exactly. Today you learn to give it simple instructions in Python: remember things, do maths, make decisions and repeat work.
+A computer program is a very patient helper that does exactly what you tell it. Today you'll learn to give it simple instructions in Python: remember things, do maths, make decisions and repeat work.
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">🎯 Learning goals</p>
+<p class="admonition-title">Learning goals</p>
 
 By the end of this session you can:
 
-- **Tell apart** AI, Machine Learning, Data Science and Data Analytics, and describe the analyst's role in business, finance, healthcare and education.
-- **Write basic Python programs** using variables, data types, operators, conditionals (`if`) and loops.
-- **Create a simple decision-making program**, such as a bill calculator or a loan eligibility checker.
+- tell apart AI, Machine Learning, Data Science and Data Analytics, and describe the analyst's role in business, finance, healthcare and education;
+- write basic Python programs using variables, data types, operators, conditionals (`if`) and loops;
+- build a simple decision-making program, such as a bill calculator or a loan eligibility checker.
 
 </div>
 
-🧭 **Where we are:** This is the very first session of the course, so no experience is needed. Next session we use Python's two most famous data toolboxes, NumPy and Pandas, to work with whole tables of data.
+This is the first session of the course, so you don't need any experience. Next time we'll use NumPy and Pandas, Python's two best-known data toolboxes, to work with whole tables of data.
 
-## ▶️ Setup
+## Setup
 
-Today we don't need any datasets or toolboxes. Click the code cell below and press **Shift + Enter** to check that Python is working. (Section 2 explains Colab in more detail.)
+We don't need any datasets or toolboxes today. Click the code cell below and press **Shift + Enter** to check that Python is working. (Section 2 explains Colab in more detail.)
 
 
 ```python
-# ▶️ SETUP — just run this cell (Shift + Enter).
+# Setup: run this cell first (Shift + Enter). You don't need to understand it yet.
 import sys
 print("Python is ready! Version:", sys.version.split()[0])
 ```
@@ -33,70 +33,64 @@ print("Python is ready! Version:", sys.version.split()[0])
 
 ## 1. AI, ML, Data Science and Data Analytics: what is the difference?
 
-People use these four words as if they mean the same thing. They don't, but they are related, like boxes inside boxes.
+People use these four terms as if they mean the same thing. They don't, but they are related, a bit like boxes inside boxes.
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the nested circles</p>
+<p class="admonition-title">Think of it this way: nested circles</p>
 
-Think of Nepal's government structure: **Nepal** contains **provinces**, a province contains **districts**, and a district contains **municipalities**. Each one sits inside a bigger one.
+Nepal contains provinces, a province contains districts, and a district contains municipalities. The four terms nest in a similar way.
 
-- **Artificial Intelligence (AI)** is the biggest circle: any computer system that does something we would call "smart" (understanding speech, playing chess, recognising faces).
-- **Machine Learning (ML)** sits inside AI: computers that **learn patterns from examples** instead of being told every rule.
-- **Data Science (DS)** overlaps with ML: the whole craft of collecting, cleaning, analysing and modelling data, often using ML.
-- **Data Analytics (DA)** sits inside Data Science: looking at data to **answer business questions** and explain what happened and why. This is where this course starts.
+**Artificial Intelligence (AI)** is the biggest circle: any computer system that does something we'd call "smart", such as understanding speech, playing chess or recognising faces. **Machine Learning (ML)** sits inside AI. These are systems that learn patterns from examples instead of being told every rule. **Data Science (DS)** overlaps with ML and covers the whole craft of collecting, cleaning, analysing and modelling data, often using ML. **Data Analytics (DA)** sits inside Data Science: looking at data to answer business questions and explain what happened and why. That's where this course starts.
 
 </div>
 
 | Term | Simple question it answers | Nepal example |
 |---|---|---|
 | **AI** | "Can the computer act smart?" | A chatbot on a bank's website that answers in Nepali |
-| **Machine Learning** | "Can the computer learn from past examples?" | **eSewa fraud alerts**: the system learns what normal payments look like and flags strange ones |
-| **Data Science** | "Can we build a data product?" | **Daraz recommendations**: "people who bought this also bought..." |
-| **Data Analytics** | "What happened, and why?" | **NRB reports** on remittance trends; a **hospital** counting patients per ward per month to plan staff |
+| **Machine Learning** | "Can the computer learn from past examples?" | eSewa fraud alerts: the system learns what normal payments look like and flags strange ones |
+| **Data Science** | "Can we build a data product?" | Daraz recommendations: "people who bought this also bought..." |
+| **Data Analytics** | "What happened, and why?" | NRB reports on remittance trends; a hospital counting patients per ward per month to plan staff |
 
 ### The analyst's role in different fields
 
-A **data analyst** is like a detective with a spreadsheet. They turn raw records into clear answers for decision makers.
+A **data analyst** turns raw records into clear answers for the people who make decisions. Some typical questions:
 
-- **Business:** Which momo flavour sells best in winter? Should the shop open on Saturdays?
-- **Finance:** Which sahakari members are paying their loans late? How much did digital wallet payments grow this year?
-- **Healthcare:** Which months have the most dengue cases? Are hospital records complete?
-- **Education:** Do students who attend more classes get better SEE results?
+- Business: which momo flavour sells best in winter? Should the shop open on Saturdays?
+- Finance: which sahakari members are paying their loans late? How much did digital wallet payments grow this year?
+- Healthcare: which months have the most dengue cases? Are the hospital records complete?
+- Education: do students who attend more classes get better SEE results?
 
 ### The data lifecycle in one paragraph
 
-Every analytics project follows roughly the same journey. First you **ask a question** (for example, "Why are weekday homestay bookings low?"). Then you **collect data** (booking records, surveys), **clean it** (fix spelling, remove duplicates), **explore and analyse it** (totals, averages, charts), **share the story** with the people who need it, and finally **act** on it. Then new questions appear, and the cycle starts again. In this course you will practise every step of that cycle.
+Most analytics projects follow roughly the same path. You start with a question ("Why are weekday homestay bookings low?"). Then you collect data (booking records, surveys), clean it (fix spelling, remove duplicates), explore and analyse it (totals, averages, charts), share what you found with the people who need it, and finally act on it. New questions usually come up at that point, and the cycle starts again. You'll practise every step of it in this course.
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Think about it</p>
+<p class="admonition-title">Think about it</p>
 
-When Khalti sends you a notification saying "Unusual login detected", is that AI, Machine Learning, Data Analytics, or more than one? (Answer: it is ML, which is part of AI. An analyst might later count how many such alerts happened each month.)
+When Khalti sends you a notification saying "Unusual login detected", is that AI, Machine Learning, Data Analytics, or more than one? (Answer: it's ML, which is part of AI. An analyst might later count how many such alerts happened each month.)
 
 </div>
 
 ## 2. How to use Google Colab
 
-**Google Colab** is a free website where you can write and run Python in your browser. Nothing to install, and it works on any laptop.
+**Google Colab** is a free website where you write and run Python in your browser. There's nothing to install, and it works on any laptop.
 
-A notebook is made of **cells**:
-
-- **Text cells** (like this one) hold explanations.
-- **Code cells** hold Python. Click inside one and press **Shift + Enter** to run it. The result appears just below.
+A notebook is made of **cells**. Text cells, like this one, hold explanations. Code cells hold Python: click inside one and press **Shift + Enter** to run it, and the result appears just below.
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Colab survival kit</p>
+<p class="admonition-title">Using Colab</p>
 
-- **Run a cell:** click it and press **Shift + Enter** (or the ▶️ button on its left).
-- **Run everything:** menu **Runtime → Run all**.
-- **Something feels stuck or broken?** Menu **Runtime → Restart session**, then run the cells again from the top.
-- **Save your own copy:** menu **File → Save a copy in Drive**. Otherwise your changes may be lost.
-- Cells remember things **in the order you ran them**, not the order on the page. When in doubt, run from the top.
+- Run a cell: click it and press **Shift + Enter** (or the play button on its left).
+- Run everything: menu **Runtime → Run all**.
+- If something seems stuck or broken, use **Runtime → Restart session**, then run the cells again from the top.
+- Save your own copy with **File → Save a copy in Drive**, otherwise your changes may be lost.
+- Cells remember things in the order you ran them, not the order on the page. When in doubt, run from the top.
 
 </div>
 
 ## 3. Your first instruction: `print()`
 
-`print()` tells Python to **show something on the screen**. Text goes inside quotation marks.
+`print()` tells Python to show something on the screen. Text goes inside quotation marks.
 
 
 ```python
@@ -118,7 +112,7 @@ print(250 + 180)
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
 What is the difference between `print("5 + 3")` and `print(5 + 3)`? Guess, then run.
 
@@ -134,14 +128,14 @@ print(5 + 3)     # no quotes = maths, Python calculates it
     8
 
 
-The `#` sign starts a **comment**: a note for humans. Python ignores everything after `#` on that line.
+The `#` sign starts a **comment**, a note for humans. Python ignores everything after `#` on that line.
 
 ## 4. Variables: labelled dabbas
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy</p>
+<p class="admonition-title">Think of it this way</p>
 
-In every Nepali kitchen there are steel **dabbas** (containers) with labels: "chini", "chiya patti", "dal". You put something inside, and later you find it again by reading the label.
+Most Nepali kitchens have steel dabbas with labels: "chini", "chiya patti", "dal". You put something inside, and later you find it again by reading the label.
 
 A **variable** is a labelled dabba in the computer's memory. `sugar_kg = 5` means: *take a dabba, write `sugar_kg` on it, and put 5 inside.*
 
@@ -161,7 +155,7 @@ print(plates_sold * price_per_plate)
     18000
 
 
-You can **change** what is inside a dabba. The newest value replaces the old one.
+You can change what's inside a dabba. The newest value replaces the old one.
 
 
 ```python
@@ -174,11 +168,9 @@ print(plates_sold)
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Naming rules</p>
+<p class="admonition-title">Naming rules</p>
 
-- Use lowercase words joined by underscores: `monthly_income`, `bill_amount`.
-- No spaces, and don't start with a number: `2nd_bill` ❌, `bill_2` ✅.
-- Choose names that explain themselves: `x = 120` is unclear, `plates_sold = 120` is clear.
+Use lowercase words joined by underscores, like `monthly_income` or `bill_amount`. Names can't contain spaces or start with a number, so `bill_2` works but `2nd_bill` doesn't. And pick names that explain themselves: `x = 120` tells the reader nothing, while `plates_sold = 120` is clear.
 
 </div>
 
@@ -205,7 +197,7 @@ print(type(guests), type(room_rate), type(homestay), type(breakfast_included))
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
 What will `"10" + "5"` give? And `10 + 5`?
 
@@ -221,7 +213,7 @@ print(10 + 5)       # number + number = added
     15
 
 
-Mixing text and numbers gives an error. Errors are normal, so let's see one on purpose and read it calmly:
+Mixing text and numbers gives an error. Errors are a normal part of programming, so here's one on purpose. Read the message slowly; it usually tells you what went wrong.
 
 
 ```python
@@ -229,11 +221,11 @@ try:
     total = "Bill: " + 500       # text + number
 except TypeError as error:
     print("TypeError:", error)
-    print("👉 Fix: turn the number into text with str(500), or use an f-string (see below)")
+    print("Fix: turn the number into text with str(500), or use an f-string (see below)")
 ```
 
     TypeError: can only concatenate str (not "int") to str
-    👉 Fix: turn the number into text with str(500), or use an f-string (see below)
+    Fix: turn the number into text with str(500), or use an f-string (see below)
 
 
 Converting between types:
@@ -291,7 +283,7 @@ print("Interest earned:", interest, "NPR")
     Interest earned: 8000.0 NPR
 
 
-### f-strings: neat sentences with numbers inside
+### f-strings: sentences with numbers inside
 
 Put an `f` before the quotes and write variables inside `{ }`. Python fills them in.
 
@@ -307,19 +299,19 @@ print(f"Rounded: NPR {balance:,.0f}")   # :,.0f = comma separators, no decimals
     Rounded: NPR 12,451
 
 
-### ✍️ Your turn
+### Exercise
 
-A chiya stall sells **85 cups** today at **NPR 25** each. Milk and sugar cost **NPR 900**. Store these in variables and print an f-string like `Profit today: NPR 1225`.
+A chiya stall sells 85 cups today at NPR 25 each. Milk and sugar cost NPR 900. Store these in variables and print an f-string like `Profit today: NPR 1225`.
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 cups = 85
@@ -337,7 +329,7 @@ A comparison always gives a `bool`: `True` or `False`.
 
 | Operator | Meaning |
 |---|---|
-| `==` | equal to (two equals signs!) |
+| `==` | equal to (two equals signs) |
 | `!=` | not equal to |
 | `>` / `<` | greater / less than |
 | `>=` / `<=` | greater or equal / less or equal |
@@ -355,7 +347,7 @@ print("Khalti" != "eSewa")
     True
 
 
-You can combine questions with `and`, `or`, `not`:
+You can combine questions with `and`, `or` and `not`:
 
 
 ```python
@@ -371,12 +363,7 @@ print(age < 18 or has_citizenship)     # at least one must be True
 
 ## 8. Making decisions: `if`, `elif`, `else`
 
-<div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy</p>
-
-A microbus conductor decides the fare: *"If you are a student, pay less. Else if you are a senior citizen, pay even less. Otherwise, pay the full fare."* Python's `if / elif / else` works exactly like that conductor.
-
-</div>
+A microbus conductor decides your fare roughly like this: if you're a student, pay less; else if you're a senior citizen, pay even less; otherwise, pay the full fare. Python's `if / elif / else` follows the same logic.
 
 
 ```python
@@ -396,16 +383,16 @@ print(f"Fare: NPR {fare}")
 
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Two important rules</p>
+<p class="admonition-title">Two rules to remember</p>
 
-1. Every `if`, `elif` and `else` line ends with a **colon** `:`.
+1. Every `if`, `elif` and `else` line ends with a colon `:`.
 2. The lines "inside" must be **indented** (pushed right by 4 spaces). Indentation is how Python knows which lines belong to the decision.
 
 </div>
 
 ### A decision program: electricity bill slabs
 
-NEA charges a different rate depending on how many units (kWh) you use. The rates below are **simplified for teaching**, not the official tariff.
+NEA charges a different rate depending on how many units (kWh) you use. The rates below are simplified for teaching; they aren't the official tariff.
 
 | Units used | Rate per unit |
 |---|---|
@@ -415,9 +402,9 @@ NEA charges a different rate depending on how many units (kWh) you use. The rate
 | above 150 | NPR 11 |
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
-A house used **75 units**. Which slab will the program choose? What will the bill be? (Simple version: the whole bill uses one rate.)
+A house used 75 units. Which slab will the program choose, and what will the bill be? (In this simple version the whole bill uses one rate.)
 
 </div>
 
@@ -441,9 +428,9 @@ print(f"Units: {units} | Rate: NPR {rate}/unit | Bill: NPR {bill}")
     Units: 75 | Rate: NPR 9/unit | Bill: NPR 675
 
 
-Python checks the conditions **from top to bottom** and stops at the first one that is `True`. That is why `units <= 50` does not also need `units > 20`.
+Python checks the conditions from top to bottom and stops at the first one that is `True`. That's why `units <= 50` doesn't also need `units > 20`.
 
-### ✍️ Your turn
+### Exercise
 
 Write a program for SEE grades. Given `marks = 78`, print:
 
@@ -454,14 +441,14 @@ Write a program for SEE grades. Given `marks = 78`, print:
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 marks = 78
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 marks = 78
@@ -479,7 +466,7 @@ else:
 
 ## 9. Lists: a whole row of values
 
-A **list** holds many values in order, inside square brackets `[ ]`. Think of a row of momo plates on the counter.
+A **list** holds many values in order, inside square brackets `[ ]`, like a row of momo plates on the counter.
 
 
 ```python
@@ -510,18 +497,18 @@ print("Total plates:", sum(daily_sales), "| Best:", max(daily_sales))
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Why does counting start at 0?</p>
+<p class="admonition-title">Why does counting start at 0?</p>
 
-Think of floors in a building in Kathmandu: the **ground floor** is floor 0, then the first floor, then the second. Python counts list positions the same way.
+Think of the floors in a Kathmandu building: the ground floor is floor 0, then comes the first floor, then the second. Python counts list positions the same way.
 
 </div>
 
 ## 10. `for` loops: repeat for every item
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy</p>
+<p class="admonition-title">Think of it this way</p>
 
-During Tihar, you put **tika on every sibling**, one by one. You don't write separate instructions for each sibling; you say "for each sibling, put tika". A `for` loop is the same: *for each item in the list, do this.*
+At Tihar you put tika on every sibling, one by one. You don't need separate instructions for each sibling; you just say "for each sibling, put tika". A `for` loop works the same way: *for each item in the list, do this.*
 
 </div>
 
@@ -529,12 +516,12 @@ During Tihar, you put **tika on every sibling**, one by one. You don't write sep
 ```python
 siblings = ["Didi", "Bhai", "Bahini"]
 for person in siblings:
-    print(f"Tika for {person} 🌼")
+    print(f"Tika for {person}")
 ```
 
-    Tika for Didi 🌼
-    Tika for Bhai 🌼
-    Tika for Bahini 🌼
+    Tika for Didi
+    Tika for Bhai
+    Tika for Bahini
 
 
 
@@ -584,20 +571,20 @@ for day in range(1, 6):
     Day 5 of the strawberry season
 
 
-### ✍️ Your turn
+### Exercise
 
-You have homestay guest counts for a week: `[4, 2, 6, 3, 8, 10, 5]`. Use a `for` loop to add them up into a variable `total`, and print how many days had **more than 5** guests.
+You have homestay guest counts for a week: `[4, 2, 6, 3, 8, 10, 5]`. Use a `for` loop to add them up into a variable `total`, and print how many days had more than 5 guests.
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 guests = [4, 2, 6, 3, 8, 10, 5]
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 guests = [4, 2, 6, 3, 8, 10, 5]
@@ -615,7 +602,7 @@ print("Busy days   :", busy_days)
 
 ## 11. `while` loops: repeat until something changes
 
-A `while` loop keeps going **as long as** a condition is `True`. Like saving in a piggy bank until you have enough for a phone.
+A `while` loop keeps going as long as a condition is `True`, much like saving in a piggy bank until you have enough for a phone.
 
 
 ```python
@@ -634,17 +621,17 @@ print(f"You can buy the phone after {month} months (savings: NPR {savings})")
 
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ The never-ending loop</p>
+<p class="admonition-title">The never-ending loop</p>
 
-If you forget to change the value inside a `while` loop (for example, you forget `savings = savings + 4000`), the condition stays `True` forever and the cell never finishes. In Colab, press the ⏹️ stop button or use **Runtime → Interrupt execution**.
+If you forget to change the value inside a `while` loop (say you leave out `savings = savings + 4000`), the condition stays `True` forever and the cell never finishes. In Colab, press the stop button or use **Runtime → Interrupt execution**.
 
 </div>
 
 ## 12. Asking the user for input
 
-`input()` lets a program ask a question and wait for the user to type an answer. It always gives back **text**, so convert numbers with `int()` or `float()`.
+`input()` lets a program ask a question and wait for the user to type an answer. It always gives back text, so convert numbers with `int()` or `float()`.
 
-This course website runs the notebooks automatically, so nobody is there to type. That is why this code is **shown, not run**. Copy it into a Colab cell to try it yourself:
+The course website runs these notebooks automatically and nobody is there to type, so this code is shown rather than run. Copy it into a Colab cell to try it yourself:
 
 ```py
 name = input("What is your name? ")
@@ -652,15 +639,15 @@ units = int(input("How many electricity units did you use? "))
 print(f"Namaste {name}, you used {units} units.")
 ```
 
-In the rest of this notebook we simply write the values in variables instead.
+In the rest of this notebook we just write the values into variables instead.
 
-## 13. Mini project: Momo shop bill calculator 🥟
+## 13. Mini project: momo shop bill calculator
 
-Let's combine everything: variables, lists, loops, decisions and f-strings. A customer at a momo shop orders several plates. The rules:
+This puts together variables, lists, loops, decisions and f-strings. A customer at a momo shop orders several plates, and the shop's rules are:
 
-- **10% discount** if the food total is NPR 1,000 or more.
-- **13% VAT** on the amount after discount.
-- Students get **NPR 50 off** at the end.
+- 10% discount if the food total is NPR 1,000 or more;
+- 13% VAT on the amount after discount;
+- students get NPR 50 off at the end.
 
 
 ```python
@@ -717,25 +704,25 @@ print(f"PAY      : NPR {final_bill:.0f}")
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Notice something?</p>
+<p class="admonition-title">Notice something?</p>
 
-The food total was NPR 970, just **below** NPR 1,000, so the customer got **no discount**. Change the Veg fried plates from 3 to 4 and run both cells again. Does the customer now pay more or less than before? This is how analysts test business rules.
+The food total was NPR 970, just below NPR 1,000, so the customer got no discount. Change the Veg fried plates from 3 to 4 and run both cells again. Does the customer now pay more or less than before? Checking edge cases like this is how analysts test business rules.
 
 </div>
 
-### ✍️ Your turn: Loan eligibility checker
+### Exercise: loan eligibility checker
 
-A sahakari gives a loan only if **all** these are true:
+A sahakari gives a loan only if all of these are true:
 
 - age is between 21 and 60,
 - monthly income is at least NPR 25,000,
-- the person has **fewer than 2** previous late payments.
+- the person has fewer than 2 previous late payments.
 
-If eligible, the maximum loan is **10 × monthly income**. Write a program that prints either `"Eligible, maximum loan NPR ..."` or `"Not eligible"` with a reason.
+If eligible, the maximum loan is 10 × monthly income. Write a program that prints either `"Eligible, maximum loan NPR ..."` or `"Not eligible"` with a reason.
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 age = 34
 monthly_income = 40000
 late_payments = 1
@@ -744,7 +731,7 @@ late_payments = 1
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 age = 34
@@ -762,53 +749,53 @@ else:
     print(f"Eligible, maximum loan NPR {max_loan:,}")
 ```
 
-Try changing `age`, `monthly_income` and `late_payments` to test every path. Testing each branch is a habit of good programmers.
+Try changing `age`, `monthly_income` and `late_payments` so that every branch runs at least once. Testing each path like this is a good habit.
 
 </details>
 
-## 🎲 Class activity: "Be the Python"
+## Class activity: Follow the instructions exactly
 
 <div class="admonition activity" markdown="1">
-<p class="admonition-title">🎲 Class activity (10 minutes)</p>
+<p class="admonition-title">In class (10 minutes)</p>
 
-1. One student is **the computer**. They may only do *exactly* what is written, nothing more.
-2. Other students write instructions on paper for a task, like "make a cup of chiya" or "calculate the bill for 3 plates of momo".
-3. The "computer" follows the instructions **literally**. (If the instruction says "pour water" but not "into the pan", water goes on the floor 😄.)
-4. Discuss: which instructions were missing? Where did we need an `if` ("if the milk is boiling...") or a loop ("stir until golden")?
+1. One student plays the computer. They may only do exactly what is written, nothing more.
+2. The others write instructions on paper for a task, like "make a cup of chiya" or "calculate the bill for 3 plates of momo".
+3. The "computer" follows the instructions literally. If the instruction says "pour water" but not "into the pan", the water goes on the floor.
+4. Discuss which instructions were missing. Where did we need an `if` ("if the milk is boiling...") or a loop ("stir until golden")?
 
-**Lesson:** programming is about being precise. The computer is not clever; it is obedient.
+The point is that programming needs precision. The computer isn't clever, it's obedient.
 
 </div>
 
-## ⚠️ Common mistakes
+## Common mistakes
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Watch out</p>
+<p class="admonition-title">Watch out for</p>
 
-- **`=` vs `==`:** `=` puts a value in a dabba, `==` asks "are these equal?"
-- **Missing colon** after `if`, `elif`, `else`, `for`, `while` → `SyntaxError`.
-- **Wrong indentation** → `IndentationError`. Keep inner lines pushed right by 4 spaces.
-- **Text vs number:** `"500" + 100` fails. Convert with `int("500")`.
-- **Capitals matter:** `Print("hi")` ❌, `print("hi")` ✅. `Name` and `name` are different variables.
-- **Running cells out of order:** if a variable "doesn't exist", run the cells above it first.
+- `=` vs `==`: `=` puts a value in a dabba, `==` asks "are these equal?"
+- A missing colon after `if`, `elif`, `else`, `for` or `while` gives a `SyntaxError`.
+- Wrong indentation gives an `IndentationError`. Keep inner lines pushed right by 4 spaces.
+- Text vs number: `"500" + 100` fails. Convert with `int("500")`.
+- Capitals matter. `print("hi")` works and `Print("hi")` doesn't; `Name` and `name` are different variables.
+- Running cells out of order: if Python says a variable doesn't exist, run the cells above it first.
 
 </div>
 
-## ✅ Quick quiz
+## Check your understanding
 
 **1.** eSewa's system flags a payment of NPR 2 lakh at 3 a.m. from a new phone as "suspicious". Is that Data Analytics or Machine Learning?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-**Machine Learning** (part of AI): the system learned from past transactions what "normal" looks like. A data analyst might later report *how many* alerts there were each month and how many were real fraud.
+Machine Learning (part of AI). The system learned from past transactions what "normal" looks like. A data analyst might later report how many alerts there were each month and how many turned out to be real fraud.
 
 </details>
 
 **2.** What type is each value: `25`, `25.0`, `"25"`, `False`?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 `int`, `float`, `str`, `bool`.
 
@@ -825,7 +812,7 @@ elif units <= 50:
 ```
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 `Slab 1`. Python stops at the first condition that is `True`, and `20 <= 20` is `True`.
 
@@ -834,20 +821,20 @@ elif units <= 50:
 **4.** When would you use a `while` loop instead of a `for` loop?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-Use `for` when you know **what to go through** (every item in a list). Use `while` when you repeat **until a condition changes** and you don't know in advance how many times (for example, saving until you reach a target).
+Use `for` when you know what to go through (every item in a list). Use `while` when you repeat until a condition changes and you don't know in advance how many times, for example saving until you reach a target.
 
 </details>
 
-## 📝 Assignment connection: Discussion "Everyday AI Around Us"
+## Linking to the assignment: Discussion "Everyday AI Around Us"
 
-**Task (choose one):**
+Choose one option.
 
-- **Option A:** Identify **3 AI or digital systems in Nepal's financial sector**, for example eSewa/Khalti, IRD online tax e-filing, mobile banking or ConnectIPS. For each, discuss whether it **augments** (helps) or **replaces** human work, and its impact on **efficiency, accuracy and customer service**.
-- **Option B:** Describe **3 apps you use** that contain AI (for example Daraz, Google Maps, TikTok, Pathao), what the AI does, and how it affects you.
+- **Option A:** Identify 3 AI or digital systems in Nepal's financial sector, for example eSewa/Khalti, IRD online tax e-filing, mobile banking or ConnectIPS. For each, discuss whether it augments (helps) or replaces human work, and its impact on efficiency, accuracy and customer service.
+- **Option B:** Describe 3 apps you use that contain AI (for example Daraz, Google Maps, TikTok, Pathao), what the AI does, and how it affects you.
 
-Then **reply to at least 2 classmates** with thoughtful responses.
+Then reply to at least 2 classmates.
 
 ### Planning template (copy and fill in)
 
@@ -861,19 +848,19 @@ SYSTEM 1: ______________________ (who uses it? what does it do?)
 SYSTEM 2: ... (same questions)
 SYSTEM 3: ... (same questions)
 
-MY CONCLUSION (2–3 sentences): Overall, AI in Nepal's finance sector mostly ______ because ______.
+MY CONCLUSION (2-3 sentences): Overall, AI in Nepal's finance sector mostly ______ because ______.
 ```
 
-### Good vs weak peer reply
+### Weak and stronger peer replies
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Example peer replies</p>
+<p class="admonition-title">Example peer replies</p>
 
 **Weak:** "Nice post, I agree with you." (No new idea, no question, no evidence.)
 
-**Good:** "Interesting point that eSewa's fraud alerts *augment* staff rather than replace them. I'd add that the alerts also improve **accuracy**, because a person can't check thousands of transactions per minute. But what happens to customers in rural areas with weak internet? Do you think the alerts could block genuine payments more often for them?"
+**Stronger:** "Interesting point that eSewa's fraud alerts *augment* staff rather than replace them. I'd add that the alerts also improve accuracy, because a person can't check thousands of transactions per minute. But what happens to customers in rural areas with weak internet? Do you think the alerts could block genuine payments more often for them?"
 
-A good reply **adds something new**, **connects** to the course ideas (augment/replace, efficiency, accuracy), and **asks a question** to continue the discussion.
+The stronger reply adds something new, connects to ideas from the course (augment/replace, efficiency, accuracy) and asks a question that keeps the discussion going.
 
 </div>
 
@@ -884,13 +871,13 @@ A good reply **adds something new**, **connects** to the course ideas (augment/r
 - [ ] **Peer interaction (25%):** at least 2 replies that add ideas and ask questions (see the example above).
 - [ ] **Professionalism (25%):** respectful tone, clear writing, correct spelling, cite any sources you used.
 
-## 📚 Go further
+## Further reading
 
-- Course Reader: **Module 00** (pp. 1–15) and **Module 01 – Python Basics** (pp. 16–54).
+- Course Reader: **Module 00** (pp. 1–15) and **Module 01, Python Basics** (pp. 16–54).
 - [The official Python tutorial](https://docs.python.org/3/tutorial/): sections 3 and 4 match today's session.
 - [Welcome to Colab](https://colab.research.google.com/notebooks/intro.ipynb): Google's short tour of notebooks.
 
-## 🗣️ New words
+## Vocabulary
 
 | Word | Plain meaning |
 |---|---|

@@ -1,6 +1,6 @@
 # Cheat Sheet
 
-One page of the code you'll use most. Print it and keep it next to your laptop. 🖨️
+The code you'll use most often, on one page. It's worth printing.
 
 ## Setup
 
@@ -83,7 +83,7 @@ df["size"] = pd.cut(df["amount"], bins=[0, 1000, 5000, np.inf], labels=["Small",
 | Trend over time | Line | `ax.plot` | `sns.lineplot` |
 | Distribution | Histogram / box | `ax.hist`, `ax.boxplot` | `sns.histplot`, `sns.boxplot` |
 | Relationship | Scatter | `ax.scatter` | `sns.scatterplot` |
-| Many correlations | Heatmap | — | `sns.heatmap(df.corr(numeric_only=True), annot=True)` |
+| Many correlations | Heatmap |  | `sns.heatmap(df.corr(numeric_only=True), annot=True)` |
 
 ```python
 fig, ax = plt.subplots(figsize=(9, 5))

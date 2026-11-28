@@ -1,34 +1,34 @@
-# Session 3.3 — Capstone Showcase & Final Report
+# Session 3.3: Capstone Showcase & Final Report
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aayush181509/MSAI-Tech510/blob/main/notebooks/13_capstone_showcase.ipynb)
 
-**Big idea:** A capstone is not a pile of charts. It is a **story with evidence**: a clear question, honest data work, a few strong visuals, a simple model, and recommendations a real person can act on tomorrow.
+A capstone is not a pile of charts. It's a story backed by evidence: a clear question, honest data work, a few strong visuals, a simple model, and recommendations someone can act on tomorrow.
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">🎯 Learning goals</p>
+<p class="admonition-title">Learning goals</p>
 
 By the end of this session you can:
 
-- **Integrate** data preparation, analysis, modelling and visualisation into one complete analytics story.
-- **Communicate** evidence-based, responsible recommendations to stakeholders.
-- Plan and deliver a **professional final presentation and report**.
+- Integrate data preparation, analysis, modelling and visualisation into one complete analytics story.
+- Communicate evidence-based, responsible recommendations to stakeholders.
+- Plan and deliver a professional final presentation and report.
 
 </div>
 
-🧭 **Where we are:** Sessions 3.1 and 3.2 gave you the modelling tools. Today we put the **whole course** together, from loading a CSV in Module 1 to models in Module 3. Next session (3.4) we reflect, give peer feedback and build your portfolio.
+Sessions 3.1 and 3.2 gave you the modelling tools. Today we put the whole course together, from loading a CSV in Module 1 to the models of Module 3. Next session (3.4) is for reflection, peer feedback and your portfolio.
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">🗺️ How to use this notebook</p>
+<p class="admonition-title">How to use this notebook</p>
 
-**Part 1** is a complete **model mini-report** on the Chitlang homestay data. Read it as an example of what "good" looks like, then copy its structure for your own dataset. **Part 2** contains the guides: the report structure, the presentation plan, checklists and rubrics.
+Part 1 is a complete model mini-report on the Chitlang homestay data. Read it as an example of what a good report looks like, then borrow its structure for your own dataset. Part 2 has the guides: report structure, presentation plan, checklists and rubrics.
 
 </div>
 
-## ▶️ Setup
+## Setup
 
 
 ```python
-# ▶️ SETUP — just run this cell (Shift + Enter). No need to understand it yet.
+# Setup: run this cell first (Shift + Enter). You don't need to understand it yet.
 import os
 import numpy as np
 import pandas as pd
@@ -41,18 +41,18 @@ def load_data(name):
     return pd.read_csv(local_path if os.path.exists(local_path) else DATA_URL + name)
 
 import matplotlib.pyplot as plt
-print("Ready! Pandas version:", pd.__version__)
+print("Ready. Pandas version:", pd.__version__)
 ```
 
-    Ready! Pandas version: 3.1.1
+    Ready. Pandas version: 3.1.1
 
 
-## Part 1 — Model mini-report: "Growing revenue at Chitlang homestays"
+## Part 1. Model mini-report: growing revenue at Chitlang homestays
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: a capstone is a full dal bhat set</p>
+<p class="admonition-title">Think of it this way: a full dal bhat set</p>
 
-One chart is like serving only achar. A good capstone is the **full thali**: the rice (a clear question), dal (clean data), tarkari (exploration), achar (one or two striking visuals), the meat or paneer (a model) and, finally, the **sweet** at the end (recommendations). Every part has a place, and together they make a satisfying meal.
+One chart on its own is like being served only achar. A good capstone is the full thali: rice (a clear question), dal (clean data), tarkari (exploration), achar (one or two striking visuals), the meat or paneer (a model), and something sweet at the end (recommendations). Each part has its place.
 
 </div>
 
@@ -67,9 +67,9 @@ One chart is like serving only achar. A good capstone is the **full thali**: the
 > **Success looks like:** two or three practical actions supported by data, plus a simple tool to estimate a booking's bill.
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 A good question is SMART-ish</p>
+<p class="admonition-title">A good question is roughly SMART</p>
 
-Specific (homestays in Chitlang), measurable (the total bill in NPR), actionable (owners can change room offers, stay length or prices), and tied to a real person who will use the answer.
+It's specific (homestays in Chitlang), measurable (the total bill in NPR) and actionable (owners can change room offers, stay length or prices), and there's a real person who will use the answer.
 
 </div>
 
@@ -221,7 +221,7 @@ stays.info()
     memory usage: 60.3 KB
 
 
-**What this tells us:** 700 bookings from 2025 with 11 columns: dates, nights, guests, room type, guest origin, booking channel, price, activity, rating and the total bill. Two columns have missing values: `rating` and `activity`.
+**What this tells us:** 700 bookings from 2025 with 11 columns: dates, nights, guests, room type, guest origin, booking channel, price, activity, rating and the total bill. Two columns have missing values, `rating` and `activity`.
 
 ### 3. Cleaning (data preparation)
 
@@ -265,7 +265,7 @@ stays["activity"].value_counts(dropna=False)
 
 
 
-**A sneaky problem!** The original file contains the word `"None"` for guests who did no activity. Pandas reads the text "None" as a **missing value**. These are not unknown; they are real "no activity" answers. So we put the label back.
+This one is easy to miss. The original file contains the word `"None"` for guests who did no activity, and Pandas reads the text "None" as a missing value. These aren't unknowns; they're real "no activity" answers, so we put the label back.
 
 
 ```python
@@ -285,9 +285,9 @@ print("Missing after cleaning:\n", stays.isna().sum()[stays.isna().sum() > 0])
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Write down every cleaning decision</p>
+<p class="admonition-title">Write down every cleaning decision</p>
 
-In your report, list each decision and **why**: "*Filled 144 missing activities with 'No activity' because the blanks were real 'None' answers; kept 20 unrated stays because their bills are valid.*" Graders and stakeholders both want to see this.
+In your report, list each decision and the reason for it: "*Filled 144 missing activities with 'No activity' because the blanks were real 'None' answers; kept 20 unrated stays because their bills are valid.*" Both graders and stakeholders want to see this.
 
 </div>
 
@@ -402,7 +402,7 @@ stays["nights"].value_counts().sort_index()
 
 
 
-**What this tells us:** Standard rooms are booked most, but Family Cottages bring in the biggest bills. Peak-season nights cost roughly 25% more. Most guests stay 1–3 nights; very few stay 5 or more.
+**What this tells us:** Standard rooms are booked most, but Family Cottages bring in the biggest bills. Peak-season nights cost roughly 25% more. Most guests stay 1–3 nights and very few stay 5 or more.
 
 ### 5. Two key visuals
 
@@ -447,16 +447,11 @@ plt.show()
     
 
 
-<div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Notice the chart titles</p>
-
-Each title states the **finding** ("A Family Cottage earns about 2.6×..."), not just the topic ("Bill by room type"). A busy owner should get the message from the title alone.
-
-</div>
+Notice the chart titles. Each one states the finding ("A Family Cottage earns about 2.6×...") rather than just the topic ("Bill by room type"), so a busy owner gets the message from the title alone.
 
 ### 6. A simple model: estimating a booking's total bill
 
-We use **linear regression** (Session 3.2) to predict `total_bill_npr` from things the owner knows **when the booking is made**: nights, guests, room type and season.
+We use **linear regression** (from Session 3.2) to predict `total_bill_npr` from things the owner knows when the booking is made: nights, guests, room type and season.
 
 
 ```python
@@ -531,9 +526,9 @@ X.head(3)
 
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">📘 New word: dummy (one-hot) columns</p>
+<p class="admonition-title">New term: dummy (one-hot) columns</p>
 
-Models need numbers, not words. `get_dummies` turns `room_type` into yes/no columns such as `room_type_Standard` (1 if Standard, else 0). The room type left out (Deluxe) becomes the "comparison" room.
+Models need numbers, not words. `get_dummies` turns `room_type` into yes/no columns such as `room_type_Standard` (1 if Standard, otherwise 0). The room type that's left out (Deluxe) becomes the comparison room.
 
 </div>
 
@@ -570,18 +565,14 @@ pd.Series(model.coef_, index=X.columns).round(0)
 
 
 
-**What this tells us (in plain words):**
+**What this tells us:** each extra night adds roughly NPR 4,300 to the bill, which makes stay length the biggest lever. A Family Cottage earns roughly NPR 5,000 more than a Deluxe room for the same nights, and a Standard room roughly NPR 3,600 less. A peak-season booking adds about NPR 1,900. The number of guests barely matters, because price is charged per room, not per person.
 
-- Each **extra night** adds roughly NPR 4,300 to the bill: stay length is the biggest lever.
-- A **Family Cottage** earns roughly NPR 5,000 more than a Deluxe room with the same nights; a **Standard** room earns roughly NPR 3,600 less.
-- A **peak-season** booking adds roughly NPR 1,900.
-- The number of guests barely matters, because price is charged **per room**, not per person.
-- The model explains most of the variation (high R²) and is typically off by about NPR 1,500. That is good enough for planning, though not for exact invoices.
+The model explains most of the variation (high R²) and is typically off by about NPR 1,500. That's good enough for planning, though not for exact invoices.
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Be honest about why the model looks so good</p>
+<p class="admonition-title">Be honest about why the model looks so good</p>
 
-The total bill is literally *nights × price per night*, so a high R² is expected. The model's real value is **explaining** the levers (nights, room type, season) in rupees that owners understand, not discovering a hidden secret.
+The total bill is literally *nights × price per night*, so a high R² is expected. The model's real value is in explaining the levers (nights, room type, season) in rupees that owners understand. It hasn't discovered a hidden secret.
 
 </div>
 
@@ -589,23 +580,23 @@ The total bill is literally *nights × price per night*, so a high R² is expect
 
 | Finding (What?) | So what? | Now what? (action) |
 |---|---|---|
-| Each extra night adds about NPR 4,300 | Longer stays are the biggest revenue lever | Offer a "**Stay 3, pay for 2.5**" package with strawberry picking or Kulekhani boating on day 3 |
-| Family Cottages earn about 2.6× Standard rooms | Families and groups are high-value guests | Promote cottages for **Dashain/Tihar family trips** on Facebook (the largest channel) |
-| Ratings dip for 4+ night stays | Long-stay guests may get bored or uncomfortable | Before pushing longer stays, add **variety** (a new activity, a menu change on day 4) and ask long-stay guests for feedback |
+| Each extra night adds about NPR 4,300 | Longer stays are the biggest revenue lever | Offer a "Stay 3, pay for 2.5" package with strawberry picking or Kulekhani boating on day 3 |
+| Family Cottages earn about 2.6× Standard rooms | Families and groups are high-value guests | Promote cottages for Dashain/Tihar family trips on Facebook (the largest channel) |
+| Ratings dip for 4+ night stays | Long-stay guests may get bored or uncomfortable | Before pushing longer stays, add variety (a new activity, a menu change on day 4) and ask long-stay guests for feedback |
 
 ### 8. Limitations and responsible analysis
 
-- **Synthetic data:** patterns are realistic but made up; confirm with real association records.
-- **One year only:** we cannot see long-term trends or the effect of events such as road closures.
-- **Correlation, not causation:** longer stays *go with* lower ratings, but we have not proven why.
-- **Missing ratings:** 20 guests did not rate; unhappy guests may be less likely to rate.
-- **Privacy & fairness:** guest data should be anonymised; packages should not quietly charge Indian or international guests more without a clear, published reason.
+- **Synthetic data.** The patterns are realistic but made up; confirm them with real association records.
+- **One year only.** We can't see long-term trends or the effect of events such as road closures.
+- **Correlation, not causation.** Longer stays go with lower ratings, but we haven't shown why.
+- **Missing ratings.** 20 guests didn't rate, and unhappy guests may be less likely to.
+- **Privacy and fairness.** Guest data should be anonymised, and packages shouldn't quietly charge Indian or international guests more without a clear, published reason.
 
-## Part 2 — Guides for your own capstone
+## Part 2. Guides for your own capstone
 
 ### The final report: structure mapped to the rubric
 
-Aim for about **2,500–3,000 words** plus visuals. Use these headings in this order.
+Aim for about 2,500–3,000 words plus visuals, using these headings in this order.
 
 | # | Section | What to include | Rubric | Suggested words |
 |---|---|---|---|---|
@@ -619,12 +610,7 @@ Aim for about **2,500–3,000 words** plus visuals. Use these headings in this o
 | 8 | **Limitations & responsible analysis** | Data limits, bias, privacy, fairness, a human in the loop | 10% | 250 |
 | – | **Quality & integrity** | Clean notebook, references, AI-use statement, own work | 5% | – |
 
-<div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: CRISP-DM is the trekking route</p>
-
-The **CRISP-DM** method (Course Reader Module 06) is like the route to Chitlang from Kathmandu: business understanding → data understanding → data preparation → modelling → evaluation → deployment. You often walk back a little (for example, from modelling back to data preparation) before reaching the end. That is normal.
-
-</div>
+For the methodology section, remember that **CRISP-DM** (Course Reader Module 06) runs business understanding → data understanding → data preparation → modelling → evaluation → deployment. Like the trail from Kathmandu to Chitlang, you'll often double back a little, say from modelling to data preparation, before you reach the end. That's normal, and it's worth saying so in the report.
 
 ### The 12–15 minute presentation
 
@@ -633,47 +619,44 @@ The **CRISP-DM** method (Course Reader Module 06) is like the route to Chitlang 
 | 0:00–1:30 | Title + hook | Who you are; one surprising number to grab attention | Context (15%) |
 | 1:30–3:00 | The problem | The client and the question in one sentence | Context |
 | 3:00–5:00 | Data & approach | Dataset in one slide; cleaning and method in one picture | Dataset & approach (15%) |
-| 5:00–8:30 | Key findings | 2–3 visuals, **one message per slide** | Visuals & findings (20%) |
+| 5:00–8:30 | Key findings | 2–3 visuals, one message per slide | Visuals & findings (20%) |
 | 8:30–10:30 | Model results | What the model predicts, how good it is vs a baseline, what it means | Model results (15%) |
 | 10:30–12:30 | Recommendations | 2–3 actions, who does them, expected benefit | Recommendations (15%) |
 | 12:30–13:30 | Ethics & limits | Honest limits; privacy and fairness | Ethics (10%) |
 | 13:30–15:00 | Close + Q&A | One-sentence takeaway, then questions | Delivery & teamwork (10%) |
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Delivery tips</p>
+<p class="admonition-title">Delivery tips</p>
 
-- **Every team member speaks.** Plan smooth hand-overs ("Now Sita will show what the model found").
-- **One idea per slide**, big fonts, no code on slides (put code in the notebook).
-- **Rehearse with a timer** twice. Most teams run over at the findings section.
-- Talk to the **client**, not the instructor: "Your homestay can..." not "Our R² is...".
+Every team member should speak, so plan the hand-overs ("Now Sita will show what the model found"). Keep to one idea per slide with big fonts, and leave code in the notebook rather than on slides. Rehearse twice with a timer; the findings section is where teams usually run over. And talk to the client, not to me: "Your homestay can..." works better than "Our R² is...".
 
 </div>
 
 ### Turning numbers into recommendations: the ladder
 
-Climb all three steps for every finding.
+Take every finding up all three steps.
 
 1. **What?** The fact: "*Each extra night adds about NPR 4,300.*"
 2. **So what?** Why it matters to the client: "*Longer stays are the biggest revenue lever.*"
-3. **Now what?** A concrete action: who, what, when: "*From next Dashain, owners offer a 3-night package with a free activity.*"
+3. **Now what?** A concrete action saying who, what and when: "*From next Dashain, owners offer a 3-night package with a free activity.*"
 
-### ✍️ Your turn
+### Exercise
 
-Climb the ladder for this finding: "*Facebook brings the most bookings (255 of 700).*"
+Take this finding up the ladder: "*Facebook brings the most bookings (255 of 700).*"
 
 
 ```python
-# ✍️ Write your ladder as comments
+# Write your ladder as comments
 # What?
 # So what?
 # Now what?
 ```
 
 <details markdown="1">
-<summary>👀 Show an example</summary>
+<summary>Show an example</summary>
 
 - **What?** Facebook brings about 36% of all bookings.
-- **So what?** It is the cheapest, most powerful channel; a weak Facebook page directly loses guests.
+- **So what?** It's the cheapest and most effective channel, so a weak Facebook page directly loses guests.
 - **Now what?** The association runs a shared Facebook page with weekly photos and replies to messages within one hour, measured monthly.
 
 </details>
@@ -681,7 +664,7 @@ Climb the ladder for this finding: "*Facebook brings the most bookings (255 of 7
 ### Responsible-analysis checklist
 
 <div class="admonition danger" markdown="1">
-<p class="admonition-title">⚖️ Check before you submit</p>
+<p class="admonition-title">Check before you submit</p>
 
 - [ ] **Bias:** Could the data or model treat a group (district, gender, nationality, occupation) unfairly? Did you check results by group?
 - [ ] **Privacy:** Are names, phone numbers and IDs removed or hidden? Would the people in your data be comfortable with how you used it?
@@ -693,78 +676,77 @@ Climb the ladder for this finding: "*Facebook brings the most bookings (255 of 7
 
 ### Preparing for Q&A
 
-- **List 10 likely questions** as a team and practise answers. Common ones: "*Why this model?*", "*How accurate is it compared with guessing?*", "*What would you do with more data?*", "*Is this fair to ___?*"
-- **Use the PREP method:** Point, Reason, Example, Point again. Keep answers under 45 seconds.
-- **It is fine to say "We did not test that, but here is how we would."** Honesty scores better than bluffing.
-- **Keep backup slides** (extra charts, the confusion matrix, the elbow plot) after your final slide.
+As a team, list about ten likely questions and practise your answers. The common ones are "*Why this model?*", "*How accurate is it compared with guessing?*", "*What would you do with more data?*" and "*Is this fair to ___?*".
+
+A simple structure for answers is **PREP**: Point, Reason, Example, Point again. Keep each answer under 45 seconds. It's fine to say "We didn't test that, but here's how we would"; honesty scores better than bluffing. Keep a few backup slides (extra charts, the confusion matrix, the elbow plot) after your final slide.
 
 ### Common pitfalls
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Avoid these</p>
+<p class="admonition-title">Watch out for</p>
 
-- **No clear question**: 20 charts with no story.
-- **Chart titles that only name the topic** ("Sales by month") instead of the finding.
-- **Reporting accuracy without a baseline.**
-- **Recommendations that don't come from your findings**, or are too vague ("improve marketing").
-- **Hiding limitations.** Every project has them; showing them builds trust.
-- **A messy notebook**: cells out of order, errors, no Markdown explanation.
-- **Reading slides word for word**, or one person talking for 15 minutes.
+- No clear question: 20 charts with no story.
+- Chart titles that only name the topic ("Sales by month") instead of the finding.
+- Reporting accuracy without a baseline.
+- Recommendations that don't come from your findings, or are too vague ("improve marketing").
+- Hiding limitations. Every project has them, and showing them builds trust.
+- A messy notebook: cells out of order, errors, no Markdown explanation.
+- Reading slides word for word, or one person talking for 15 minutes.
 
 </div>
 
-## 🎲 Class activity: Capstone gallery walk
+## Class activity: Capstone gallery walk
 
 <div class="admonition activity" markdown="1">
-<p class="admonition-title">🎲 Class activity (40 minutes)</p>
+<p class="admonition-title">In class (40 minutes)</p>
 
-1. **Set up (5 min):** Each team tapes three things to a wall "stall": their **question**, their **best chart**, and their **top recommendation**, like stalls at a Tihar mela.
-2. **Walk (20 min):** One team member stays at the stall to explain (2 minutes per visitor group). Others visit at least **four** stalls.
-3. **Sticky notes (during the walk):** Leave one 🟢 "**Star**" (something strong) and one 🟡 "**Wish**" (something to improve) on each stall you visit.
-4. **Vote (5 min):** Everyone gets three stickers to vote: 🏆 **Clearest story**, 📊 **Best visual**, 💡 **Most actionable recommendation**. You cannot vote for your own team.
-5. **Debrief (10 min):** Winners share one tip. Teams read their wishes and choose **two improvements** for the final report.
+1. **Set up (5 min).** Each team tapes three things to a wall "stall", like stalls at a Tihar mela: their question, their best chart and their top recommendation.
+2. **Walk (20 min).** One team member stays at the stall to explain (2 minutes per visiting group). Everyone else visits at least four stalls.
+3. **Sticky notes (during the walk).** At each stall you visit, leave one "Star" note (something strong) and one "Wish" note (something to improve).
+4. **Vote (5 min).** Everyone gets three stickers, one each for Clearest story, Best visual and Most actionable recommendation. You can't vote for your own team.
+5. **Debrief (10 min).** Winners share one tip. Teams read their wishes and choose two improvements for the final report.
 
 </div>
 
-## ✅ Quick quiz
+## Check your understanding
 
 **1.** Why is "Sales by month" a weaker chart title than "Sales double during Dashain"?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-The second title tells the reader the **finding**. A busy stakeholder gets the message without studying the chart.
+The second title tells the reader the finding. A busy stakeholder gets the message without studying the chart.
 
 </details>
 
 **2.** What are the three steps of the recommendation ladder?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-**What?** (the fact) → **So what?** (why it matters to the client) → **Now what?** (a concrete action: who, what, when).
+What? (the fact) → So what? (why it matters to the client) → Now what? (a concrete action: who, what, when).
 
 </details>
 
 **3.** Your model has an R² of 0.95. Name one reason to be careful before celebrating.
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-The label may be almost a formula of the features (like *bill = nights × price*), or information from the future may have leaked into the features. Always ask *why* the score is so high.
+The label may be almost a formula of the features (like *bill = nights × price*), or information from the future may have leaked into the features. Always ask why the score is so high.
 
 </details>
 
 **4.** Name four items on the responsible-analysis checklist.
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 Bias, privacy, fairness, data quality (and honesty about limitations).
 
 </details>
 
-## 📝 Assignment connection: Final Report & Presentation (20%)
+## Linking to the assignment: Final Report & Presentation (20%)
 
 **Final Report rubric checklist:**
 
@@ -789,27 +771,27 @@ Bias, privacy, fairness, data quality (and honesty about limitations).
 - [ ] Delivery & teamwork *(10%)*
 
 <div class="admonition fix" markdown="1">
-<p class="admonition-title">🛠️ Reminder from Session 3.2</p>
+<p class="admonition-title">Correction to the syllabus</p>
 
-If your capstone includes customer **segmentation**, use **K-Means** (unsupervised) and justify k with the elbow method and silhouette score. KNN is a classifier, not a segmentation method.
+As in Session 3.2: if your capstone includes customer segmentation, use **K-Means** (unsupervised) and justify k with the elbow method and silhouette score. KNN is a classifier, not a segmentation method.
 
 </div>
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Tip for a high grade</p>
+<p class="admonition-title">Tip</p>
 
-Submit a **clean notebook** that runs top to bottom (Runtime → Restart and run all in Colab), a report that uses the headings above, and slides that tell the same story. Add a short **AI-use statement** saying how you used tools such as ChatGPT or Claude, if at all.
+Submit a clean notebook that runs top to bottom (Runtime → Restart and run all in Colab), a report that uses the headings above, and slides that tell the same story. Add a short AI-use statement saying how you used tools such as ChatGPT or Claude, if at all.
 
 </div>
 
-## 📚 Go further
+## Further reading
 
-- **Machine Learning Mastery with Python**, pp. 105–164 (evaluating and improving models end to end).
-- Course Reader: **Module 06 – CRISP-DM** (pp. 181–349).
+- *Machine Learning Mastery with Python*, pp. 105–164 (evaluating and improving models end to end).
+- Course Reader: Module 06, CRISP-DM (pp. 181–349).
 - [Storytelling with Data blog](https://www.storytellingwithdata.com/blog): practical tips for clear charts and narratives.
 - [Data Science Project Checklist (CRISP-DM overview, IBM)](https://www.ibm.com/docs/en/spss-modeler/saas?topic=dm-crisp-help-overview).
 
-## 🗣️ New words
+## Vocabulary
 
 | Word | Plain meaning |
 |---|---|

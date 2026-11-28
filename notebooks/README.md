@@ -1,74 +1,89 @@
-# Notebook Style Guide — TECH 510
+# Notebook Style Guide (TECH 510)
 
-Every notebook in this folder is **two things at once**:
+Every notebook in this folder does two jobs:
 
 1. A Google Colab notebook students open and run.
 2. The source of a documentation page (`make convert-all` executes it and turns it into Markdown under `docs/Tech510/`).
 
-So write for both. These rules keep the notebooks consistent, friendly for
-non-technical learners, and good-looking on the MkDocs site.
+So write for both. The notes below keep them consistent and readable for students who are new to programming.
 
 ## Audience
 
-Master's in AI students with **little or no programming background**. Assume
+Master's in AI students with little or no programming background. Assume
 they have used Excel and a smartphone, not a terminal.
 
-- Explain every new word the first time it appears (plain English, one line).
-- Analogy **before** code. Prefer Nepali everyday life: momo shops, tea stalls,
+- Explain every new term the first time it appears, in a line of plain English.
+- Give the everyday comparison before the code. Prefer Nepali everyday life: momo shops, tea stalls,
   eSewa/Khalti, Dashain shopping, microbuses, Chitlang homestays, cooperatives
   (sahakari), kirana pasal, NEA electricity bills, SEE exam results.
 - Small steps: one idea per code cell, 1–6 lines of code per cell.
 - Comment code in plain English. Avoid clever one-liners.
-- Never shame errors. Show a common error on purpose and explain how to read it.
+- Treat errors as normal. Show a common one on purpose and explain how to read it.
 
-## Page skeleton (in this order)
+## Page layout (in this order)
 
-1. `# Session X.Y — Title` plus the Open in Colab badge plus a one-sentence "big idea".
-2. **🎯 Learning goals** (`note` box) taken from the syllabus session outcomes.
-3. **🧭 Where we are** — one line linking to the previous and next session.
-4. **▶️ Setup cell** — imports and the `load_data()` helper (copy it exactly).
-5. **Concept sections** (repeat): heading → 🍛 analogy box → tiny code → 🤔 predict-before-you-run → ✍️ your turn exercise with a hidden solution.
-6. **🎲 Class activity** — a non-computer or pair activity for the classroom.
-7. **⚠️ Common mistakes** box.
-8. **✅ Quick quiz** — 3–5 questions, answers in `<details>`.
-9. **📝 Assignment connection** — what the graded task asks, a checklist mapped to the rubric.
-10. **📚 Go further** — the readings from the syllabus plus 1–3 free external links.
-11. **🗣️ New words** — a small glossary table.
+1. `# Session X.Y: Title`, the Open in Colab badge, and one or two sentences on the main idea.
+2. A `note` box titled "Learning goals", taken from the syllabus session outcomes.
+3. A sentence linking to the previous and next session.
+4. `## Setup` with the setup cell (copy it exactly).
+5. The teaching sections. Usually: heading, an everyday comparison where it helps, a little code, a "Before you run it" question, then an exercise with a hidden answer. Not every section needs every part.
+6. `## Class activity: <name>` with an `activity` box titled "In class (N minutes)".
+7. `## Common mistakes` with a `warning` box titled "Watch out for".
+8. `## Check your understanding`: 3 to 5 questions, with answers in `<details>`.
+9. `## Linking to the assignment: <task>`: what the graded task asks, plus a checklist that follows the rubric.
+10. `## Further reading`: the syllabus readings plus a few free links.
+11. `## Vocabulary`: a small table of the new terms.
+
+## Writing style
+
+- No emojis or pictographic symbols anywhere, including code comments and chart titles.
+- Avoid em dashes. Use a full stop, comma, colon or brackets instead.
+- Write the way you'd explain it in class: plain, direct, with contractions. Bold only for key terms the first time they appear.
+- Avoid filler such as "Let's dive in", "Good news", "Don't panic", "Golden rule", "Key takeaway" or "superpower", and keep exclamation marks rare.
+- Don't force everything into lists of three or into "**Label:** text" bullets. Short paragraphs are fine.
 
 ## Boxes (admonitions)
 
-Use HTML divs, so they render in both Colab and MkDocs. **Keep a blank line
-after the opening tag and before the closing tag**, so the markdown inside is rendered.
+Use HTML divs so the boxes render in both Colab and MkDocs. Leave a blank line after the opening tag and before the closing tag, so the markdown inside is rendered.
 
 ```html
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy</p>
+<p class="admonition-title">Think of it this way</p>
 
-A **DataFrame** is like the khata (ledger) at a kirana pasal ...
+A DataFrame is like the khata (ledger) at a kirana pasal ...
 
 </div>
 ```
 
-| Class | Use for | Colour |
+| Class | Title to use | Colour |
 |---|---|---|
-| `note` | Learning goals, key definitions | blue |
-| `analogy` | Everyday Nepali analogies | saffron |
-| `predict` | "Predict before you run" | purple |
-| `activity` | Class activities / games | green |
-| `warning` | Common mistakes | orange |
-| `danger` | Ethics, privacy, really bad mistakes | red |
-| `tip` | Shortcuts, pro tips | green |
-| `fix` | Corrections to the printed syllabus | red-outline |
+| `note` | Learning goals, or a key definition | blue |
+| `analogy` | Think of it this way | saffron |
+| `predict` | Before you run it | purple |
+| `activity` | In class (N minutes) | green |
+| `warning` | Watch out for | orange |
+| `danger` | Ethics, privacy, serious mistakes | red |
+| `tip` | Tip, or a short plain title | green |
+| `fix` | Correction to the syllabus | red outline |
 
-Hidden answers (work in Colab and MkDocs):
+Hidden answers work in both Colab and MkDocs:
 
 ```html
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 The answer, with code if needed.
 
 </details>
+```
+
+## Writing a new notebook
+
+Drafts are easiest to write as Markdown, where ```` ```python ```` blocks become code cells, ```` ```py ```` blocks stay as display-only code, and two blank lines start a new text cell. Convert the draft and build the page with:
+
+```bash
+scripts/md_to_notebook.sh draft.md notebooks/NAME.ipynb
+make convert NOTEBOOK=notebooks/NAME.ipynb
 ```
 
 ## Code rules
@@ -85,7 +100,7 @@ The answer, with code if needed.
 ## Setup cell (copy exactly)
 
 ```python
-# ▶️ SETUP — just run this cell (Shift + Enter). No need to understand it yet.
+# Setup: run this cell first (Shift + Enter). You don't need to understand it yet.
 import os
 import numpy as np
 import pandas as pd

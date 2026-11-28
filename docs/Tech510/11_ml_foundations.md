@@ -1,29 +1,29 @@
-# Session 3.1 — Introduction to Machine Learning
+# Session 3.1: Introduction to Machine Learning
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aayush181509/MSAI-Tech510/blob/main/notebooks/11_ml_foundations.ipynb)
 
-**Big idea:** Machine learning (ML) means letting the computer find the rules from past examples, instead of us writing every rule by hand. Give it enough examples with answers, and it learns to guess the answer for new cases.
+In machine learning (ML) the computer finds the rules from past examples, instead of us writing every rule by hand. Give it enough examples with answers and it learns to make a reasonable guess for new cases.
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">🎯 Learning goals</p>
+<p class="admonition-title">Learning goals</p>
 
 By the end of this session you can:
 
 - Explain the core ML words: **features**, **labels**, **training/test split**, **supervised** and **unsupervised** learning.
-- Describe how **regression** answers "**how much?**" and **classification** answers "**will it happen?**".
-- Relate ML to real uses: **prediction, forecasting, recommendation, classification** and **decision support**.
+- Describe how **regression** answers "how much?" and **classification** answers "will it happen?".
+- Relate ML to real uses such as prediction, forecasting, recommendation, classification and decision support.
 
 </div>
 
-🧭 **Where we are:** In Module 2 you explored and visualised data to understand the *past*. Now, in Module 3, we use data to make careful guesses about the *future*. Next session (3.2) we build and evaluate several models ourselves.
+In Module 2 you explored and visualised data to understand the past. In Module 3 we use data to make careful guesses about the future. Next session (3.2) you'll build and evaluate several models yourselves.
 
-## ▶️ Setup
+## Setup
 
-Run the cell below first. Click it and press **Shift + Enter**. It loads our toolboxes and a small helper to open course datasets.
+Click the cell below and press **Shift + Enter**. It loads our libraries and a small helper that opens the course datasets.
 
 
 ```python
-# ▶️ SETUP — just run this cell (Shift + Enter). No need to understand it yet.
+# Setup: run this cell first (Shift + Enter). You don't need to understand it yet.
 import os
 import numpy as np
 import pandas as pd
@@ -36,26 +36,22 @@ def load_data(name):
     return pd.read_csv(local_path if os.path.exists(local_path) else DATA_URL + name)
 
 import matplotlib.pyplot as plt
-print("Ready! Pandas version:", pd.__version__)
+print("Ready. Pandas version:", pd.__version__)
 ```
 
-    Ready! Pandas version: 3.1.1
+    Ready. Pandas version: 3.1.1
 
 
 ## 1. What is machine learning?
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the new chiya-shop helper</p>
+<p class="admonition-title">Think of it this way: the new chiya-shop helper</p>
 
-A new helper, Bikash, starts work at a busy **chiya stall** near the bus park. Nobody gives him a rule book. He simply watches for a few weeks:
+Bikash starts work at a busy chiya stall near the bus park. Nobody hands him a rule book, so he watches. The old man with the umbrella always orders milk tea with less sugar. The microbus drivers turn up at 7 am and want black tea and two biscuits. On cold, rainy days almost everyone asks for ginger tea.
 
-- The old man with the umbrella always orders **milk tea, less sugar**.
-- The microbus drivers come at 7 am and want **black tea and two biscuits**.
-- On cold, rainy days, almost everyone orders **ginger tea**.
+After a month he has the order ready before the customer speaks. Sometimes he gets it wrong, and he adjusts.
 
-After a month, Bikash starts making the order **before** the customer even speaks. Sometimes he is wrong, and then he adjusts.
-
-That is machine learning. Bikash learned **patterns from experience** (past examples), not from rules someone typed in. A computer does the same thing, just with thousands of rows of data instead of a month of mornings.
+That is machine learning. Bikash learned patterns from experience, not from rules someone typed in. A computer does the same with thousands of rows of data instead of a month of mornings.
 
 </div>
 
@@ -64,24 +60,19 @@ Normal programming and machine learning work in opposite directions:
 | | Normal programming | Machine learning |
 |---|---|---|
 | **We give the computer** | Rules + data | Data + the correct answers |
-| **The computer gives back** | Answers | The **rules** (a "model") |
+| **The computer gives back** | Answers | The rules (a "model") |
 | **Example** | "If the bill is over NPR 5,000, add a discount" | "Here are 800 past loans and who paid late. You work out the warning signs." |
 
-A **model** is simply the set of rules the computer has learned. Think of it as Bikash's experience, stored in a file.
+A **model** is just the set of rules the computer has learned. You can think of it as Bikash's experience, saved in a file.
 
 ## 2. Features and labels: clues and answers
 
-<div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the detective's clues</p>
+When a sahakari (cooperative) manager decides whether a member might repay a loan late, she looks at clues: income, loan size, how many times the member was late before. Months later she learns the answer: did they pay late or not? ML uses two names for these:
 
-When a sahakari (cooperative) manager decides whether a member might repay a loan late, she looks at **clues**: income, loan size, how many times the member was late before. Then, months later, she learns the **answer**: did they pay late or not?
+- **Features** are the clues, the columns we use to make the guess. You'll also see them called *inputs* or **X**.
+- The **label** is the answer we want to predict, also called the *target* or **y**.
 
-- **Features** = the clues (the columns we use to guess). Also called *inputs* or **X**.
-- **Label** = the answer we want to predict. Also called the *target* or **y**.
-
-</div>
-
-Here is a tiny hand-made table of six cooperative members. Let us point at the features and the label.
+Here is a small made-up table of six cooperative members.
 
 
 ```python
@@ -179,18 +170,16 @@ members
 
 
 
-- `monthly_income`, `loan_amount` and `times_late_before` are **features** (clues).
-- `repaid_late` is the **label** (the answer).
-- `name` is **neither**. A name is just an ID: it should never decide whether someone gets a loan.
+`monthly_income`, `loan_amount` and `times_late_before` are features. `repaid_late` is the label. `name` is neither: a name is only an ID, and it should never decide whether someone gets a loan.
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
-A new member, **Kabita**, earns NPR 20,000 a month, wants a loan of NPR 170,000 and was late 3 times before. Looking only at the table above, would you guess **Yes** or **No** for late repayment? What "rule" did your brain use?
+A new member, Kabita, earns NPR 20,000 a month, wants a loan of NPR 170,000 and was late 3 times before. Looking only at the table above, would you guess Yes or No for late repayment? What rule did you use?
 
 </div>
 
-You probably noticed something like "*low income + big loan + many past late payments → late*". Congratulations: your brain just did machine learning on 6 rows! The computer does exactly this, but on hundreds or millions of rows.
+You probably arrived at something like "low income + big loan + several past late payments → late". That is machine learning done in your head on 6 rows. The computer does the same thing on hundreds or millions of rows.
 
 
 ```python
@@ -215,40 +204,40 @@ print("\nLabel (y):", list(y_small))
     Label (y): ['Yes', 'No', 'No', 'Yes', 'No', 'No']
 
 
-### ✍️ Your turn
+### Exercise
 
-A **momo shop** wants to predict *how many plates it will sell tomorrow*. Which of these are features and which one is the label? `temperature`, `is_festival`, `plates_sold`, `day_of_week`, `shop_owner_name`.
+A momo shop wants to predict how many plates it will sell tomorrow. Which of these are features and which is the label? `temperature`, `is_festival`, `plates_sold`, `day_of_week`, `shop_owner_name`.
 
 
 ```python
-# ✍️ Write your answer as comments below
+# Write your answer as comments below
 # Features:
 # Label:
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
-- **Features:** `temperature`, `is_festival`, `day_of_week` (clues we know before the day starts).
-- **Label:** `plates_sold` (the answer we want to predict).
-- `shop_owner_name` is not useful: it is the same every day, so it gives no clue.
+- Features: `temperature`, `is_festival`, `day_of_week` (things we know before the day starts).
+- Label: `plates_sold` (what we want to predict).
+- `shop_owner_name` doesn't help. It's the same every day, so it tells us nothing.
 
 </details>
 
 ## 3. Two big families: supervised and unsupervised
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: answer key vs mixed bag</p>
+<p class="admonition-title">Think of it this way: answer key vs mixed bag</p>
 
-**Supervised learning = studying with an answer key.** Your SEE practice book has questions **and** the answers at the back. You practise, check, and correct yourself. The computer gets features **and** labels.
+**Supervised learning** is like studying from an SEE practice book that has the answers at the back. You practise, check and correct yourself. The computer gets features and labels.
 
-**Unsupervised learning = sorting a mixed bag with no labels.** After **Dashain shopping**, your mother empties one giant bag on the floor: clothes, sweets, tika items, kites, utensils. Nobody tells you the categories. You still naturally make piles of things that "go together". The computer gets features **only**, and finds groups by itself.
+**Unsupervised learning** is more like the evening after Dashain shopping, when your mother empties one big bag on the floor: clothes, sweets, tika items, kites, utensils. Nobody tells you the categories, yet you still make piles of things that go together. The computer gets features only and finds the groups itself.
 
 </div>
 
 | | Supervised | Unsupervised |
 |---|---|---|
-| **Has labels (answers)?** | ✅ Yes | ❌ No |
+| **Has labels (answers)?** | Yes | No |
 | **Goal** | Predict the answer for new cases | Discover hidden groups or patterns |
 | **Nepali example** | Will this sahakari member repay late? | Which kinds of shoppers visit our supermarket? |
 | **Common methods** | Decision tree, KNN, linear regression | K-Means clustering |
@@ -257,19 +246,19 @@ A **momo shop** wants to predict *how many plates it will sell tomorrow*. Which 
 
 | Question type | Name | Answer looks like | Example |
 |---|---|---|---|
-| "**How much?** / How many?" | **Regression** | A number | How many plates of jhol momo will we sell tomorrow? How many units will NEA need next month? |
-| "**Will it happen?** / Which one?" | **Classification** | A category (Yes/No, A/B/C) | Will this member repay late? Is this leaf healthy or diseased? |
+| "How much? / How many?" | **Regression** | A number | How many plates of jhol momo will we sell tomorrow? How many units will NEA need next month? |
+| "Will it happen? / Which one?" | **Classification** | A category (Yes/No, A/B/C) | Will this member repay late? Is this leaf healthy or diseased? |
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Quick trick</p>
+<p class="admonition-title">Tip</p>
 
-Look at the **label column**. If it holds **numbers you could average** (rupees, plates, kWh), it is **regression**. If it holds **categories** (Yes/No, Healthy/Sick, Gold/Silver), it is **classification**. If there is **no label at all**, it is **unsupervised**.
+Look at the label column. If it holds numbers you could sensibly average (rupees, plates, kWh), the task is regression. If it holds categories (Yes/No, Healthy/Sick, Gold/Silver), it's classification. If there's no label at all, it's unsupervised.
 
 </div>
 
-### ✍️ Your turn
+### Exercise
 
-For each problem, write **regression**, **classification** or **unsupervised**:
+For each problem, write regression, classification or unsupervised:
 
 1. Predict next month's NEA electricity bill in rupees for a house.
 2. Decide whether an eSewa transaction is fraud or genuine.
@@ -279,7 +268,7 @@ For each problem, write **regression**, **classification** or **unsupervised**:
 
 
 ```python
-# ✍️ Write your answers as comments
+# Write your answers as comments
 # 1.
 # 2.
 # 3.
@@ -288,7 +277,7 @@ For each problem, write **regression**, **classification** or **unsupervised**:
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 1. Regression (a number in rupees). 2. Classification (fraud / genuine). 3. Unsupervised (no labels, we look for groups). 4. Regression (a number). 5. Classification (late / on time).
 
@@ -297,19 +286,17 @@ For each problem, write **regression**, **classification** or **unsupervised**:
 ## 4. Training and testing: practice papers vs the real exam
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: SEE practice papers</p>
+<p class="admonition-title">Think of it this way: SEE practice papers</p>
 
-Before the SEE, students practise with **past question papers**. That is **training**.
+Before the SEE, students practise with past question papers. That's **training**. Then they sit the real exam, with questions they have never seen. That's **testing**.
 
-Then they sit the **real exam** with questions they have **never seen**. That is **testing**.
+Now imagine a student who gets hold of the real paper a week early and memorises the answers. They score 100%, but the score tells us nothing about whether they can do maths.
 
-Now imagine a student who somehow gets the real exam paper a week early and memorises the answers. They score 100%, but did they actually learn maths? No! The score tells us nothing about their real skill.
-
-So in ML we **hide** part of the data (usually 20%) as the "real exam". The model **never sees** it while learning. Only at the end do we test on it, to get an honest score. **No peeking!**
+So in ML we hide part of the data (usually 20%) as the real exam. The model never sees it while learning, and we only test on it at the end, to get an honest score.
 
 </div>
 
-Let us load a real-looking dataset: **800 members of a sahakari (cooperative)** with their loans, and whether they **repaid late** (`1`) or **on time** (`0`). The data is synthetic practice data.
+Now a more realistic dataset: 800 members of a sahakari with their loans, and whether they repaid late (`1`) or on time (`0`). It's synthetic practice data.
 
 
 ```python
@@ -432,7 +419,7 @@ print("Share late:", round(loans["repaid_late"].mean() * 100, 1), "%")
 
 ### Step 1: separate the clues (X) from the answer (y)
 
-For now we use only the **number** columns as clues. (Text columns like `occupation` need extra preparation, which we will see later.)
+For now we only use the number columns. Text columns like `occupation` need extra preparation, which comes later.
 
 
 ```python
@@ -467,24 +454,15 @@ print("Test rows    :", len(X_test))
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 What do those settings mean?</p>
+<p class="admonition-title">What do those settings mean?</p>
 
-- `test_size=0.2` → keep 20% aside as the exam.
-- `random_state=42` → shuffle the same way every time, so everyone in class gets the same result. (42 is just a habit; any number works.)
-- `stratify=y` → keep the same share of late payers (about 39%) in both sets, like making sure both practice and exam papers cover every chapter.
+`test_size=0.2` keeps 20% aside as the exam. `random_state=42` shuffles the same way every time, so everyone in class gets the same result (42 is just a habit; any number works). `stratify=y` keeps the same share of late payers, about 39%, in both sets, much like making sure the practice paper and the exam both cover every chapter.
 
 </div>
 
 ## 5. Training our first model: a decision tree
 
-A **decision tree** is a model that learns a list of **yes/no questions**, like a game of "20 questions". It is perfect for beginners because we can **see** the rules it learned.
-
-<div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the experienced loan officer</p>
-
-An experienced sahakari loan officer has questions in her head: *"Is the loan short-term? Is the loan large compared to income? Has this person been late before?"* A decision tree learns similar questions automatically from the past data.
-
-</div>
+A **decision tree** learns a list of yes/no questions, a bit like a game of "20 questions". It suits beginners well because we can actually see the rules it learned. An experienced sahakari loan officer carries similar questions in her head: is the loan short-term, is it large compared to income, has this person been late before? The tree learns its questions from the past data.
 
 
 ```python
@@ -493,13 +471,13 @@ from sklearn.tree import DecisionTreeClassifier
 # max_depth=3 → the tree may ask at most 3 questions in a row (keeps it simple)
 tree = DecisionTreeClassifier(max_depth=3, random_state=42)
 tree.fit(X_train, y_train)      # .fit() = "learn from the practice set"
-print("Training finished! 🎉")
+print("Training finished.")
 ```
 
-    Training finished! 🎉
+    Training finished.
 
 
-That one line `tree.fit(...)` is where the learning happens. Now let us **look inside** the model.
+The line `tree.fit(...)` is where the learning happens. Now we can look inside the model.
 
 
 ```python
@@ -519,21 +497,18 @@ plt.show()
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 How to read the tree</p>
+<p class="admonition-title">How to read the tree</p>
 
-- Start at the **top box** and answer its question. If the answer is **True**, go **left**; if **False**, go **right**.
-- `samples` = how many training members reached that box.
-- `value` = how many were [on time, late] in that box.
-- `class` = the tree's guess for members who end up there. **Orange** boxes lean "On time" and **blue** boxes lean "Late"; darker means more confident.
+Start at the top box and answer its question. If the answer is True, go left; if False, go right. In each box, `samples` is how many training members reached it, `value` is how many of them were [on time, late], and `class` is the tree's guess for members who end up there. Orange boxes lean "On time" and blue boxes lean "Late"; the darker the colour, the more confident the guess.
 
-Notice the questions make business sense: **short loan terms** (bigger monthly instalments), **big loans compared to income**, and **many previous late payments** push towards "Late".
+The questions make business sense. Short loan terms (which mean bigger monthly instalments), big loans compared to income and many previous late payments all push towards "Late".
 
 </div>
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
-About 39% of members pay late. If a lazy model **always** guessed "On time", what accuracy would it get? Do you think our tree will beat that?
+About 39% of members pay late. If a lazy model always guessed "On time", what accuracy would it get? Do you think our tree will beat that?
 
 </div>
 
@@ -561,12 +536,12 @@ print("Lazy guess accuracy:", round(lazy_accuracy * 100, 1), "%")
     Lazy guess accuracy: 60.6 %
 
 
-**Accuracy** = the percentage of test members the model guessed correctly. Our tree beats the lazy guess, but it is far from perfect. That is normal and honest: people's lives are messy, and five columns cannot capture everything.
+**Accuracy** is the percentage of test members the model guessed correctly. Our tree beats the lazy guess but it's far from perfect, which is normal. People's lives are messy, and five columns can't capture everything.
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Always compare with a simple baseline</p>
+<p class="admonition-title">Always compare with a simple baseline</p>
 
-"75% accuracy" sounds great until you learn that always saying "No" would give 80%. A **baseline** is the score of the laziest possible guess. A useful model must beat it.
+"75% accuracy" sounds good until you learn that always saying "No" would give 80%. A **baseline** is the score of the laziest possible guess, and a useful model has to beat it.
 
 </div>
 
@@ -592,20 +567,20 @@ print("Estimated chance of late repayment:", round(chance * 100), "%")
     Estimated chance of late repayment: 58 %
 
 
-### ✍️ Your turn
+### Exercise
 
-Change the new member to a **civil servant earning NPR 60,000**, borrowing **NPR 200,000** for **36 months**, with **0** previous late payments. What does the tree predict? Follow the path in the tree picture to check.
+Change the new member to a civil servant earning NPR 60,000, borrowing NPR 200,000 over 36 months, with 0 previous late payments. What does the tree predict? Follow the path in the tree picture to check.
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 # Hint: copy the cell above and change the numbers
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 new_member = pd.DataFrame({"age": [45], "monthly_income_npr": [60000],
@@ -614,27 +589,22 @@ new_member = pd.DataFrame({"age": [45], "monthly_income_npr": [60000],
 print(tree.predict(new_member)[0], tree.predict_proba(new_member)[0][1])
 ```
 
-The term is more than 18 months and there were no previous late payments, so the tree follows the right-hand branch and predicts **On time** (0).
+The term is more than 18 months and there were no previous late payments, so the tree follows the right-hand branch and predicts On time (0).
 
 </details>
 
 ## 6. Overfitting: memorising the guide book
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the guide-book memoriser</p>
+<p class="admonition-title">Think of it this way: the guide-book memoriser</p>
 
-Two SEE students prepare for maths.
+Two SEE students prepare for maths. Anjali understands why each method works. Nabin memorises every answer in the guide book word for word. On the guide-book questions Nabin scores 100%, but in the real exam the numbers are slightly different and he's stuck. Anjali does fine.
 
-- **Anjali** understands *why* each method works.
-- **Nabin** memorises every answer in the guide book word by word.
-
-On the guide-book questions, Nabin scores 100%. On the real exam, the numbers are slightly different, and Nabin panics. Anjali does fine.
-
-A model that memorises its training data instead of learning general patterns is **overfitting**. It looks brilliant in practice and fails in the real world.
+A model that memorises its training data instead of learning general patterns is **overfitting**. It looks excellent in practice and fails in the real world.
 
 </div>
 
-Let us watch it happen. We let the tree ask more and more questions (a deeper tree) and compare its practice score and exam score.
+We can watch this happen. Below, the tree is allowed to ask more and more questions (a deeper tree), and we compare its practice score with its exam score.
 
 
 ```python
@@ -744,15 +714,15 @@ plt.show()
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 What do you notice?</p>
+<p class="admonition-title">What do you notice?</p>
 
-The practice score climbs towards 100% as the tree gets deeper. The exam score does **not** follow; it actually drops. That gap is overfitting: the deep tree has memorised the 640 training members, including their random noise. This is exactly why we keep a hidden test set.
+The practice score climbs towards 100% as the tree gets deeper. The exam score doesn't follow; it actually drops. That gap is overfitting: the deep tree has memorised the 640 training members, random noise included. It's exactly why we keep a hidden test set.
 
 </div>
 
-## 7. The ML workflow: a 6-step recipe
+## 7. The ML workflow in six steps
 
-Every ML project, from a sahakari spreadsheet to Google's systems, follows roughly the same recipe. Think of it as cooking momo.
+Every ML project, from a sahakari spreadsheet to Google's systems, follows roughly the same steps. Making momo is a fair comparison.
 
 | Step | ML step | Momo kitchen | What we did today |
 |---|---|---|---|
@@ -763,52 +733,47 @@ Every ML project, from a sahakari spreadsheet to Google's systems, follows rough
 | 5 | **Train the model** | Steam the momo | `tree.fit(X_train, y_train)` |
 | 6 | **Evaluate, then use (carefully)** | Taste, adjust the spice, then serve | Accuracy vs baseline, then predict new members |
 
-<div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 The recipe loops</p>
+Real projects go round these steps many times. A poor score at step 6 usually sends you back to step 2 or 3. In my experience better data or better clues help more than a fancier algorithm.
 
-Real projects go round this loop many times. A poor score at step 6 usually sends you back to step 2 or 3: better data or better clues help more than a fancier algorithm.
+## 8. Where is ML used in Nepal?
 
-</div>
-
-## 8. Where is ML used? A Nepal gallery
-
-ML is used for five broad jobs: **prediction**, **forecasting** (prediction over time), **recommendation**, **classification** and **decision support** (helping a human decide, not replacing them).
+ML does five broad jobs: prediction, forecasting (prediction over time), recommendation, classification and **decision support**, which means helping a human decide rather than replacing them.
 
 | Use case | Type of task | Features (clues) | Label (answer) |
 |---|---|---|---|
-| ⚡ **NEA electricity demand** | Forecasting (regression) | Hour, temperature, festival days, past demand | Megawatts needed tomorrow evening |
-| 🏦 **Bank / sahakari loan default** | Classification + decision support | Income, loan size, repayment history | Will default: Yes/No |
-| 🛒 **Daraz product recommendations** | Recommendation | What you clicked, bought, searched | Products you are likely to buy |
-| 🌾 **Crop disease from phone photos** | Classification | Pixels of a leaf photo | Healthy / blight / rust |
-| ⛰️ **Landslide risk** | Classification / prediction | Rainfall, slope, soil, road cuts | High / low risk this monsoon |
-| 🏥 **Hospital readmission** | Classification + decision support | Age, diagnosis, length of stay | Back within 30 days: Yes/No |
+| NEA electricity demand | Forecasting (regression) | Hour, temperature, festival days, past demand | Megawatts needed tomorrow evening |
+| Bank / sahakari loan default | Classification + decision support | Income, loan size, repayment history | Will default: Yes/No |
+| Daraz product recommendations | Recommendation | What you clicked, bought, searched | Products you are likely to buy |
+| Crop disease from phone photos | Classification | Pixels of a leaf photo | Healthy / blight / rust |
+| Landslide risk | Classification / prediction | Rainfall, slope, soil, road cuts | High / low risk this monsoon |
+| Hospital readmission | Classification + decision support | Age, diagnosis, length of stay | Back within 30 days: Yes/No |
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Decision support, not decision replacement</p>
+<p class="admonition-title">Decision support, not decision replacement</p>
 
-In almost every row above, a **human** still makes the final call: the loan officer, the doctor, the district disaster office. The model gives a warning or a ranking, and the person adds context the data does not know (for example, "this farmer's crop insurance just paid out").
+In almost every row above, a person still makes the final call: the loan officer, the doctor, the district disaster office. The model gives a warning or a ranking, and the person adds context the data doesn't have (for example, "this farmer's crop insurance just paid out").
 
 </div>
 
 ## 9. Ethics first: bias and fairness
 
 <div class="admonition danger" markdown="1">
-<p class="admonition-title">⚖️ When a model learns unfair habits</p>
+<p class="admonition-title">When a model learns unfair habits</p>
 
-A model learns from **past decisions**, and past decisions can be unfair.
+A model learns from past decisions, and past decisions can be unfair.
 
-Imagine a bank trained a model on old data in which farmers from a remote district were often given **short, expensive loans** because of an old policy. Those farmers paid late more often, **because of the loan terms**, not because they were less honest. A model trained on that data may learn "**district = remote → risky**" and keep rejecting good farmers. The unfairness becomes automatic and invisible.
+Suppose a bank trained a model on old data in which farmers from a remote district were often given short, expensive loans because of an old policy. Those farmers paid late more often because of the loan terms, not because they were less honest. A model trained on that data may learn "remote district → risky" and keep rejecting good farmers. The unfairness becomes automatic and hard to see.
 
-Ask these questions about every model:
+Questions to ask about every model:
 
-- **Who could be harmed** if the model is wrong? (A rejected loan can mean a missed planting season.)
-- Does it treat groups (district, gender, caste, occupation) **differently for no good reason**?
-- Are we using columns that **should not** decide, such as names, religion or ethnicity, or proxies for them?
-- Is a **human** checking important decisions, and can a member **appeal**?
+- Who could be harmed if the model is wrong? (A rejected loan can mean a missed planting season.)
+- Does it treat groups (district, gender, caste, occupation) differently for no good reason?
+- Are we using columns that shouldn't decide, such as names, religion or ethnicity, or proxies for them?
+- Is a person checking important decisions, and can a member appeal?
 
 </div>
 
-Let us at least *look* at how late repayment differs by district and occupation in our data.
+Let's at least look at how late repayment differs by district and occupation in our data.
 
 
 ```python
@@ -836,31 +801,31 @@ print((loans.groupby("occupation")["repaid_late"].mean() * 100).round(1).sort_va
     Name: repaid_late, dtype: float64
 
 
-The differences are small here, but if we included `district` as a feature, the model might still lean on it. Checking results **group by group** is the first habit of responsible analysis. We go deeper in Session 3.2.
+The differences are small here, but if we included `district` as a feature the model might still lean on it. Checking results group by group is the first habit of responsible analysis, and we'll go further in Session 3.2.
 
-## 🎲 Class activity: "Be the algorithm"
+## Class activity: Guess the rule
 
 <div class="admonition activity" markdown="1">
-<p class="admonition-title">🎲 Class activity (15 minutes)</p>
+<p class="admonition-title">In class (15 minutes)</p>
 
-**Materials:** 20 paper cards prepared by the instructor. Each card describes one sahakari member: income, loan size, loan term and previous late payments. The **back** of the card says "Late" or "On time".
+I'll bring 20 paper cards. Each one describes a sahakari member (income, loan size, loan term, previous late payments), and the back says "Late" or "On time".
 
-1. **Training (5 min):** In groups of four, take 14 cards and read **both sides**. Find **2–3 simple rules** that separate "Late" from "On time" (for example, "*if previous late ≥ 2 → Late*"). Write your rules on a sheet: this is your **model**.
-2. **Testing (5 min):** The instructor reads out the 6 hidden cards (front side only). Each group uses **only its written rules** to guess. No changing rules now!
-3. **Scoring (5 min):** Reveal the answers. Each group calculates its **accuracy** (correct ÷ 6).
-4. **Discuss:** Which group had the most rules? Did more rules help, or did that group **overfit**? Did any rule feel **unfair** to someone?
+1. **Training (5 min).** In groups of four, take 14 cards and read both sides. Find two or three simple rules that separate "Late" from "On time", for example "if previous late ≥ 2 → Late". Write them on a sheet. That sheet is your model.
+2. **Testing (5 min).** I read out the 6 hidden cards, front side only. Each group uses only its written rules to guess, with no changes allowed.
+3. **Scoring (5 min).** We reveal the answers and each group works out its accuracy (correct ÷ 6).
+4. **Discussion.** Which group had the most rules? Did more rules help, or did that group overfit? Did any rule feel unfair to someone?
 
 </div>
 
-## ⚠️ Common mistakes
+## Common mistakes
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Watch out</p>
+<p class="admonition-title">Watch out for</p>
 
-- **Testing on the training data** → a fake, too-high score. Always test on the hidden set.
-- **Putting the label inside X** → the model "cheats" by reading the answer. Check that `y`'s column is not in `X`.
-- **Using clues you won't have in time.** To predict tomorrow's momo sales, you cannot use tomorrow's revenue as a clue.
-- **Forgetting the baseline.** Always compare with the lazy guess.
+- **Testing on the training data.** You get a falsely high score. Always test on the hidden set.
+- **Putting the label inside X.** The model "cheats" by reading the answer, so check that `y`'s column isn't in `X`.
+- **Using clues you won't have in time.** To predict tomorrow's momo sales, you can't use tomorrow's revenue as a clue.
+- **Forgetting the baseline.** Compare with the lazy guess every time.
 - **Trusting the model blindly.** A model is a helper with experience, not a judge.
 
 </div>
@@ -872,110 +837,110 @@ try:
     tree.predict(pd.DataFrame({"age": [30], "monthly_income_npr": [40000]}))
 except ValueError as error:
     print("ValueError:", str(error)[:120], "...")
-    print("👉 Fix: give the model exactly the same feature columns it was trained on.")
+    print("Fix: give the model exactly the same feature columns it was trained on.")
 ```
 
     ValueError: The feature names should match those that were passed during fit.
     Feature names seen at fit time, yet now missing:
     - loa ...
-    👉 Fix: give the model exactly the same feature columns it was trained on.
+    Fix: give the model exactly the same feature columns it was trained on.
 
 
-## ✅ Quick quiz
+## Check your understanding
 
 **1.** In the momo shop example, is `temperature` a feature or a label?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-A **feature** (a clue). The label is what we want to predict, such as `plates_sold`.
+A feature (a clue). The label is what we want to predict, such as `plates_sold`.
 
 </details>
 
 **2.** What is the difference between supervised and unsupervised learning, in one sentence?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-Supervised learning learns from examples **with** answers (labels) to predict answers; unsupervised learning has **no** answers and finds groups or patterns by itself.
+Supervised learning learns from examples with answers (labels) in order to predict answers; unsupervised learning has no answers and finds groups or patterns by itself.
 
 </details>
 
 **3.** "Predict how many tourists will stay in Chitlang next weekend." Regression or classification?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-**Regression**: the answer is a number ("how many?").
+Regression, because the answer is a number ("how many?").
 
 </details>
 
 **4.** Why do we keep a test set hidden from the model?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-To get an **honest** score on data the model has never seen, like a real exam. Testing on practice data rewards memorising (overfitting).
+To get an honest score on data the model has never seen, like a real exam. Testing on practice data rewards memorising (overfitting).
 
 </details>
 
 **5.** A model gets 99% on training data and 60% on test data. What is happening?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-**Overfitting**: it memorised the training data (the guide book) instead of learning general patterns. Try a simpler model (for example, a smaller `max_depth`) or get more data.
+Overfitting. It memorised the training data (the guide book) instead of learning general patterns. Try a simpler model, for example a smaller `max_depth`, or get more data.
 
 </details>
 
-## 📝 Assignment connection: Discussion Questions "ML Foundation" (5%)
+## Linking to the assignment: Discussion Questions "ML Foundation" (5%)
 
-You will post answers in the class discussion and reply to classmates. The questions are:
+You'll post answers in the class discussion and reply to classmates. The questions are:
 
-1. Explain **supervised vs unsupervised** learning with **one example of each**.
+1. Explain **supervised vs unsupervised** learning with one example of each.
 2. Explain **features vs labels** with an example.
 3. Describe a **classification** problem.
 4. Describe a **regression** problem.
 5. Why does **ML matter for decision-making**?
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">🧩 Answer-planning template (fill in with your own ideas)</p>
+<p class="admonition-title">Planning your answers</p>
 
-For **each** question, plan four short parts:
+For each question, plan four short parts:
 
 | Part | What to write | Prompt to get you started |
 |---|---|---|
 | **Define** | One plain-English sentence | "In simple words, ___ means ___." |
-| **Example** | A **Nepal-based** example of your own (not one from this notebook) | "For example, a ___ in ___ could use ___ to ___." |
+| **Example** | A Nepal-based example of your own (not one from this notebook) | "For example, a ___ in ___ could use ___ to ___." |
 | **Features / label** | Name the clues and the answer | "The clues would be ___, ___, ___ and the answer would be ___." |
 | **Why it matters** | Who benefits, and one risk | "This helps ___ decide ___, but we must be careful about ___." |
 
-For **question 5**, also mention **decision support** (a human stays in charge) and one **ethical** concern (bias, privacy or fairness).
+For question 5, also mention decision support (a person stays in charge) and one ethical concern such as bias, privacy or fairness.
 
 </div>
 
 **Checklist mapped to the rubric:**
 
 - [ ] **Engagement (25%)**: answer all five questions, and post on time.
-- [ ] **Quality (25%)**: correct definitions, **your own** Nepali examples, features and labels named clearly.
+- [ ] **Quality (25%)**: correct definitions, your own Nepali examples, features and labels named clearly.
 - [ ] **Peer interaction (25%)**: reply to at least two classmates with something useful: add an example, ask a question, or politely suggest a correction.
 - [ ] **Professionalism (25%)**: clear writing, respectful tone, cite the readings where you use them.
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Integrity</p>
+<p class="admonition-title">Integrity</p>
 
-Do not copy the examples from this notebook or from an AI chatbot word for word. Graders reward **your own** thinking and local examples, such as your family's shop, your village's cooperative, or your workplace.
+Don't copy the examples from this notebook or from an AI chatbot word for word. I'm looking for your own thinking and local examples: your family's shop, your village's cooperative, your workplace.
 
 </div>
 
-## 📚 Go further
+## Further reading
 
-- **Machine Learning Mastery with Python**, pp. 26–82 (the ML workflow and first models in Python).
-- Course Reader: **Module 09** (pp. 296–312).
-- [A visual introduction to machine learning (R2D3)](http://www.r2d3.us/visual-intro-to-machine-learning-part-1/): a beautiful scrolling story about decision trees.
+- *Machine Learning Mastery with Python*, pp. 26–82 (the ML workflow and first models in Python).
+- Course Reader: Module 09 (pp. 296–312).
+- [A visual introduction to machine learning (R2D3)](http://www.r2d3.us/visual-intro-to-machine-learning-part-1/): a scrolling visual story about decision trees.
 - [Google: Introduction to Machine Learning](https://developers.google.com/machine-learning/intro-to-ml): short and free.
 
-## 🗣️ New words
+## Vocabulary
 
 | Word | Plain meaning |
 |---|---|

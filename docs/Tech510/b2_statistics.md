@@ -1,36 +1,36 @@
-# Bonus — Statistics in Plain English
+# Bonus: Statistics in Plain English
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aayush181509/MSAI-Tech510/blob/main/notebooks/b2_statistics.ipynb)
 
-**Big idea:** Statistics is simply a set of tools for describing a pile of numbers honestly and for deciding when a difference is real and when it is just luck.
+Statistics is a set of tools for two jobs: describing a pile of numbers honestly, and deciding when a difference is real and when it's just luck.
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">📌 Bonus topic</p>
+<p class="admonition-title">Bonus topic</p>
 
-This is a **bonus / reference page**. The course description promises **"statistical analysis"**, but no session is dedicated to it. Use this page alongside the **EDA sessions in Module 2 (CLO4)** and before the **predictive models in Module 3 (CLO5)**.
+This is a reference page. The course description promises "statistical analysis", but no session is dedicated to it, so use this page alongside the EDA sessions in Module 2 (CLO4) and before the predictive models in Module 3 (CLO5).
 
 </div>
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">🎯 Learning goals</p>
+<p class="admonition-title">Learning goals</p>
 
 By the end of this page you can:
 
-- Describe the **centre** (mean, median, mode) and **spread** (range, IQR, standard deviation) of a column.
-- Explain **percentiles**, the **normal distribution** and **why sample size matters**.
-- Measure and plot a **correlation**.
-- Run a simple **two-group comparison**, read a **p-value** and a **confidence interval** in plain English.
-- Avoid common traps: **misleading averages** and **Simpson's paradox**.
+- Describe the centre (mean, median, mode) and spread (range, IQR, standard deviation) of a column.
+- Explain percentiles, the normal distribution and why sample size matters.
+- Measure and plot a correlation.
+- Run a simple two-group comparison and read a p-value and a confidence interval in plain English.
+- Avoid misleading averages and Simpson's paradox.
 
 </div>
 
-🧭 **Where we are:** You can load, clean and plot data. This page gives you the vocabulary to *talk about* what the numbers show, with the right amount of confidence.
+You can already load, clean and plot data. This page gives you the words to talk about what the numbers show, with the right amount of confidence.
 
-## ▶️ Setup
+## Setup
 
 
 ```python
-# ▶️ SETUP — just run this cell (Shift + Enter). No need to understand it yet.
+# Setup: run this cell first (Shift + Enter). You don't need to understand it yet.
 import os
 import numpy as np
 import pandas as pd
@@ -47,22 +47,20 @@ homestay = load_data("chitlang_homestay.csv")
 momo = load_data("momo_shop_sales.csv")
 school = load_data("school_results.csv").drop_duplicates()
 np.random.seed(42)
-print("Ready!")
+print("Ready.")
 ```
 
-    Ready!
+    Ready.
 
 
 ## 1. The centre: mean, median and mode
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the village income</p>
+<p class="admonition-title">Think of it this way: the village income</p>
 
-Ten families live in a small village. Nine earn about NPR 25,000 a month. One family has a son working in Dubai and earns NPR 400,000.
+Ten families live in a small village. Nine earn about NPR 25,000 a month. One has a son working in Dubai and earns NPR 400,000.
 
-- The **mean** (average) is pulled up by the Dubai family, so it says "the typical family earns NPR 62,400". That is not true for anyone!
-- The **median** (the middle value when you line everyone up) says NPR 25,000. That describes the typical family much better.
-- The **mode** is the most common value.
+The **mean** (average) gets pulled up by that one family and says the typical family earns NPR 62,400, which isn't true for anyone. The **median**, the middle value when you line everyone up, says NPR 25,000, and that describes a typical family much better. The **mode** is simply the most common value.
 
 </div>
 
@@ -79,7 +77,7 @@ print("Mode  :", village.mode()[0])
     Mode  : 25000
 
 
-Now on real-looking data: the total bill of Chitlang homestay bookings.
+Now the same idea on the total bill of the Chitlang homestay bookings.
 
 
 ```python
@@ -95,11 +93,9 @@ print("Most common room type (mode):", homestay["room_type"].mode()[0])
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Which one should I use?</p>
+<p class="admonition-title">Which one should I use?</p>
 
-- **Mean** when the data is roughly balanced with no huge outliers.
-- **Median** when there are a few very big (or very small) values: incomes, house prices, bills.
-- **Mode** for categories (most popular momo, most used payment method).
+Use the mean when the data is roughly balanced with no huge outliers, and the median when a few very big (or very small) values are present, as with incomes, house prices and bills. The mode is for categories: the most popular momo, the most used payment method.
 
 If the mean is much bigger than the median, a few big values are pulling it up.
 
@@ -107,13 +103,13 @@ If the mean is much bigger than the median, a few big values are pulling it up.
 
 ## 2. The spread: range, IQR and standard deviation
 
-Two momo shops can both sell 100 plates a day *on average*. One sells 98–102 every day; the other sells 20 on some days and 180 on others. Same average, very different businesses. **Spread** measures this.
+Two momo shops can both sell 100 plates a day on average. One sells 98 to 102 every day; the other sells 20 on some days and 180 on others. Same average, very different businesses. **Spread** measures that difference.
 
 | Measure | Plain meaning |
 |---|---|
 | **Range** | Biggest minus smallest. Easy, but one strange value ruins it. |
-| **IQR** (interquartile range) | The width of the **middle half** of the data (75th percentile minus 25th percentile). Ignores extremes. |
-| **Standard deviation (std)** | **How far values usually are from the average.** Small std = values huddle close to the mean. |
+| **IQR** (interquartile range) | The width of the middle half of the data (75th percentile minus 25th percentile). Ignores extremes. |
+| **Standard deviation (std)** | How far values usually are from the average. A small std means values sit close to the mean. |
 
 
 ```python
@@ -131,12 +127,12 @@ print("Standard deviation :", round(plates.std(), 1))
     Standard deviation : 20.1
 
 
-**What this tells us:** on a typical day the buff momo sales are within about one standard deviation (roughly ±20 plates) of the average.
+So on a typical day, buff momo sales are within about one standard deviation (roughly ±20 plates) of the average.
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
-Which momo type do you think has the **biggest spread** in daily plates sold? Hint: jhol momo sales depend a lot on the weather.
+Which momo type do you think has the biggest spread in daily plates sold? Hint: jhol momo sales depend a lot on the weather.
 
 </div>
 
@@ -205,11 +201,9 @@ momo.groupby("momo_type")["plates_sold"].agg(["mean", "std"]).round(1)
 ## 3. Percentiles: where do you stand?
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: SEE results</p>
+<p class="admonition-title">Think of it this way: SEE results</p>
 
-If someone says "I am in the **90th percentile** of SEE results", it means they scored **higher than 90% of students**. It does not mean they scored 90 marks. A percentile tells you your **position in the line**, not your score.
-
-The **median** is just the 50th percentile: half are below, half are above.
+If someone says they're in the 90th percentile of SEE results, they scored higher than 90% of students. It doesn't mean they scored 90 marks. A **percentile** tells you your position in the line, not your score. The median is just the 50th percentile: half below, half above.
 
 </div>
 
@@ -238,31 +232,31 @@ print(f"A score of {score} is higher than {pct_below:.0f}% of students.")
     A score of 70 is higher than 61% of students.
 
 
-### ✍️ Your turn
+### Exercise
 
 What is the 90th percentile of `price_per_night_npr` in the homestay data? In one sentence, what does that number mean for a guest?
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 print(homestay["price_per_night_npr"].quantile(0.90))
 ```
 
-90% of bookings paid **less than** this price per night; only the top 10% paid more.
+90% of bookings paid less than this price per night; only the top 10% paid more.
 
 </details>
 
-## 4. The normal distribution: the "bell curve"
+## 4. The normal distribution: the bell curve
 
-Measure the height of 1,000 students. Most are near the average, fewer are very short or very tall, and the shape looks like a **bell**. This shape is called the **normal distribution** and it appears everywhere: heights, exam errors, the weight of a packet of Wai Wai.
+Measure the height of 1,000 students. Most are near the average, fewer are very short or very tall, and the histogram looks like a bell. This shape is called the **normal distribution**, and you'll see it in heights, exam errors, even the weight of a packet of Wai Wai.
 
 
 ```python
@@ -286,15 +280,9 @@ plt.show()
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 The 68–95–99.7 rule</p>
+<p class="admonition-title">The 68-95-99.7 rule</p>
 
-For data shaped like a bell:
-
-- about **68%** of values are within **1 std** of the mean,
-- about **95%** within **2 std**,
-- about **99.7%** within **3 std**.
-
-So a student taller than 162 + 3 × 8 = 186 cm is *very* rare.
+For bell-shaped data, about 68% of values are within 1 std of the mean, about 95% within 2 std, and about 99.7% within 3 std. So a student taller than 162 + 3 × 8 = 186 cm is very rare.
 
 </div>
 
@@ -311,16 +299,15 @@ print(f"Within 1 std: {within_1:.1f}%   Within 2 std: {within_2:.1f}%")
 ## 5. Sampling: tasting the dal
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: tasting the dal</p>
+<p class="admonition-title">Think of it this way: tasting the dal</p>
 
-To check the salt in a big pot of dal, you don't drink the whole pot. You **stir it** and taste **one spoon**. That spoon is a **sample**; the pot is the **population**.
+To check the salt in a big pot of dal, you don't drink the whole pot. You stir it and taste one spoon. That spoon is a **sample**; the pot is the **population**.
 
-- If you don't stir (a **biased** sample), you might taste only the salty top.
-- One drop is not enough; a full spoon gives a better idea. **Bigger samples give more reliable answers.**
+If you don't stir, you might taste only the salty top, which is a **biased** sample. And one drop tells you less than a full spoon: bigger samples give more reliable answers.
 
 </div>
 
-Let's treat all 700 homestay bookings as "the pot" and taste samples of different sizes.
+Let's treat all 700 homestay bookings as the pot and taste samples of different sizes.
 
 
 ```python
@@ -359,15 +346,11 @@ plt.show()
     
 
 
-**What this tells us:** with only 5 bookings your guess can be off by more than a thousand rupees. With 200 bookings, your guess is almost always close.
+With only 5 bookings your guess can be off by more than a thousand rupees. With 200, it's almost always close.
 
 ## 6. Correlation: do two things move together?
 
-**Correlation** (written *r*) is a number from **−1 to +1**:
-
-- **+1**: when one goes up, the other always goes up (more study hours → higher marks).
-- **0**: no straight-line relationship.
-- **−1**: when one goes up, the other always goes down (higher temperature → fewer bowls of jhol momo).
+**Correlation** (written *r*) is a number from −1 to +1. At +1, when one goes up the other always goes up (more study hours, higher marks). At −1, when one goes up the other always goes down (higher temperature, fewer bowls of jhol momo). Around 0 there's no straight-line relationship.
 
 
 ```python
@@ -392,9 +375,9 @@ plt.show()
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Predict before you run</p>
+<p class="admonition-title">Before you run it</p>
 
-Will the correlation between **temperature** and **jhol momo plates sold** be positive or negative?
+Will the correlation between temperature and jhol momo plates sold be positive or negative?
 
 </div>
 
@@ -408,15 +391,15 @@ print("Temperature vs jhol plates:", round(jhol["temperature_c"].corr(jhol["plat
 
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Correlation is not causation</p>
+<p class="admonition-title">Correlation is not causation</p>
 
-In summer, both **ice cream sales** and **drowning accidents** go up. Ice cream does not cause drowning; hot weather causes both. Always ask: *is there a hidden third thing?*
+In summer, both ice cream sales and drowning accidents go up. Ice cream doesn't cause drowning; hot weather drives both. Always ask whether there's a hidden third factor.
 
 </div>
 
 ## 7. Is the difference real? A gentle hypothesis test
 
-**Question:** does the momo shop really sell more on weekends (Friday and Saturday), or could the difference just be luck?
+Does the momo shop really sell more on weekends (Friday and Saturday), or could the difference just be luck?
 
 
 ```python
@@ -430,30 +413,25 @@ print("Average on weekdays:", round(weekday.mean()), "plates")
 print("Difference         :", round(weekend.mean() - weekday.mean()), "plates")
 ```
 
-    Average on weekends:
-
-     480 plates
+    Average on weekends: 480 plates
     Average on weekdays: 389 plates
     Difference         : 91 plates
 
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the suspicious coin at Dashain</p>
+<p class="admonition-title">Think of it this way: the coin at Dashain</p>
 
-Your cousin tosses a coin during Dashain card games and gets heads 3 times in a row. Suspicious? Not really, that happens by luck quite often. Heads **20 times in a row**? Now you're sure the coin is unfair.
+Your cousin tosses a coin during Dashain card games and gets heads three times in a row. Suspicious? Not really; that happens by luck quite often. Twenty heads in a row, though, and you'd be sure the coin was unfair.
 
-A hypothesis test asks: **"If there were really no difference, how surprising would my result be?"**
+A hypothesis test asks the same question: if there were really no difference, how surprising would my result be?
 
 </div>
 
 ### The p-value without jargon
 
-The **p-value** is the answer to that question: *the chance of seeing a difference at least this big if, in truth, weekends and weekdays were the same.*
+The **p-value** answers that question. It's the chance of seeing a difference at least this big if, in truth, weekends and weekdays were the same. A small p-value (the usual cut-off is 0.05) means the result would be very surprising by luck alone, so the difference is probably real. A big one means luck could easily explain it, and we can't claim a real difference.
 
-- **Small p-value** (common rule: below 0.05) → "this would be very surprising by luck alone, so the difference is probably real".
-- **Big p-value** → "luck could easily explain it; we can't claim a real difference".
-
-We'll use `scipy` if it is installed (it is in Colab). If not, we do a **permutation test** with NumPy: shuffle the "weekend" labels many times and see how often luck alone produces a difference this big.
+We'll use `scipy` if it's installed (it is in Colab). If not, the code falls back to a **permutation test** with NumPy: shuffle the "weekend" labels many times and see how often luck alone produces a difference this big.
 
 
 ```python
@@ -484,9 +462,9 @@ print("p-value:", p_value)
 
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Reading a number like 1.2e-31</p>
+<p class="admonition-title">Reading a number like 1.2e-31</p>
 
-Python writes very small numbers in **scientific notation**. `e-31` means "move the decimal point 31 places to the left", so `1.2e-31` is 0.000...00012 with 30 zeros after the point. In plain words: **practically zero**.
+Python writes very small numbers in **scientific notation**. `e-31` means "move the decimal point 31 places to the left", so `1.2e-31` is 0.000...00012 with 30 zeros after the point. In other words, practically zero.
 
 </div>
 
@@ -517,13 +495,13 @@ plt.show()
     
 
 
-**What this tells us:** the p-value is tiny and the red line is far away from the grey "luck" pile, so the weekend boost is real, not a fluke.
+The p-value is tiny and the red line sits far from the grey pile of "luck" differences, so the weekend boost is real, not a fluke.
 
 ## 8. Confidence intervals with the bootstrap
 
-The average homestay rating in our data is about 4.2. But that is from *our* sample of guests. If we collected another year of data, would it be 4.1? 4.3? A **confidence interval** gives a range of believable values.
+The average homestay rating in our data is about 4.2. But that comes from our particular sample of guests. Another year of data might give 4.1, or 4.3. A **confidence interval** gives a range of believable values.
 
-The **bootstrap** is a simple trick: re-sample our own data (with replacement) thousands of times, compute the average each time, and look at the middle 95% of those averages.
+The **bootstrap** is a simple way to get one. Re-sample your own data (with replacement) thousands of times, compute the average each time, and look at the middle 95% of those averages.
 
 
 ```python
@@ -544,22 +522,22 @@ print(f"95% confidence interval: {low:.2f} to {high:.2f}")
     95% confidence interval: 4.12 to 4.19
 
 
-**In plain English:** "Our best guess for the average guest rating is about 4.2 stars, and we are fairly confident the true average is between these two numbers."
+In a report you'd write something like: "Our best estimate of the average guest rating is about 4.2 stars, and we're fairly confident the true average lies between these two numbers."
 
-### ✍️ Your turn
+### Exercise
 
-Use the same bootstrap code to find a 95% confidence interval for the average **nights** per booking.
+Use the same bootstrap code to find a 95% confidence interval for the average number of nights per booking.
 
 
 ```python
-# ✍️ Write your code below
+# Write your code below
 # Hint: copy the cell above and change "rating" to "nights"
 
 
 ```
 
 <details markdown="1">
-<summary>👀 Show answer</summary>
+<summary>Show answer</summary>
 
 ```py
 nights = homestay["nights"].to_numpy()
@@ -571,9 +549,9 @@ print(np.percentile(boot, [2.5, 97.5]))
 
 ## 9. Common statistical traps
 
-**Trap 1: misleading averages.** We saw it with the village income. Whenever you report an average of money, also look at the median.
+The first is the misleading average, which we saw with the village income. Whenever you report an average amount of money, look at the median too.
 
-**Trap 2: Simpson's paradox.** A trend can **flip** when you split data into groups. Here is a small made-up example of two microbus drivers and their on-time record.
+The second is **Simpson's paradox**: a trend can flip when you split the data into groups. Here's a small made-up example of two microbus drivers and their on-time record.
 
 
 ```python
@@ -712,49 +690,47 @@ overall
 
 
 
-**What this tells us:** Sagar is more punctual on **both** routes, yet Hari looks better overall, because Hari mostly drives the easy city route. Always check whether a hidden group (here, the route) is mixing things up.
+Sagar is more punctual on both routes, yet Hari looks better overall, because Hari mostly drives the easy city route. Check whether a hidden group (here, the route) is mixing things up.
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Other traps to remember</p>
+<p class="admonition-title">Other traps</p>
 
-- **Tiny samples:** "3 out of 4 guests loved it!" is 75%, but only 4 people.
-- **Cherry-picking:** showing only the months that support your story.
-- **Correlation ≠ causation** (section 6).
+Watch out for tiny samples ("3 out of 4 guests loved it" is 75%, but only four people) and for cherry-picking, such as showing only the months that support your story. And, from section 6, correlation is not causation.
 
 </div>
 
-## 🎲 Class activity: "Guess the average"
+## Class activity: Guess the average
 
 <div class="admonition activity" markdown="1">
-<p class="admonition-title">🎲 Class activity (15 minutes)</p>
+<p class="admonition-title">In class (15 minutes)</p>
 
-1. Every student writes on a slip how many **cups of chiya** they drank yesterday.
-2. **Sample of 3:** one student picks 3 slips at random and calculates the average. Write it on the board.
-3. **Sample of 10:** repeat with 10 slips.
-4. **Population:** now calculate the average of **all** slips.
-5. Discuss: which sample was closer to the true average? Was anyone's single slip an **outlier**? Is the mean or the median better for this class?
+1. Everyone writes on a slip how many cups of chiya they drank yesterday.
+2. One student picks 3 slips at random and works out the average. Write it on the board.
+3. Repeat with 10 slips.
+4. Now calculate the average of all the slips: this is the population.
+5. Discuss: which sample came closer to the true average? Was anyone's slip an outlier? For this class, is the mean or the median the better summary?
 
 </div>
 
-## ⚠️ Common mistakes
+## Common mistakes
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Watch out</p>
+<p class="admonition-title">Watch out for</p>
 
-- Reporting only the **mean** for money data. Add the median.
-- Thinking the **90th percentile** means "90 marks".
-- Saying "p < 0.05 proves it". It only says the result would be surprising by luck alone. It does not say the difference is *big* or *important*.
-- Treating a **correlation** as proof that one thing causes the other.
-- Drawing conclusions from a **tiny or biased sample** (an un-stirred pot of dal).
+- Reporting only the mean for money data. Add the median.
+- Thinking the 90th percentile means "90 marks".
+- Saying "p < 0.05 proves it". It only says the result would be surprising by luck alone, not that the difference is big or important.
+- Treating a correlation as proof that one thing causes the other.
+- Drawing conclusions from a tiny or biased sample (an unstirred pot of dal).
 
 </div>
 
-## ✅ Quick quiz
+## Check your understanding
 
 **1.** Household incomes in a ward: mean NPR 80,000, median NPR 30,000. What does that suggest?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 A few very rich households pull the mean up. The median (NPR 30,000) better describes a typical household.
 
@@ -763,7 +739,7 @@ A few very rich households pull the mean up. The median (NPR 30,000) better desc
 **2.** In one sentence, what is standard deviation?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 How far values usually are from the average.
 
@@ -772,7 +748,7 @@ How far values usually are from the average.
 **3.** A test comparing Khalti and eSewa average payments gives p = 0.40. What do you conclude?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 A difference this size could easily happen by luck, so we cannot claim a real difference between them.
 
@@ -781,26 +757,26 @@ A difference this size could easily happen by luck, so we cannot claim a real di
 **4.** Why taste the dal after stirring?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 So the sample is **representative** (not biased). An unstirred spoon may come only from the salty top.
 
 </details>
 
-## 📝 Use it in your project
+## Using this in your project
 
-- [ ] For each key number column, report **mean, median and std**, and say which centre you trust more and why.
-- [ ] Add at least one **correlation** with a scatter plot, and a sentence on whether it could be causation.
-- [ ] If you compare two groups (weekend vs weekday, Khalti vs eSewa), report the **difference, a p-value or confidence interval**, and a plain-English sentence.
-- [ ] Mention your **sample size** and any reason the sample might be biased.
+- [ ] For each key number column, report the mean, median and std, and say which centre you trust more and why.
+- [ ] Add at least one correlation with a scatter plot, plus a sentence on whether it could be causation.
+- [ ] If you compare two groups (weekend vs weekday, Khalti vs eSewa), report the difference, a p-value or confidence interval, and a plain-English sentence.
+- [ ] Mention your sample size and any reason the sample might be biased.
 
-## 📚 Go further
+## Further reading
 
-- [Seeing Theory](https://seeing-theory.brown.edu/): beautiful interactive visual introduction to probability and statistics.
+- [Seeing Theory](https://seeing-theory.brown.edu/): an interactive, visual introduction to probability and statistics.
 - [Khan Academy: Statistics and probability](https://www.khanacademy.org/math/statistics-probability) (free videos).
-- [StatQuest with Josh Starmer (YouTube)](https://www.youtube.com/c/joshstarmer): very clear, friendly explanations of p-values, std and more.
+- [StatQuest with Josh Starmer (YouTube)](https://www.youtube.com/c/joshstarmer): clear explanations of p-values, std and more.
 
-## 🗣️ New words
+## Vocabulary
 
 | Word | Plain meaning |
 |---|---|

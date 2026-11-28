@@ -1,27 +1,27 @@
-# Session 3.4 — Reflection, Peer Feedback & Portfolio
+# Session 3.4: Reflection, Peer Feedback & Portfolio
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aayush181509/MSAI-Tech510/blob/main/notebooks/14_reflection.ipynb)
 
-**Big idea:** Learning sticks when you stop and look back. Today you map how far you have come, give and receive useful feedback, and package your work into a portfolio that shows employers what you can do.
+Learning sticks when you stop and look back. Today you'll map how far you've come, give and receive useful feedback, and package your work into a portfolio that shows employers what you can do.
 
 <div class="admonition note" markdown="1">
-<p class="admonition-title">🎯 Learning goals</p>
+<p class="admonition-title">Learning goals</p>
 
 By the end of this session you can:
 
-- **Reflect** on your personal learning growth across the data-analytics workflow.
-- **Give and use** constructive peer feedback.
-- **Finalise a portfolio** of notebooks, visuals and your capstone deliverable.
+- Reflect on your personal learning growth across the data-analytics workflow.
+- Give and use constructive peer feedback.
+- Finalise a portfolio of notebooks, visuals and your capstone deliverable.
 
 </div>
 
-🧭 **Where we are:** This is the final session. In Session 3.3 you presented your capstone. Today we look back over the whole course and plan what comes next.
+This is the final session. Last time you presented your capstone; today we look back over the whole course and plan what comes next.
 
-## ▶️ Setup
+## Setup
 
 
 ```python
-# ▶️ SETUP — just run this cell (Shift + Enter). No need to understand it yet.
+# Setup: run this cell first (Shift + Enter). You don't need to understand it yet.
 import os
 import numpy as np
 import pandas as pd
@@ -34,20 +34,15 @@ def load_data(name):
     return pd.read_csv(local_path if os.path.exists(local_path) else DATA_URL + name)
 
 import matplotlib.pyplot as plt
-print("Ready for the last session! 🎓")
+print("Ready for the last session.")
 ```
 
-    Ready for the last session! 🎓
+    Ready for the last session.
 
 
-## 1. The journey map: look how far you have come
+## 1. The journey map: how far you've come
 
-<div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the trek to Chitlang</p>
-
-When you walk the old trail from Kathmandu over the hill to Chitlang, you keep your eyes on the next step. Only at the top of the pass, when you turn around, do you see the whole valley behind you and realise how far you climbed. Today is that moment at the top of the pass.
-
-</div>
+When you walk the old trail from Kathmandu over the hill to Chitlang, you keep your eyes on the next step. It's only at the top of the pass, when you turn around, that you see the whole valley behind you and realise how far you've climbed. Today is that moment at the top of the pass.
 
 
 ```python
@@ -84,9 +79,9 @@ plt.show()
 
 
 <div class="admonition predict" markdown="1">
-<p class="admonition-title">🤔 Think before you scroll</p>
+<p class="admonition-title">Think before you scroll</p>
 
-Look at the map. Which stop felt **hardest** when you were there? Which one feels **easy** now? Write both down; they are the start of your reflection.
+Look at the map. Which stop felt hardest when you were there, and which one feels easy now? Write both down. They're the start of your reflection.
 
 </div>
 
@@ -98,13 +93,13 @@ Look at the map. Which stop felt **hardest** when you were there? Which one feel
 
 ## 2. Self-assessment: your skills radar
 
-A **radar chart** (also called a spider chart) shows several scores around a circle. A bigger, rounder shape means stronger, more balanced skills.
+A **radar chart** (or spider chart) shows several scores around a circle. A bigger, rounder shape means stronger and more balanced skills.
 
-**Edit the numbers below** (1 = "I'm lost", 3 = "I can do it with notes", 5 = "I could teach it"), then re-run the cells. Be honest: nobody grades this chart.
+Edit the numbers below (1 = "I'm lost", 3 = "I can do it with notes", 5 = "I could teach it") and re-run the cells. Be honest; nobody grades this chart.
 
 
 ```python
-# ✍️ EDIT YOUR OWN SCORES (1 to 5), then press Shift + Enter
+# EDIT YOUR OWN SCORES (1 to 5), then press Shift + Enter
 my_scores = {
     "Python basics": 3,
     "Loading & cleaning": 3,
@@ -156,26 +151,26 @@ plt.show()
 ```python
 # Your strongest and weakest skills, found automatically
 scores = pd.Series(my_scores).sort_values()
-print("💪 Strongest:", scores.index[-1], "(", scores.iloc[-1], ")")
-print("🌱 Grow next:", scores.index[0], "(", scores.iloc[0], ")")
+print("Strongest:", scores.index[-1], "(", scores.iloc[-1], ")")
+print("Grow next:", scores.index[0], "(", scores.iloc[0], ")")
 print("Average score:", round(scores.mean(), 1), "out of 5")
 ```
 
-    💪 Strongest: Presenting & teamwork ( 3 )
-    🌱 Grow next: Machine learning ( 2 )
+    Strongest: Presenting & teamwork ( 3 )
+    Grow next: Machine learning ( 2 )
     Average score: 2.8 out of 5
 
 
-### ✍️ Your turn
+### Exercise
 
-Pair up. Show your partner your radar. Each of you says **one** skill you think the other has under-rated, with evidence ("*You explained the confusion matrix to me, so that's at least a 4!*").
+Pair up and show your partner your radar. Each of you names one skill you think the other has under-rated, with evidence ("*You explained the confusion matrix to me, so that's at least a 4*").
 
 ## 3. How to write a reflection
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the end-of-season talk at the momo shop</p>
+<p class="admonition-title">Think of it this way: the end-of-season talk at the momo shop</p>
 
-After a busy Dashain season, a good momo shop owner sits down with the staff over chiya: *What happened? Why did we run out of dough on Navami? What will we do differently at Tihar?* That chat is a reflection. It is not a diary of events; it is **learning from** the events.
+After a busy Dashain, a good momo shop owner sits down with the staff over chiya. What happened? Why did we run out of dough on Navami? What will we do differently at Tihar? That conversation is a reflection. It isn't a diary of events; it's learning from them.
 
 </div>
 
@@ -189,42 +184,42 @@ After a busy Dashain season, a good momo shop owner sits down with the staff ove
 
 ### Framework 2: the Gibbs cycle (simplified)
 
-The **Gibbs reflective cycle** is a six-step loop. Think of it as a longer version of the ladder above.
+The **Gibbs reflective cycle** is a longer, six-step version of the ladder above:
 
 1. **Description:** What happened?
-2. **Feelings:** What was I thinking and feeling? (Confused? Proud? Panicked at an error message?)
+2. **Feelings:** What was I thinking and feeling? (Confused? Proud? Thrown by an error message?)
 3. **Evaluation:** What went well, and what went badly?
-4. **Analysis:** *Why* did it go that way?
+4. **Analysis:** Why did it go that way?
 5. **Conclusion:** What did I learn?
 6. **Action plan:** What will I do next time?
 
 ### Weak vs strong reflection
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">❌ A weak reflection</p>
+<p class="admonition-title">Weak</p>
 
 "This course was very good and I learned a lot about Python and machine learning. At first it was hard but then it became easy. The teacher was helpful. I will use this in the future."
 
-*Why it is weak:* no specific example, no feelings or reasons, no evidence of learning, and no concrete next step. It could have been written by anyone, about any course.
+This has no specific example, no feelings or reasons, no evidence of learning and no concrete next step. Anyone could have written it about any course.
 
 </div>
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">✅ A strong reflection</p>
+<p class="admonition-title">Stronger</p>
 
-"In week 2, I spent an hour stuck on a `KeyError` because I typed `Amount` instead of `amount_npr`. I felt frustrated and almost gave up on coding. When my partner showed me how to read the **last line** of an error message, I realised errors are clues, not failures. By the capstone, I fixed most errors in a few minutes using `df.columns` and Google. My biggest growth was in **cleaning data**: our homestay dataset hid 144 'None' activities as missing values, and I caught it. My weakest area is still **model evaluation**: I understand accuracy, but I am not yet confident choosing between precision and recall. In the next three months I will complete the Kaggle 'Intro to Machine Learning' course and redo my capstone model with cross-validation."
+"In week 2, I spent an hour stuck on a `KeyError` because I typed `Amount` instead of `amount_npr`. I felt frustrated and almost gave up on coding. When my partner showed me how to read the last line of an error message, I realised errors are clues, not failures. By the capstone, I fixed most errors in a few minutes using `df.columns` and Google. My biggest growth was in cleaning data: our homestay dataset hid 144 'None' activities as missing values, and I caught it. My weakest area is still model evaluation: I understand accuracy, but I am not yet confident choosing between precision and recall. In the next three months I will complete the Kaggle 'Intro to Machine Learning' course and redo my capstone model with cross-validation."
 
-*Why it is strong:* specific moments, honest feelings, evidence of growth, a clear weakness, and a measurable next step.
+This one works because it has specific moments, honest feelings, evidence of growth, a clear weakness and a measurable next step.
 
 </div>
 
-### ✍️ Your turn
+### Exercise
 
-Write three sentences, one for each step of **What? → So what? → Now what?**, about **one** moment in this course.
+Write three sentences about one moment in this course, one for each step of What? → So what? → Now what?
 
 
 ```python
-# ✍️ Write your reflection as comments (or in a Markdown cell)
+# Write your reflection as comments (or in a Markdown cell)
 # What?
 # So what?
 # Now what?
@@ -233,9 +228,9 @@ Write three sentences, one for each step of **What? → So what? → Now what?**
 ## 4. Giving and receiving peer feedback
 
 <div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: tasting your friend's achar</p>
+<p class="admonition-title">Think of it this way: tasting your friend's achar</p>
 
-Your friend asks you to taste her tomato achar. "It's bad" helps nobody. "It's nice" helps nobody either. "When I tasted it with the momo (*situation*), the timur was very strong (*behaviour*), so I couldn't taste the tomato (*impact*)" — now she knows exactly what to change.
+Your friend asks you to taste her tomato achar. "It's bad" helps nobody, and neither does "It's nice". Compare: "When I tasted it with the momo (*situation*), the timur was very strong (*behaviour*), so I couldn't taste the tomato (*impact*)." Now she knows exactly what to change.
 
 </div>
 
@@ -247,15 +242,14 @@ Your friend asks you to taste her tomato achar. "It's bad" helps nobody. "It's n
 | **Behaviour** | What you observed (facts, not judgments about the person) | "...the bar chart had no axis labels and the title said 'Chart 1'..." |
 | **Impact** | The effect it had on you or the audience | "...so I didn't know whether the bars were rupees or bookings, and I missed your main point." |
 
-Add a **suggestion** at the end if you can: "*A finding title like 'Facebook brings 36% of bookings' would make it instant.*"
+If you can, finish with a suggestion: "*A finding title like 'Facebook brings 36% of bookings' would make it instant.*"
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 Golden rules of feedback</p>
+<p class="admonition-title">Feedback that helps</p>
 
-- Be **specific** and **kind**: talk about the work, never the person.
-- Use **"I"** statements: "I found it hard to follow..." not "You confused everyone."
-- Balance: at least one **strength** for every **improvement**.
-- **Receiving** feedback: say "thank you", ask one clarifying question, and don't argue on the spot. Decide later what to use.
+Be specific and kind, and talk about the work rather than the person. "I" statements land better: "I found it hard to follow..." rather than "You confused everyone." Try to give at least one strength for every improvement.
+
+When you're receiving feedback, say thank you, ask one clarifying question and don't argue on the spot. You can decide later what to use.
 
 </div>
 
@@ -264,7 +258,7 @@ Add a **suggestion** at the end if you can: "*A finding title like 'Facebook bri
 Copy this form for the team you review.
 
 ```py
-PEER FEEDBACK FORM — TECH 510 Capstone
+PEER FEEDBACK FORM: TECH 510 Capstone
 Reviewer name: ____________   Team reviewed: ____________   Date: ________
 
 Rate each area 1–5 and give one SBI comment.
@@ -278,48 +272,43 @@ Rate each area 1–5 and give one SBI comment.
 | Ethics & limitations         |             |                                            |
 | Delivery & teamwork          |             |                                            |
 
-🟢 One thing this team did really well: ______________________________
-🟡 One thing that would make it even better: _________________________
-❓ One question I still have: _________________________________________
+One thing this team did really well: ______________________________
+One thing that would make it even better: _________________________
+One question I still have: _________________________________________
 ```
 
-### ✍️ Your turn
+### Exercise
 
 Rewrite this weak feedback using SBI: "*Your slides were too busy.*"
 
 <details markdown="1">
-<summary>👀 Show an example</summary>
+<summary>Show an example</summary>
 
-"On your model results slide (**S**), there were four charts and a full paragraph of text (**B**), so I couldn't decide where to look and missed your accuracy number (**I**). Maybe show one chart with the key number in large font?"
+"On your model results slide (S), there were four charts and a full paragraph of text (B), so I couldn't decide where to look and missed your accuracy number (I). Maybe show one chart with the key number in large font?"
 
 </details>
 
 ## 5. Building your portfolio
 
-<div class="admonition analogy" markdown="1">
-<p class="admonition-title">🍛 Nepali analogy: the shop front</p>
+A kirana pasal can have excellent goods inside, but if the shutter is half closed and nothing is on display, customers walk past. Your skills are the goods, and your **portfolio** is the shop front.
 
-A kirana pasal can have excellent goods inside, but if the shutter is half closed and nothing is on display, customers walk past. Your skills are the goods; your **portfolio** is the shop front.
+### Step by step
 
-</div>
-
-### Step-by-step
-
-1. **Create a GitHub account** (free) at github.com. Use a professional username, such as `sita-shrestha-data`.
-2. **Make one repository** called something like `tech510-portfolio`.
-3. **Upload 3–4 of your best notebooks**: one cleaning, one visualisation, one model, plus the capstone. In Colab: *File → Save a copy in GitHub*.
+1. **Create a GitHub account** (free) at github.com. Pick a professional username, such as `sita-shrestha-data`.
+2. **Make one repository**, called something like `tech510-portfolio`.
+3. **Upload 3–4 of your best notebooks**: one on cleaning, one visualisation, one model, plus the capstone. In Colab, use *File → Save a copy in GitHub*.
 4. **Clean each notebook** before uploading:
     - Restart and run all, so there are no errors and the outputs are visible.
     - A title and a two-line summary at the top.
     - Markdown headings and a "What this tells us" line after key outputs.
     - Remove personal or sensitive data.
-5. **Write a README**: the front page of your repository.
+5. **Write a README**, the front page of your repository.
 6. **Share it on LinkedIn** with a short post.
 
 ### README template
 
 ```py
-# Sita Shrestha — Data Analytics Portfolio
+# Sita Shrestha: Data Analytics Portfolio
 
 MSAI student in Nepal. I turn messy business data into clear decisions.
 
@@ -336,12 +325,9 @@ LinkedIn: ... | Email: ...
 
 ### LinkedIn post tips
 
-- **Start with the result**, not the course: "*I found that longer stays are the biggest revenue lever for Chitlang homestays. Here's how. 👇*"
-- Add **one strong chart** image.
-- Three or four short lines on what you did and learned, plus a link to the GitHub repo.
-- Thank your team and tag them (with their permission).
-- Use 2–3 hashtags such as `#DataAnalytics #Nepal #MachineLearning`.
-- **Never post private or sensitive data**, even if it is anonymised.
+Start with the result, not the course: "*I found that longer stays are the biggest revenue lever for Chitlang homestays. Here's how.*" Add one strong chart image, then three or four short lines on what you did and learned, with a link to the GitHub repo. Thank your team and tag them (with their permission), and add two or three hashtags such as `#DataAnalytics #Nepal #MachineLearning`.
+
+Never post private or sensitive data, even if it's anonymised.
 
 ## 6. What next? A learning roadmap
 
@@ -355,43 +341,43 @@ LinkedIn: ... | Email: ...
 | **Practice on real data** | Build confidence and your portfolio | [Kaggle datasets](https://www.kaggle.com/datasets), Nepal Open Data portals |
 
 <div class="admonition tip" markdown="1">
-<p class="admonition-title">💡 The 30-minute rule</p>
+<p class="admonition-title">Thirty minutes a day</p>
 
-Thirty minutes a day, five days a week, is about **130 hours** in a year: more than this whole course. Small, steady steps beat a once-a-month marathon, just like saving a little in your sahakari every month.
+Thirty minutes a day, five days a week, adds up to about 130 hours in a year, which is more than this whole course. Small, steady steps work better than a once-a-month marathon, in the same way that saving a little in your sahakari every month does.
 
 </div>
 
-## 🎲 Class activity: "Tea-stall feedback circle"
+## Class activity: Feedback circle
 
 <div class="admonition activity" markdown="1">
-<p class="admonition-title">🎲 Class activity (30 minutes)</p>
+<p class="admonition-title">In class (30 minutes)</p>
 
-1. **Pair teams (5 min):** Each team is matched with another team, whose capstone they will review.
-2. **Silent review (10 min):** Each person fills in the **peer-feedback form** above for the other team, using SBI comments.
-3. **Feedback circle (10 min):** Sit in a circle like a chiya-stall chat. Each reviewer shares **one strength** and **one improvement**. The receiving team may only say "thank you" or ask a clarifying question: no defending!
-4. **Commit (5 min):** Each team writes on a card the **one change** they will make before submitting the final portfolio, and pins it on the board.
+1. **Pair teams (5 min).** Each team is matched with another team, whose capstone they will review.
+2. **Silent review (10 min).** Each person fills in the peer-feedback form above for the other team, using SBI comments.
+3. **Feedback circle (10 min).** Sit in a circle, as you would for a chat at a chiya stall. Each reviewer shares one strength and one improvement. The receiving team may only say thank you or ask a clarifying question, not defend their work.
+4. **Commit (5 min).** Each team writes on a card the one change they will make before submitting the final portfolio, and pins it on the board.
 
 </div>
 
-## ⚠️ Common mistakes
+## Common mistakes
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Watch out</p>
+<p class="admonition-title">Watch out for</p>
 
-- **A reflection that only describes** what happened, with no "so what" or "now what".
-- **Feedback about the person** ("you are lazy") instead of the work.
-- **Only praise or only criticism.** Balance both.
-- **A portfolio with broken notebooks** (errors, no outputs) or **private data** inside.
-- **Vague next steps** ("learn more AI"). Make them specific and time-bound.
+- A reflection that only describes what happened, with no "so what" or "now what".
+- Feedback about the person ("you are lazy") instead of the work.
+- Only praise, or only criticism. Give both.
+- A portfolio with broken notebooks (errors, no outputs) or private data inside.
+- Vague next steps ("learn more AI"). Make them specific and time-bound.
 
 </div>
 
-## ✅ Grand quiz: the whole course in 10 questions
+## Check your understanding: the whole course in 10 questions
 
 **1.** Which Pandas command shows column types and missing values?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 `df.info()`.
 
@@ -400,25 +386,25 @@ Thirty minutes a day, five days a week, is about **130 hours** in a year: more t
 **2.** You have a column with `"KTM"`, `"kathmandu"` and `" Kathmandu "`. What is the problem, and what is the fix?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-Inconsistent text values for the same city. Clean them with `.str.strip()`, `.str.title()` and replace abbreviations such as `"KTM"` → `"Kathmandu"`.
+Inconsistent text values for the same city. Clean them with `.str.strip()` and `.str.title()`, and replace abbreviations such as `"KTM"` → `"Kathmandu"`.
 
 </details>
 
 **3.** Which chart is best for showing how momo sales change over 12 months?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-A **line chart**: it shows change over time.
+A line chart, because it shows change over time.
 
 </details>
 
 **4.** What does `groupby` do in one phrase?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 Split into groups → apply a calculation → combine the results.
 
@@ -427,16 +413,16 @@ Split into groups → apply a calculation → combine the results.
 **5.** Predicting tomorrow's number of plates sold: classification or regression?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-**Regression**: the answer is a number.
+Regression, because the answer is a number.
 
 </details>
 
 **6.** Why do we keep a hidden test set?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 To get an honest score on unseen data, like a real exam. Testing on the training data rewards memorising (overfitting).
 
@@ -445,46 +431,46 @@ To get an honest score on unseen data, like a real exam. Testing on the training
 **7.** In KNN, what does k mean? In K-Means?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-KNN: how many neighbours **vote**. K-Means: how many **groups** to make.
+KNN: how many neighbours vote. K-Means: how many groups to make.
 
 </details>
 
 **8.** Which method is right for customer segmentation without labels: KNN or K-Means? How do you justify k?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-**K-Means**. Justify k with the **elbow plot**, the **silhouette score** and **business sense**.
+K-Means. Justify k with the elbow plot, the silhouette score and business sense.
 
 </details>
 
 **9.** A model is 80% accurate, but always saying "No" would be 85% accurate. Is it a good model?
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
-No. It does worse than the **baseline**. Always compare with the lazy guess.
+No. It does worse than the baseline, which is why you always compare with the lazy guess.
 
 </details>
 
 **10.** Name two things on the responsible-analysis checklist.
 
 <details markdown="1">
-<summary>👀 Answer</summary>
+<summary>Show answer</summary>
 
 Any two of: bias, privacy, fairness, data quality, honesty about limitations, a human in the loop.
 
 </details>
 
-## 📝 Assignment connection: Discussion Question "Reflection" (3%)
+## Linking to the assignment: Discussion Question "Reflection" (3%)
 
-You submit **two things**:
+You submit two things:
 
 1. A **one-page reflection** (about 400–500 words) covering:
     - **Skills gained**: name specific skills with an example of each (your radar chart can help).
-    - **Challenges**: one or two real difficulties and **how you overcame them**.
+    - **Challenges**: one or two real difficulties and how you overcame them.
     - **Next steps**: a specific, time-bound learning plan (use the roadmap).
 2. A completed **structured peer-feedback form** for another team, using SBI comments.
 
@@ -496,19 +482,19 @@ You submit **two things**:
 - [ ] **Professionalism (25%)**: clear, respectful writing; proofread; no copied or AI-written reflection.
 
 <div class="admonition warning" markdown="1">
-<p class="admonition-title">⚠️ Integrity</p>
+<p class="admonition-title">Integrity</p>
 
-A reflection is about **your** experience, so an AI chatbot cannot write it for you. Graders can easily spot generic reflections. Use your own moments, mistakes and wins.
+A reflection is about your own experience, so an AI chatbot can't write it for you, and generic reflections are easy to spot. Use your own moments, mistakes and wins.
 
 </div>
 
-## 📚 Go further
+## Further reading
 
 - [University of Edinburgh: the Gibbs reflective cycle](https://www.ed.ac.uk/reflection/reflectors-toolkit/reflecting-on-experience/gibbs-reflective-cycle): a clear guide with examples.
 - [Center for Creative Leadership: the SBI feedback model](https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbi-inquiry/).
 - [GitHub Docs: Quickstart](https://docs.github.com/en/get-started/start-your-journey/hello-world): create your first repository.
 
-## 🗣️ New words
+## Vocabulary
 
 | Word | Plain meaning |
 |---|---|
