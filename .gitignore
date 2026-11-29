@@ -8,3 +8,6 @@ __pycache__/
 # Files written by notebooks while executing (e.g. savefig demos)
 notebooks/*.png
 notebooks/*.csv
+
+# Office lock files
+~$*
