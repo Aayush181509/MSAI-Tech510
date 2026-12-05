@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
-    <title>3.2 Supervised & Unsupervised - MSAI Data Analytics</title>
+    <title>3.2 Supervised & Unsupervised - MSIE Data Analytics</title>
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -31,7 +31,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href="../.." class="icon icon-home"> MSAI Data Analytics
+          <a href="../.." class="icon icon-home"> MSIE Data Analytics
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
@@ -1191,7 +1191,7 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../..">MSAI Data Analytics</a>
+          <a href="../..">MSIE Data Analytics</a>
         
       </nav>
       <div class="wy-nav-content">
@@ -1639,9 +1639,7 @@ Recall   : 54.0 %
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Logistic regression test accuracy:"</span><span class="p">,</span>
       <span class="nb">round</span><span class="p">(</span><span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">logreg</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test_s</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>Logistic regression test accuracy:
-
- 72.5 %
+<div class="highlight"><pre><span></span><code>Logistic regression test accuracy: 72.5 %
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="c1"># Which clues push towards "late"? (positive = more risk, negative = less risk)</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">logreg</span><span class="o">.</span><span class="n">coef_</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">feature_cols</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span>
@@ -1948,14 +1946,8 @@ R² : 0.7
 <div class="highlight"><pre><span></span><code>k = 2: silhouette = 0.430
 k = 3: silhouette = 0.553
 k = 4: silhouette = 0.526
-
-
 k = 5: silhouette = 0.455
-
-
 k = 6: silhouette = 0.413
-
-
 k = 7: silhouette = 0.382
 k = 8: silhouette = 0.355
 </code></pre></div>
