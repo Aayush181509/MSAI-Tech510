@@ -310,7 +310,7 @@ A kirana pasal can have excellent goods inside, but if the shutter is half close
 ```py
 # Sita Shrestha: Data Analytics Portfolio
 
-MSAI student in Nepal. I turn messy business data into clear decisions.
+MSIE student in Nepal. I turn messy business data into clear decisions.
 
 ## Projects
 | Project | What I did | Skills |

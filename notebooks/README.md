@@ -9,8 +9,9 @@ So write for both. The notes below keep them consistent and readable for student
 
 ## Audience
 
-Master's in AI students with little or no programming background. Assume
-they have used Excel and a smartphone, not a terminal.
+Master's in Social Innovation and Entrepreneurship (MSIE) students with little
+or no programming background. Assume they have used Excel and a smartphone,
+not a terminal.
 
 - Explain every new term the first time it appears, in a line of plain English.
 - Give the everyday comparison before the code. Prefer Nepali everyday life: momo shops, tea stalls,

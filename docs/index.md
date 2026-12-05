@@ -1,6 +1,6 @@
 # TECH 510: Data Analytics & Visualization
 
-MSAI, Chitlang 2026 (3 credits)
+MSIE, Chitlang 2026 (3 credits)
 
 These are the course notes for TECH 510. Each session has a page here and a matching Google Colab notebook, so you can read along on the site and run the code in your browser without installing anything.
 
